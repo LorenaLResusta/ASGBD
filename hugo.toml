@@ -1,0 +1,102 @@
+baseURL = "https://lorenalresusta.github.io/ASGBD/"
+locale = "es-es"
+title = "Administración de Sistemas Gestores de Bases de Datos · 2º ASIR"
+theme = "hugo-book"
+
+# Configuración multilingüe
+defaultContentLanguage = "es"
+
+[languages]
+  [languages.es]
+    label = "Castellano"
+    weight = 1
+    contentDir = "content.es"
+    title = "Administración de Sistemas Gestores de Bases de Datos · 2º ASIR"
+    locale = "es-es"
+    copyright = "Apuntes del módulo 0377 Administración de Sistemas Gestores de Bases de Datos · Curso 2026/27"
+
+  [languages.val]
+    label = "Valencià"
+    weight = 2
+    contentDir = "content.val"
+    title = "Administració de Sistemes Gestors de Bases de Dades · 2n ASIR"
+    locale = "ca-valencia"
+    copyright = "Apunts del mòdul 0377 Administració de Sistemes Gestors de Bases de Dades · Curs 2026/27"
+
+[markup]
+  [markup.goldmark.renderer]
+    # Necesario para los bloques HTML de los shortcodes interactivos
+    unsafe = true
+  [markup.goldmark.extensions.passthrough]
+    # Fórmulas matemáticas con KaTeX ($...$ en línea y $$...$$ en bloque)
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [['$$', '$$']]
+      inline = [['$', '$']]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+  [markup.highlight]
+    style = "github"
+    noClasses = true
+
+[params]
+  # Origen de los ficheros a renderizar (todo el contenido)
+  BookSection = '/'
+  # light | dark | auto (sigue el tema del sistema operativo)
+  BookTheme = 'auto'
+  BookToC = true
+  BookSearch = true
+  BookComments = false
+  # Resuelve las imágenes "images/x.svg" desde assets/images
+  BookPortableLinks = 'warning'
+  BookDateFormat = '02/01/2006'
+  BookRepo = 'https://github.com/lorenalresusta/ASGBD'
+
+[languages.es.menus]
+  [[languages.es.menus.after]]
+    name = "RD 1629/2009 (BOE)"
+    url = "https://www.boe.es/eli/es/rd/2009/10/30/1629"
+    weight = 20
+  [[languages.es.menus.after]]
+    name = "Documentación Oracle 26ai"
+    url = "https://docs.oracle.com/en/database/oracle/oracle-database/26/"
+    weight = 30
+  [[languages.es.menus.after]]
+    name = "Documentación PostgreSQL"
+    url = "https://www.postgresql.org/docs/"
+    weight = 40
+  [[languages.es.menus.after]]
+    name = "Apuntes de GBD (1º ASIR)"
+    url = "https://lorenalresusta.github.io/GBD/"
+    weight = 50
+  [[languages.es.menus.after]]
+    name = "Apuntes de BBDD (DAM/DAW)"
+    url = "https://lorenalresusta.github.io/BBDD/"
+    weight = 60
+
+[languages.val.menus]
+  [[languages.val.menus.after]]
+    name = "RD 1629/2009 (BOE)"
+    url = "https://www.boe.es/eli/es/rd/2009/10/30/1629"
+    weight = 20
+  [[languages.val.menus.after]]
+    name = "Documentació d'Oracle 26ai"
+    url = "https://docs.oracle.com/en/database/oracle/oracle-database/26/"
+    weight = 30
+  [[languages.val.menus.after]]
+    name = "Documentació de PostgreSQL"
+    url = "https://www.postgresql.org/docs/"
+    weight = 40
+  [[languages.val.menus.after]]
+    name = "Apunts de GBD (1º ASIR)"
+    url = "https://lorenalresusta.github.io/GBD/"
+    weight = 50
+  [[languages.val.menus.after]]
+    name = "Apunts de BBDD (DAM/DAW)"
+    url = "https://lorenalresusta.github.io/BBDD/"
+    weight = 60
+
+[caches]
+  [caches.images]
+    dir = ':cacheDir/images'

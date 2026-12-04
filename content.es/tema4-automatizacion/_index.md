@@ -1,0 +1,20 @@
+---
+title: "Tema 4 · Automatización de tareas"
+weight: 40
+bookCollapseSection: false
+---
+
+# Tema 4 · Automatización de tareas
+
+Este tema desarrolla el **RA4** del módulo.
+
+{{< ra "RA4" >}}
+
+Un administrador que hace a mano cada noche la copia, el informe y la limpieza acaba olvidándolo un día. En este tema conviertes esas tareas en **guiones** (SQL, PL/SQL y shell), **disparadores** que reaccionan a sucesos del gestor y **tareas programadas**. Es la continuación de los guiones de GBD (tema 5) y del PL/SQL de la [UD08 de BBDD](https://lorenalresusta.github.io/BBDD/ud08-plsql/ud08-teoria/), ahora al servicio de la administración.
+
+| Página | Contenido |
+|---|---|
+| [Teoría](/tema4-automatizacion/teoria) | Por qué automatizar, herramientas y métodos de ejecución, guiones de shell y SQL, PL/SQL de administración, disparadores de sistema, DBMS_SCHEDULER y cron |
+| [Prácticas](/tema4-automatizacion/practicas) | Copia nocturna con cron, informe diario, auditoría de DDL, tarea programada, consistencia |
+
+**Duración:** 9 horas de aula, del 16/11/2026 al 03/12/2026.

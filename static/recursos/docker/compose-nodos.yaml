@@ -1,0 +1,39 @@
+# ASGBD · Tema 6 · Laboratorio de varios nodos Oracle AI Database 26ai Free
+# Uso:  docker compose -f compose-nodos.yaml up -d central sede
+#       docker compose -f compose-nodos.yaml up -d archivo     (replicación en cadena)
+# Cada contenedor es una instalación independiente (Free admite una por contenedor).
+# Contraseñas de aula: NO usar en ningún servidor real.
+x-oracle: &oracle
+  image: container-registry.oracle.com/database/free:latest
+  environment:
+    ORACLE_PWD: Oracle_2026
+  networks: [asgbd]
+  shm_size: 1g
+
+services:
+  central:
+    <<: *oracle
+    container_name: central
+    hostname: central
+    ports: ["1521:1521"]
+    volumes: [central-data:/opt/oracle/oradata]
+  sede:
+    <<: *oracle
+    container_name: sede
+    hostname: sede
+    ports: ["1522:1521"]
+    volumes: [sede-data:/opt/oracle/oradata]
+  archivo:
+    <<: *oracle
+    container_name: archivo
+    hostname: archivo
+    ports: ["1523:1521"]
+    volumes: [archivo-data:/opt/oracle/oradata]
+
+networks:
+  asgbd: {}
+
+volumes:
+  central-data: {}
+  sede-data: {}
+  archivo-data: {}

@@ -1,0 +1,17 @@
+---
+title: "Guía del módulo"
+weight: 1
+bookCollapseSection: false
+---
+
+# Guía del módulo
+
+Esta sección reúne la información que necesitas **antes** de empezar los temas y que consultarás durante todo el curso:
+
+- [Guía didáctica y calendario](/#guía-didáctica-del-curso-202627): reparto de las 60 horas en dos evaluaciones.
+- [Resultados de aprendizaje y criterios de evaluación](/guia/ra-ce): texto oficial del RD 1629/2009 y en qué temas se trabaja cada criterio.
+- [Proyecto EduGest](/guia/proyecto-edugest): la base de datos del centro educativo de GBD, que ahora administrarás.
+- [Entorno de trabajo](/guia/entorno): Oracle AI Database 26ai Free en Docker, acceso como `SYS` y laboratorio de varios nodos.
+- [Cómo son las prácticas](/guia/practicas): estructura, entrega y evaluación.
+
+{{< ra "RA1" "RA2" "RA3" "RA4" "RA5" "RA6" >}}
