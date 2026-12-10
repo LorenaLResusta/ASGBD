@@ -50,7 +50,7 @@ static/recursos/
 ├── scripts/copia_edugest.sh      Tema 4: copia nocturna con expdp y rotación
 └── docker/compose-nodos.yaml     Tema 6: laboratorio con tres nodos Oracle
 tools/
-├── gen_planificacion.py          Reparte las horas en los días de clase (DIAS_CLASE: martes presencial, jueves online)
+├── gen_planificacion.py          Reparte las horas en los días de clase (DIAS_CLASE: días de ejemplo, martes presencial y jueves online)
 ├── gen_ra_ce.py                  Regenera guia/ra-ce.md a partir del currículo y de las páginas
 ├── soluciones.py, cifrar_web.py  Soluciones cifradas (igual que en GBD/BBDD)
 ```
@@ -73,7 +73,6 @@ hugo server -D
 
 ## Pendiente (primera versión)
 
-- [ ] Confirmar qué días son la sesión presencial y la online (ahora: martes y jueves, supuesto) y la fecha de fin (ahora: 18/03/2027).
 - [ ] Traducción al valenciano (`content.val/`, `data/curriculo_val.yaml`).
 - [ ] Soluciones cifradas de las prácticas (`tools/soluciones.py`).
 - [ ] Probar los scripts `asgbd_*.sql` en un Oracle 26ai Free limpio.

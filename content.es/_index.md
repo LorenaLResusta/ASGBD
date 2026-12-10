@@ -49,7 +49,7 @@ El módulo se organiza en **6 temas, uno por cada resultado de aprendizaje (RA)*
 {{< calendario >}}
 
 > [!CAUTION]
-> **Planificación provisional.** Las fechas suponen **martes presencial y jueves online** hasta el final del segundo trimestre, con el calendario escolar provisional 2026/27 de la Comunitat Valenciana. Si el horario es otro, cambia `DIAS_CLASE` (y el reparto) en `tools/gen_planificacion.py` y ejecútalo: se regenera `data/planificacion.json`, el calendario se actualiza solo y la compilación falla si las horas de un tema dejan de sumar.
+> **Fechas orientativas.** El calendario es **un ejemplo**: supone una sesión presencial (martes) y una online (jueves) hasta el final del segundo trimestre, con el calendario escolar provisional 2026/27 de la Comunitat Valenciana. Lo que vale es el **reparto de horas por tema**; los días concretos dependen del horario de cada grupo. Para adaptarlo, cambia `DIAS_CLASE` (y el reparto) en `tools/gen_planificacion.py` y ejecútalo: se regenera `data/planificacion.json`, el calendario se actualiza solo y la compilación falla si las horas de un tema dejan de sumar.
 
 ### Cómo se trabaja con 2 horas semanales
 
