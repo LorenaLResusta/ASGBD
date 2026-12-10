@@ -8,11 +8,14 @@ bookToc: true
 
 {{< ra "RA1:a,b,c,d,e,f,g,h,i,j" >}}
 
+> [!NOTE]
+> **Con 2 horas semanales (1 presencial y 1 online)** las prácticas guiadas se hacen en la sesión **presencial**; la sesión **online** es para la teoría, la autoevaluación y las prácticas marcadas como *online*. Las marcadas como **ampliación** son opcionales: para quien quiera profundizar o subir nota.
+
 | Práctica | Tipo | Nivel | CE principales |
 |---|---|---|---|
-| [1.1 Comparativa y selección de gestor](#práctica-11--comparativa-y-selección-de-gestor) | Autónoma | ●○○ | RA1.a, b, c |
+| [1.1 Comparativa y selección de gestor](#práctica-11--comparativa-y-selección-de-gestor) | Autónoma · *online* | ●○○ | RA1.a, b, c |
 | [1.2 Instalación en contenedor documentada](#práctica-12--instalación-en-contenedor-documentada) | Guiada | ●○○ | RA1.d, e, f, g, j |
-| [1.3 Instalación en Oracle Linux](#práctica-13--instalación-en-oracle-linux) | Guiada | ●●○ | RA1.d, e, f, g |
+| [1.3 Instalación en Oracle Linux](#práctica-13--instalación-en-oracle-linux) | Guiada · *ampliación* | ●●○ | RA1.d, e, f, g |
 | [1.4 Incidencias provocadas](#práctica-14--incidencias-provocadas) | Reto | ●●○ | RA1.h, i |
 | [Proyecto EduGest · Tema 1](#proyecto-edugest--tema-1) | Proyecto | ●○○ | RA1.f, g, j |
 

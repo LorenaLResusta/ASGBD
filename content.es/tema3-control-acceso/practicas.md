@@ -8,13 +8,16 @@ bookToc: true
 
 {{< ra "RA3:a,b,c,d,e,f,g,h" >}}
 
+> [!NOTE]
+> **Con 2 horas semanales (1 presencial y 1 online)** las prácticas guiadas se hacen en la sesión **presencial**; la sesión **online** es para la teoría, la autoevaluación y las prácticas marcadas como *online*. Las marcadas como **ampliación** son opcionales: para quien quiera profundizar o subir nota.
+
 | Práctica | Tipo | Nivel | CE principales |
 |---|---|---|---|
 | [3.1 Matriz de permisos y vistas](#práctica-31--matriz-de-permisos-y-vistas) | Guiada | ●○○ | RA3.a, d |
 | [3.2 Sinónimos](#práctica-32--sinónimos) | Guiada | ●○○ | RA3.b |
 | [3.3 Roles y usuarios del instituto](#práctica-33--roles-y-usuarios-del-instituto) | Guiada | ●●○ | RA3.c, e, f, g |
-| [3.4 Auditoría de notas y revisión de seguridad](#práctica-34--auditoría-de-notas-y-revisión-de-seguridad) | Autónoma | ●●○ | RA3.h |
-| [3.5 Reto: tutoría](#práctica-35--reto-tutoría) | Reto | ●●● | RA3.a, e, g |
+| [3.4 Auditoría de notas y revisión de seguridad](#práctica-34--auditoría-de-notas-y-revisión-de-seguridad) | Autónoma · *online* | ●●○ | RA3.h |
+| [3.5 Reto: tutoría](#práctica-35--reto-tutoría) | Reto · *ampliación* | ●●● | RA3.a, e, g |
 | [Proyecto EduGest · Tema 3](#proyecto-edugest--tema-3) | Proyecto | ●●○ | RA3.a–h |
 
 ---

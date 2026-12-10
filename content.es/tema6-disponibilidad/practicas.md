@@ -8,10 +8,13 @@ bookToc: true
 
 {{< ra "RA6:a,b,c,d,e,f,g" >}}
 
+> [!NOTE]
+> **Con 2 horas semanales (1 presencial y 1 online)** las prácticas guiadas se hacen en la sesión **presencial**; la sesión **online** es para la teoría, la autoevaluación y las prácticas marcadas como *online*. Las marcadas como **ampliación** son opcionales: para quien quiera profundizar o subir nota.
+
 | Práctica | Tipo | Nivel | CE principales |
 |---|---|---|---|
 | [6.1 EduGest distribuido](#práctica-61--edugest-distribuido) | Guiada | ●●○ | RA6.a, b, c |
-| [6.2 Integrar la base de datos de la sede](#práctica-62--integrar-la-base-de-datos-de-la-sede) | Autónoma | ●●○ | RA6.d |
+| [6.2 Integrar la base de datos de la sede](#práctica-62--integrar-la-base-de-datos-de-la-sede) | Autónoma · *ampliación* | ●●○ | RA6.d |
 | [6.3 Réplicas del catálogo](#práctica-63--réplicas-del-catálogo) | Guiada | ●●● | RA6.e, f |
 | [6.4 Simulacro de caída de nodos](#práctica-64--simulacro-de-caída-de-nodos) | Guiada | ●●○ | RA6.g |
 | [Proyecto EduGest · Tema 6](#proyecto-edugest--tema-6) | Proyecto | ●●● | RA6.a–g |

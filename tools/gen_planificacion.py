@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera data/planificacion.json para ASGBD (60 h, 3 h por semana).
+"""Genera data/planificacion.json para ASGBD (2 h por semana: 1 presencial y 1 online).
 
 Parte del calendario escolar (festivos y vacaciones) de data/calendario_base.json
 y reparte las horas de cada tema entre los días de clase del módulo.
@@ -9,16 +9,16 @@ Cambia DIAS_CLASE o REPARTO cuando se conozca el horario definitivo.
 """
 import datetime as dt, json, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIAS_CLASE = {0, 2, 3}          # lunes, miércoles y jueves (SUPOSICIÓN: ajustar al horario real)
+DIAS_CLASE = {1: "presencial", 3: "online"}   # martes presencial, jueves online (SUPOSICIÓN: ajustar al horario real)
 REPARTO = [                      # (código, nombre, horas) en orden de impartición
-    ("T1", "Instalación del sistema gestor", 10),
-    ("T2", "Configuración del sistema gestor", 9),
-    ("T3", "Control de acceso", 9),
-    ("T4", "Automatización de tareas", 9),
-    ("EV1", "Prueba y revisión de la 1ª evaluación", 3),
-    ("T5", "Monitorización y optimización", 9),
-    ("T6", "Disponibilidad: distribución y replicación", 8),
-    ("EV2", "Prueba y revisión de la 2ª evaluación y final", 3),
+    ("T1", "Instalación del sistema gestor", 9),
+    ("T2", "Configuración del sistema gestor", 7),
+    ("T3", "Control de acceso", 7),
+    ("EV1", "Prueba y revisión de la 1ª evaluación", 2),
+    ("T4", "Automatización de tareas", 8),
+    ("T5", "Monitorización y optimización", 7),
+    ("T6", "Disponibilidad: distribución y replicación", 7),
+    ("EV2", "Prueba y revisión de la 2ª evaluación y final", 2),
 ]
 base = json.load(open(f"{R}/data/calendario_base.json", encoding="utf-8"))
 no_lectivos = {d["d"]: d for d in base["no_lectivos"]}
@@ -33,7 +33,7 @@ while i < len(pend):
             x = dict(no_lectivos[iso]); x["t"] = trim; dias.append(x)
         else:
             c = pend[i][0]
-            dias.append({"d": iso, "k": "lectivo", "u": c, "t": trim, "g": c})
+            dias.append({"d": iso, "k": "lectivo", "u": c, "t": trim, "g": c, "m": DIAS_CLASE[d.weekday()]})
             u = unidades.setdefault(c, {"c": c, "n": pend[i][1], "h": 0, "ini": iso, "fin": iso})
             u["h"] += 1; u["fin"] = iso
             pend[i][2] -= 1

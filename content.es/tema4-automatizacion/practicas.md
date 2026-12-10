@@ -8,12 +8,15 @@ bookToc: true
 
 {{< ra "RA4:a,b,c,d,e,f,g,h" >}}
 
+> [!NOTE]
+> **Con 2 horas semanales (1 presencial y 1 online)** las prácticas guiadas se hacen en la sesión **presencial**; la sesión **online** es para la teoría, la autoevaluación y las prácticas marcadas como *online*. Las marcadas como **ampliación** son opcionales: para quien quiera profundizar o subir nota.
+
 | Práctica | Tipo | Nivel | CE principales |
 |---|---|---|---|
 | [4.1 Copia nocturna de EduGest](#práctica-41--copia-nocturna-de-edugest) | Guiada | ●●○ | RA4.a, b, c, d |
 | [4.2 Informe diario y auditoría de DDL](#práctica-42--informe-diario-y-auditoría-de-ddl) | Guiada | ●●○ | RA4.e, f, g |
 | [4.3 Tareas programadas](#práctica-43--tareas-programadas) | Autónoma | ●●○ | RA4.d |
-| [4.4 Procesos que no rompen nada](#práctica-44--procesos-que-no-rompen-nada) | Autónoma | ●●● | RA4.g, h |
+| [4.4 Procesos que no rompen nada](#práctica-44--procesos-que-no-rompen-nada) | Autónoma · *ampliación* | ●●● | RA4.g, h |
 | [Proyecto EduGest · Tema 4](#proyecto-edugest--tema-4) | Proyecto | ●●○ | RA4.a–h |
 
 ---

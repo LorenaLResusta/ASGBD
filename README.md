@@ -1,6 +1,6 @@
 # Administración de Sistemas Gestores de Bases de Datos · Módulo 0377 (2º ASIR)
 
-Apuntes del módulo profesional **0377. Administración de sistemas gestores de bases de datos** de 2º del ciclo de grado superior ASIR (Real Decreto 1629/2009; 60 horas, 6 resultados de aprendizaje, 49 criterios de evaluación), curso 2026/27. Sitio estático generado con **Hugo** y el tema **hugo-book**, publicado en GitHub Pages: <https://lorenalresusta.github.io/ASGBD/>.
+Apuntes del módulo profesional **0377. Administración de sistemas gestores de bases de datos** de 2º del ciclo de grado superior ASIR (Real Decreto 1629/2009; 6 resultados de aprendizaje, 49 criterios de evaluación; 2 h semanales, 1 presencial y 1 online), curso 2026/27. Sitio estático generado con **Hugo** y el tema **hugo-book**, publicado en GitHub Pages: <https://lorenalresusta.github.io/ASGBD/>.
 
 SGBD de referencia: **Oracle AI Database 26ai Free** en Docker.
 
@@ -18,13 +18,13 @@ Este repositorio es la continuación de **GBD** y reutiliza ejemplos de **BBDD**
 | Tema | RA | Contenido | Horas | Teoría | Prácticas |
 |---|---|---|:-:|---|---|
 | Guía | — | RA/CE, EduGest, entorno, normas de prácticas | — | [guia/](content.es/guia/) | |
-| 1 · Instalación del sistema gestor | RA1 | Arquitectura de Oracle, comparativa de gestores, requisitos, instalación en contenedor y en Oracle Linux, registros | 10 | [teoria](content.es/tema1-instalacion/teoria.md) | [practicas](content.es/tema1-instalacion/practicas.md) |
-| 2 · Configuración del sistema gestor | RA2 | Arranque y parada, parámetros, almacenamiento, cuentas de administración, Oracle Net, PDB, límites de conexión | 9 | [teoria](content.es/tema2-configuracion/teoria.md) | [practicas](content.es/tema2-configuracion/practicas.md) |
-| 3 · Control de acceso | RA3 | Vistas por perfil, sinónimos, usuarios, privilegios, roles, perfiles, auditoría unificada | 9 | [teoria](content.es/tema3-control-acceso/teoria.md) | [practicas](content.es/tema3-control-acceso/practicas.md) |
-| 4 · Automatización de tareas | RA4 | Guiones SQL y shell, cron, PL/SQL de administración, disparadores de sistema, `DBMS_SCHEDULER` | 9 | [teoria](content.es/tema4-automatizacion/teoria.md) | [practicas](content.es/tema4-automatizacion/practicas.md) |
-| 5 · Monitorización y optimización | RA5 | Vistas `V$`, índices, vistas materializadas, planes de ejecución, memoria, alertas, sistema operativo | 9 | [teoria](content.es/tema5-rendimiento/teoria.md) | [practicas](content.es/tema5-rendimiento/practicas.md) |
-| 6 · Distribución y replicación | RA6 | Enlaces de BD, fragmentación, 2PC, integración, réplicas maestro-esclavo y en cadena, caída de nodos | 8 | [teoria](content.es/tema6-disponibilidad/teoria.md) | [practicas](content.es/tema6-disponibilidad/practicas.md) |
-| Pruebas de evaluación | — | 1ª evaluación y 2ª (final) | 6 | | |
+| 1 · Instalación del sistema gestor | RA1 | Arquitectura de Oracle, comparativa de gestores, requisitos, instalación en contenedor y en Oracle Linux, registros | 9 | [teoria](content.es/tema1-instalacion/teoria.md) | [practicas](content.es/tema1-instalacion/practicas.md) |
+| 2 · Configuración del sistema gestor | RA2 | Arranque y parada, parámetros, almacenamiento, cuentas de administración, Oracle Net, PDB, límites de conexión | 7 | [teoria](content.es/tema2-configuracion/teoria.md) | [practicas](content.es/tema2-configuracion/practicas.md) |
+| 3 · Control de acceso | RA3 | Vistas por perfil, sinónimos, usuarios, privilegios, roles, perfiles, auditoría unificada | 7 | [teoria](content.es/tema3-control-acceso/teoria.md) | [practicas](content.es/tema3-control-acceso/practicas.md) |
+| 4 · Automatización de tareas | RA4 | Guiones SQL y shell, cron, PL/SQL de administración, disparadores de sistema, `DBMS_SCHEDULER` | 8 | [teoria](content.es/tema4-automatizacion/teoria.md) | [practicas](content.es/tema4-automatizacion/practicas.md) |
+| 5 · Monitorización y optimización | RA5 | Vistas `V$`, índices, vistas materializadas, planes de ejecución, memoria, alertas, sistema operativo | 7 | [teoria](content.es/tema5-rendimiento/teoria.md) | [practicas](content.es/tema5-rendimiento/practicas.md) |
+| 6 · Distribución y replicación | RA6 | Enlaces de BD, fragmentación, 2PC, integración, réplicas maestro-esclavo y en cadena, caída de nodos | 7 | [teoria](content.es/tema6-disponibilidad/teoria.md) | [practicas](content.es/tema6-disponibilidad/practicas.md) |
+| Pruebas de evaluación | — | 1ª evaluación y 2ª (final) | 4 | | |
 
 ## Estructura del repositorio
 
@@ -50,7 +50,7 @@ static/recursos/
 ├── scripts/copia_edugest.sh      Tema 4: copia nocturna con expdp y rotación
 └── docker/compose-nodos.yaml     Tema 6: laboratorio con tres nodos Oracle
 tools/
-├── gen_planificacion.py          Reparte las 60 h en los días de clase (cambiar DIAS_CLASE)
+├── gen_planificacion.py          Reparte las horas en los días de clase (DIAS_CLASE: martes presencial, jueves online)
 ├── gen_ra_ce.py                  Regenera guia/ra-ce.md a partir del currículo y de las páginas
 ├── soluciones.py, cifrar_web.py  Soluciones cifradas (igual que en GBD/BBDD)
 ```
@@ -73,7 +73,7 @@ hugo server -D
 
 ## Pendiente (primera versión)
 
-- [ ] Ajustar `DIAS_CLASE` al horario real de 2º ASIR (ahora: lunes, miércoles y jueves, supuesto).
+- [ ] Confirmar qué días son la sesión presencial y la online (ahora: martes y jueves, supuesto) y la fecha de fin (ahora: 18/03/2027).
 - [ ] Traducción al valenciano (`content.val/`, `data/curriculo_val.yaml`).
 - [ ] Soluciones cifradas de las prácticas (`tools/soluciones.py`).
 - [ ] Probar los scripts `asgbd_*.sql` en un Oracle 26ai Free limpio.

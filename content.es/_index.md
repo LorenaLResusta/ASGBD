@@ -10,7 +10,7 @@ Apuntes del módulo profesional **0377. Administración de sistemas gestores de 
 | Característica | Valor |
 |---|---|
 | **Referencia curricular** | Real Decreto 1629/2009, de 30 de octubre (título de ASIR y enseñanzas mínimas) |
-| **Duración** | 60 horas de aula (3 por semana) |
+| **Duración** | 2 horas semanales: 1 presencial y 1 online (49 sesiones en el curso) |
 | **Resultados de aprendizaje** | 6 (RA1 a RA6) con 49 criterios de evaluación |
 | **SGBD** | Oracle AI Database 26ai Free (23.26) |
 | **Proyecto común** | [EduGest: gestión de un centro educativo](/guia/proyecto-edugest), el mismo de GBD |
@@ -36,26 +36,33 @@ El módulo se organiza en **6 temas, uno por cada resultado de aprendizaje (RA)*
 
 | Tema | RA | Resultado de aprendizaje (resumen) | Horas | Del | Al |
 |---|---|---|:-:|---|---|
-| [Tema 1](/tema1-instalacion) · Instalación del sistema gestor | **RA1** | Implanta sistemas gestores de bases de datos | 10 | 09/09/2026 | 30/09/2026 |
-| [Tema 2](/tema2-configuracion) · Configuración del sistema gestor | **RA2** | Configura el sistema gestor según los requisitos de explotación | 9 | 01/10/2026 | 22/10/2026 |
-| [Tema 3](/tema3-control-acceso) · Control de acceso | **RA3** | Vistas, sinónimos, usuarios, privilegios, roles y seguridad | 9 | 26/10/2026 | 12/11/2026 |
-| [Tema 4](/tema4-automatizacion) · Automatización de tareas | **RA4** | Guiones, disparadores y tareas programadas | 9 | 16/11/2026 | 03/12/2026 |
-| | | *Prueba y revisión de la 1ª evaluación* | 3 | 07/12/2026 | 10/12/2026 |
-| [Tema 5](/tema5-rendimiento) · Monitorización y optimización | **RA5** | Monitorización, índices, planes de ejecución y alertas | 9 | 14/12/2026 | 20/01/2027 |
-| [Tema 6](/tema6-disponibilidad) · Distribución y replicación | **RA6** | Bases de datos distribuidas, fragmentación y replicación | 8 | 21/01/2027 | 08/02/2027 |
-| | | *Prueba y revisión de la 2ª evaluación y final* | 3 | 10/02/2027 | 15/02/2027 |
-| | | **Total** | **60** | | |
+| [Tema 1](/tema1-instalacion) · Instalación del sistema gestor | **RA1** | Implanta sistemas gestores de bases de datos | 9 | 10/09/2026 | 08/10/2026 |
+| [Tema 2](/tema2-configuracion) · Configuración del sistema gestor | **RA2** | Configura el sistema gestor según los requisitos de explotación | 7 | 13/10/2026 | 03/11/2026 |
+| [Tema 3](/tema3-control-acceso) · Control de acceso | **RA3** | Vistas, sinónimos, usuarios, privilegios, roles y seguridad | 7 | 05/11/2026 | 26/11/2026 |
+| | | *Prueba y revisión de la 1ª evaluación* | 2 | 01/12/2026 | 03/12/2026 |
+| [Tema 4](/tema4-automatizacion) · Automatización de tareas | **RA4** | Guiones, disparadores y tareas programadas | 8 | 10/12/2026 | 21/01/2027 |
+| [Tema 5](/tema5-rendimiento) · Monitorización y optimización | **RA5** | Monitorización, índices, planes de ejecución y alertas | 7 | 26/01/2027 | 16/02/2027 |
+| [Tema 6](/tema6-disponibilidad) · Distribución y replicación | **RA6** | Bases de datos distribuidas, fragmentación y replicación | 7 | 18/02/2027 | 11/03/2027 |
+| | | *Prueba y revisión de la 2ª evaluación y final* | 2 | 16/03/2027 | 18/03/2027 |
+| | | **Total** | **49** | | |
 
 {{< calendario >}}
 
 > [!CAUTION]
-> **Planificación provisional.** Las fechas suponen **3 sesiones de una hora (lunes, miércoles y jueves)** y el calendario escolar provisional 2026/27 de la Comunitat Valenciana. Cuando se conozca el horario de 2º ASIR, cambia `DIAS_CLASE` en `tools/gen_planificacion.py` y ejecútalo: se regenera `data/planificacion.json`, el calendario se actualiza solo y la compilación falla si las horas de un tema dejan de sumar. Revisa entonces esta tabla.
+> **Planificación provisional.** Las fechas suponen **martes presencial y jueves online** hasta el final del segundo trimestre, con el calendario escolar provisional 2026/27 de la Comunitat Valenciana. Si el horario es otro, cambia `DIAS_CLASE` (y el reparto) en `tools/gen_planificacion.py` y ejecútalo: se regenera `data/planificacion.json`, el calendario se actualiza solo y la compilación falla si las horas de un tema dejan de sumar.
 
-### Criterios de la planificación
+### Cómo se trabaja con 2 horas semanales
 
-- **Un tema por RA**, con horas proporcionales a sus criterios de evaluación (54 horas de clase para 49 CE).
-- **Dos evaluaciones** de 3 horas: la 1ª al terminar los RA1 a RA4 y la 2ª (y final) al terminar RA5 y RA6.
-- **Práctica en el aula, ampliación fuera.** Las prácticas guiadas y la tarea de EduGest se hacen en clase; los retos son trabajo personal.
+Es un módulo **corto**, así que cada semana tiene un papel fijo:
+
+| Sesión | Modalidad | Qué se hace |
+|---|---|---|
+| 1 h | **Online** | Teoría del tema (lectura guiada de estos apuntes), autoevaluación y prácticas cortas marcadas como *online* |
+| 1 h | **Presencial** | Práctica guiada en el aula sobre el contenedor Oracle de cada alumno y tarea de EduGest |
+
+- **Un tema por RA**, con horas proporcionales a sus criterios de evaluación (45 horas para 49 CE).
+- **Dos evaluaciones** de 2 horas: la prueba en la sesión presencial y la revisión en la online.
+- **Núcleo y ampliación.** Cada tema marca qué prácticas son el núcleo (se hacen en clase) y cuáles son *ampliación* opcional.
 
 ## Temas
 

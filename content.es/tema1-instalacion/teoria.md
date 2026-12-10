@@ -23,17 +23,17 @@ Un sistema gestor de bases de datos (SGBD) no es "un programa que guarda tablas"
 
 ### Temporalización
 
-{{< sesiones unidad="T1" horas="10" >}}
+{{< sesiones unidad="T1" horas="9" >}}
 items:
-  - {h: 2, tipo: T, t: "Elementos de un SGBD: instancia y base de datos en Oracle", ref: "§1"}
-  - {h: 1, tipo: T, t: "Principales gestores y criterios de selección", ref: "§2"}
-  - {h: 1, tipo: T, t: "Requisitos de software y hardware", ref: "§3"}
-  - {h: 3, tipo: P, t: "Instalación en contenedor y en Oracle Linux", ref: "Prácticas 1.2 y 1.3"}
-  - {h: 2, tipo: P, t: "Registros e incidencias de la instalación", ref: "§5 · Práctica 1.4"}
-  - {h: 1, tipo: P, t: "Verificación y servidor de EduGest", ref: "§6 · Proyecto"}
+  - {h: 2, tipo: T, t: "Online · Elementos de un SGBD: instancia y base de datos en Oracle", ref: "§1"}
+  - {h: 1, tipo: T, t: "Online · Gestores, criterios de selección y requisitos", ref: "§2 y §3 · Práctica 1.1"}
+  - {h: 2, tipo: P, t: "Presencial · Instalación en contenedor documentada", ref: "Práctica 1.2"}
+  - {h: 1, tipo: T, t: "Online · Registros y mensajes de error", ref: "§5"}
+  - {h: 1, tipo: P, t: "Presencial · Incidencias provocadas", ref: "Práctica 1.4"}
+  - {h: 1, tipo: T, t: "Online · Verificación y autoevaluación", ref: "§6 a §8"}
+  - {h: 1, tipo: P, t: "Presencial · Servidor de EduGest", ref: "Proyecto"}
 autonomo:
-  - "Práctica 1.1 (comparativa y selección de gestor)"
-  - "Autoevaluación del tema"
+  - "Práctica 1.3 (instalación en Oracle Linux): ampliación opcional"
 {{< /sesiones >}}
 
 ---

@@ -5,7 +5,7 @@ weight: 1
 
 # Resultados de aprendizaje y criterios de evaluación
 
-El módulo **0377. Administración de sistemas gestores de bases de datos** (2º de Administración de Sistemas Informáticos en Red, ASIR) se rige por el **Real Decreto 1629/2009, de 30 de octubre**, que establece el título y sus enseñanzas mínimas. El módulo tiene **6 resultados de aprendizaje (RA)** con **49 criterios de evaluación (CE)** y se imparte en **60 horas de aula** (3 por semana).
+El módulo **0377. Administración de sistemas gestores de bases de datos** (2º de Administración de Sistemas Informáticos en Red, ASIR) se rige por el **Real Decreto 1629/2009, de 30 de octubre**, que establece el título y sus enseñanzas mínimas. El módulo tiene **6 resultados de aprendizaje (RA)** con **49 criterios de evaluación (CE)** y se imparte con **2 horas semanales** (1 presencial y 1 online), 49 sesiones en el curso.
 
 > [!IMPORTANT]
 > Un **resultado de aprendizaje** describe lo que sabrás hacer al terminar el módulo. Un **criterio de evaluación** es una evidencia concreta que demuestra que lo has conseguido. Cada tema, práctica y ejercicio de estos apuntes indica qué CE trabaja.
@@ -16,14 +16,14 @@ El módulo se organiza en **6 temas, uno por cada RA** (el tema 1 desarrolla el 
 
 | RA | Resultado de aprendizaje | Tema | Horas |
 |---|---|---|:-:|
-| **RA1** | Implanta sistemas gestores de bases de datos analizando sus características y ajustándose a los requerimientos del sistema. | [Tema 1](/tema1-instalacion) | 10 |
-| **RA2** | Configura el sistema gestor de bases de datos interpretando las especificaciones técnicas y los requisitos de explotación. | [Tema 2](/tema2-configuracion) | 9 |
-| **RA3** | Implanta métodos de control de acceso utilizando asistentes, herramientas gráficas y comandos del lenguaje del sistema gestor. | [Tema 3](/tema3-control-acceso) | 9 |
-| **RA4** | Automatiza tareas de administración del gestor describiéndolas y utilizando guiones de sentencias. | [Tema 4](/tema4-automatizacion) | 9 |
-| **RA5** | Optimiza el rendimiento del sistema aplicando técnicas de monitorización y realizando adaptaciones. | [Tema 5](/tema5-rendimiento) | 9 |
-| **RA6** | Aplica criterios de disponibilidad analizándolos y ajustando la configuración del sistema gestor. | [Tema 6](/tema6-disponibilidad) | 8 |
-| | *Pruebas de evaluación (2 × 3 h)* | | 6 |
-| | **Total** | | **60** |
+| **RA1** | Implanta sistemas gestores de bases de datos analizando sus características y ajustándose a los requerimientos del sistema. | [Tema 1](/tema1-instalacion) | 9 |
+| **RA2** | Configura el sistema gestor de bases de datos interpretando las especificaciones técnicas y los requisitos de explotación. | [Tema 2](/tema2-configuracion) | 7 |
+| **RA3** | Implanta métodos de control de acceso utilizando asistentes, herramientas gráficas y comandos del lenguaje del sistema gestor. | [Tema 3](/tema3-control-acceso) | 7 |
+| **RA4** | Automatiza tareas de administración del gestor describiéndolas y utilizando guiones de sentencias. | [Tema 4](/tema4-automatizacion) | 8 |
+| **RA5** | Optimiza el rendimiento del sistema aplicando técnicas de monitorización y realizando adaptaciones. | [Tema 5](/tema5-rendimiento) | 7 |
+| **RA6** | Aplica criterios de disponibilidad analizándolos y ajustando la configuración del sistema gestor. | [Tema 6](/tema6-disponibilidad) | 7 |
+| | *Pruebas de evaluación (2 × 2 h)* | | 4 |
+| | **Total** | | **49** |
 
 ```mermaid
 flowchart LR

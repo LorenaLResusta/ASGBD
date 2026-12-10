@@ -30,7 +30,7 @@ weight: 1
 
 # Resultados de aprendizaje y criterios de evaluación
 
-El módulo **0377. Administración de sistemas gestores de bases de datos** (2º de Administración de Sistemas Informáticos en Red, ASIR) se rige por el **Real Decreto 1629/2009, de 30 de octubre**, que establece el título y sus enseñanzas mínimas. El módulo tiene **6 resultados de aprendizaje (RA)** con **49 criterios de evaluación (CE)** y se imparte en **60 horas de aula** (3 por semana).
+El módulo **0377. Administración de sistemas gestores de bases de datos** (2º de Administración de Sistemas Informáticos en Red, ASIR) se rige por el **Real Decreto 1629/2009, de 30 de octubre**, que establece el título y sus enseñanzas mínimas. El módulo tiene **6 resultados de aprendizaje (RA)** con **49 criterios de evaluación (CE)** y se imparte con **2 horas semanales** (1 presencial y 1 online), 49 sesiones en el curso.
 
 > [!IMPORTANT]
 > Un **resultado de aprendizaje** describe lo que sabrás hacer al terminar el módulo. Un **criterio de evaluación** es una evidencia concreta que demuestra que lo has conseguido. Cada tema, práctica y ejercicio de estos apuntes indica qué CE trabaja.
@@ -74,7 +74,7 @@ weight: 1
 
 # Resultats d'aprenentatge i criteris d'avaluació
 
-El mòdul **0372. Gestió de bases de dades** (1r d'Administració de Sistemes Informàtics en Xarxa, ASIR) es regix pel **Reial decret 1629/2009, de 30 d'octubre**, que establix el títol i els seus ensenyaments mínims. El mòdul té **6 resultats d'aprenentatge (RA)** amb **47 criteris d'avaluació (CE)**. Estos apunts s'impartixen en **160 hores d'aula** (5 per setmana): el RD fixa 105 hores com a mínim, i el currículum de la Comunitat Valenciana amplia el mòdul fins a les 160.
+El mòdul **0377. Administració de sistemes gestors de bases de dades** (2n d'Administració de Sistemes Informàtics en Xarxa, ASIR) es regix pel **Reial decret 1629/2009, de 30 d'octubre**, que establix el títol i els seus ensenyaments mínims. El mòdul té **6 resultats d'aprenentatge (RA)** amb **49 criteris d'avaluació (CE)** i s'impartix amb **2 hores setmanals** (1 presencial i 1 en línia).
 
 > [!IMPORTANT]
 > Un **resultat d'aprenentatge** descriu el que sabràs fer en acabar el mòdul. Un **criteri d'avaluació** és una evidència concreta que demostra que ho has aconseguit. Cada tema, pràctica i exercici d'estos apunts indica quins CE treballa.
@@ -125,7 +125,7 @@ def main():
             ra = f'RA{i}'
             tb.append(f"| **{ra}** | {cur[ra]['titulo']} | [Tema {i}](/{carpeta[str(i)]}) | {plan['T'+str(i)]['h']} |")
         ev = sum(plan[e]['h'] for e in plan if e.startswith('EV'))
-        tb.append(f"| | *{'Pruebas de evaluación (2 × 3 h)' if lang=='es' else 'Proves d\'avaluació (2 × 3 h)'}* | | {ev} |")
+        tb.append(f"| | *{'Pruebas de evaluación (2 × 2 h)' if lang=='es' else 'Proves d\'avaluació (2 × 2 h)'}* | | {ev} |")
         tot = sum(u['h'] for u in plan.values())
         tb.append(f"| | **Total** | | **{tot}** |")
         lines = ['```mermaid', 'flowchart LR']

@@ -8,12 +8,15 @@ bookToc: true
 
 {{< ra "RA5:a,b,c,d,e,f,g,h" >}}
 
+> [!NOTE]
+> **Con 2 horas semanales (1 presencial y 1 online)** las prácticas guiadas se hacen en la sesión **presencial**; la sesión **online** es para la teoría, la autoevaluación y las prácticas marcadas como *online*. Las marcadas como **ampliación** son opcionales: para quien quiera profundizar o subir nota.
+
 | Práctica | Tipo | Nivel | CE principales |
 |---|---|---|---|
 | [5.1 Panel de monitorización](#práctica-51--panel-de-monitorización) | Guiada | ●○○ | RA5.a |
 | [5.2 La semana de evaluación](#práctica-52--la-semana-de-evaluación) | Guiada | ●●○ | RA5.b, c, d, f |
 | [5.3 Memoria y alertas](#práctica-53--memoria-y-alertas) | Autónoma | ●●○ | RA5.e, g |
-| [5.4 Ajustes del sistema operativo](#práctica-54--ajustes-del-sistema-operativo) | Autónoma | ●●○ | RA5.h |
+| [5.4 Ajustes del sistema operativo](#práctica-54--ajustes-del-sistema-operativo) | Autónoma · *ampliación* | ●●○ | RA5.h |
 | [Proyecto EduGest · Tema 5](#proyecto-edugest--tema-5) | Proyecto | ●●● | RA5.a–h |
 
 ---

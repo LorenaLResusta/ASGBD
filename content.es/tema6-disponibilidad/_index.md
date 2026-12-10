@@ -17,4 +17,4 @@ El instituto abre una **sede** en otra localidad. Cada sede gestiona su alumnado
 | [Teoría](/tema6-disponibilidad/teoria) | Bases de datos distribuidas, fragmentación, enlaces de base de datos, transparencia, transacciones distribuidas, replicación con vistas materializadas, replicación en cadena, caída de nodos y alta disponibilidad |
 | [Prácticas](/tema6-disponibilidad/practicas) | Laboratorio de nodos, EduGest distribuido, integración de una base de datos existente, réplicas maestro-esclavo y en cadena, simulacro de caída |
 
-**Duración:** 8 horas de aula, del 21/01/2027 al 08/02/2027.
+**Duración:** 7 horas (1 presencial y 1 online por semana), del 18/02/2027 al 11/03/2027.

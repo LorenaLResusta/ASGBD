@@ -21,17 +21,17 @@ bookToc: true
 
 ### Temporalización
 
-{{< sesiones unidad="T5" horas="9" >}}
+{{< sesiones unidad="T5" horas="7" >}}
 items:
-  - {h: 1, tipo: T, t: "Método de trabajo y herramientas de monitorización", ref: "§1 y §2"}
-  - {h: 1, tipo: P, t: "Panel de monitorización", ref: "Práctica 5.1"}
-  - {h: 1, tipo: T, t: "Índices y vistas materializadas; planes de ejecución", ref: "§3 a §5"}
-  - {h: 2, tipo: P, t: "La semana de evaluación: diagnóstico y mejora", ref: "Práctica 5.2"}
-  - {h: 1, tipo: T, t: "Estructura, memoria y alertas", ref: "§6 a §8"}
-  - {h: 2, tipo: P, t: "Memoria y alertas", ref: "Práctica 5.3"}
-  - {h: 1, tipo: P, t: "Ajustes del sistema operativo", ref: "§9 · Práctica 5.4"}
+  - {h: 1, tipo: T, t: "Online · Método de trabajo y herramientas de monitorización", ref: "§1 y §2"}
+  - {h: 1, tipo: P, t: "Presencial · Panel de monitorización", ref: "Práctica 5.1"}
+  - {h: 1, tipo: T, t: "Online · Índices, vistas materializadas y planes de ejecución", ref: "§3 a §5"}
+  - {h: 2, tipo: P, t: "Presencial · La semana de evaluación", ref: "Práctica 5.2"}
+  - {h: 1, tipo: T, t: "Online · Estructura, memoria, alertas y sistema operativo", ref: "§6 a §10"}
+  - {h: 1, tipo: P, t: "Presencial · Memoria y alertas", ref: "Práctica 5.3"}
 autonomo:
-  - "Proyecto EduGest · informe de rendimiento antes/después"
+  - "Proyecto EduGest · informe de rendimiento"
+  - "Práctica 5.4 (ajustes del sistema operativo): ampliación opcional"
 {{< /sesiones >}}
 
 ---

@@ -17,4 +17,4 @@ Un administrador que hace a mano cada noche la copia, el informe y la limpieza a
 | [Teoría](/tema4-automatizacion/teoria) | Por qué automatizar, herramientas y métodos de ejecución, guiones de shell y SQL, PL/SQL de administración, disparadores de sistema, DBMS_SCHEDULER y cron |
 | [Prácticas](/tema4-automatizacion/practicas) | Copia nocturna con cron, informe diario, auditoría de DDL, tarea programada, consistencia |
 
-**Duración:** 9 horas de aula, del 16/11/2026 al 03/12/2026.
+**Duración:** 8 horas (1 presencial y 1 online por semana), del 10/12/2026 al 21/01/2027.

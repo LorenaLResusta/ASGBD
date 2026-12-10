@@ -8,13 +8,16 @@ bookToc: true
 
 {{< ra "RA2:a,b,c,d,e,f,g,h" >}}
 
+> [!NOTE]
+> **Con 2 horas semanales (1 presencial y 1 online)** las prácticas guiadas se hacen en la sesión **presencial**; la sesión **online** es para la teoría, la autoevaluación y las prácticas marcadas como *online*. Las marcadas como **ampliación** son opcionales: para quien quiera profundizar o subir nota.
+
 | Práctica | Tipo | Nivel | CE principales |
 |---|---|---|---|
 | [2.1 Ciclo de arranque y parada](#práctica-21--ciclo-de-arranque-y-parada) | Guiada | ●○○ | RA2.a |
 | [2.2 Red, clientes y cuentas de administración](#práctica-22--red-clientes-y-cuentas-de-administración) | Guiada | ●●○ | RA2.c, d, e |
-| [2.3 Una PDB para EduGest](#práctica-23--una-pdb-para-edugest) | Autónoma | ●●○ | RA2.b, f |
+| [2.3 Una PDB para EduGest](#práctica-23--una-pdb-para-edugest) | Autónoma · *ampliación* | ●●○ | RA2.b, f |
 | [2.4 Límites de conexión](#práctica-24--límites-de-conexión) | Autónoma | ●●○ | RA2.g |
-| [Proyecto EduGest · Tema 2](#proyecto-edugest--tema-2) | Proyecto | ●○○ | RA2.h |
+| [Proyecto EduGest · Tema 2](#proyecto-edugest--tema-2) | Proyecto · *online* | ●○○ | RA2.h |
 
 > [!IMPORTANT]
 > Antes de empezar, haz un **snapshot** del volumen (ver [entorno §6](/guia/entorno#6-snapshots-volver-atrás)).

@@ -21,16 +21,18 @@ bookToc: true
 
 ### Temporalización
 
-{{< sesiones unidad="T6" horas="8" >}}
+{{< sesiones unidad="T6" horas="7" >}}
 items:
-  - {h: 1, tipo: T, t: "Bases de datos distribuidas y fragmentación", ref: "§1 y §2"}
-  - {h: 1, tipo: T, t: "Enlaces de base de datos, transparencia y transacciones distribuidas", ref: "§3 y §4"}
-  - {h: 2, tipo: P, t: "EduGest distribuido e integración de la sede", ref: "Prácticas 6.1 y 6.2"}
-  - {h: 1, tipo: T, t: "Replicación: maestro-esclavos y en cadena", ref: "§5 y §6"}
-  - {h: 2, tipo: P, t: "Réplicas del catálogo", ref: "Práctica 6.3"}
-  - {h: 1, tipo: P, t: "Simulacro de caída de nodos", ref: "§7 · Práctica 6.4"}
+  - {h: 1, tipo: T, t: "Online · Bases de datos distribuidas y fragmentación", ref: "§1 y §2"}
+  - {h: 1, tipo: T, t: "Online · Enlaces, transparencia y transacciones distribuidas", ref: "§3 y §4"}
+  - {h: 1, tipo: P, t: "Presencial · EduGest distribuido", ref: "Práctica 6.1"}
+  - {h: 1, tipo: T, t: "Online · Integración y replicación", ref: "§5 y §6"}
+  - {h: 1, tipo: P, t: "Presencial · Réplicas del catálogo", ref: "Práctica 6.3"}
+  - {h: 1, tipo: T, t: "Online · Caída de nodos y autoevaluación", ref: "§7 y §8"}
+  - {h: 1, tipo: P, t: "Presencial · Simulacro de caída de nodos", ref: "Práctica 6.4"}
 autonomo:
   - "Proyecto EduGest · 60_distribucion.sql"
+  - "Práctica 6.2 (integrar la base de datos de la sede): ampliación opcional"
 {{< /sesiones >}}
 
 Laboratorio: {{< recurso "docker/compose-nodos.yaml" >}} (ver [entorno §7](/guia/entorno#7-laboratorio-de-varios-nodos-tema-6)).

@@ -22,17 +22,17 @@ bookToc: true
 
 ### Temporalización
 
-{{< sesiones unidad="T2" horas="9" >}}
+{{< sesiones unidad="T2" horas="7" >}}
 items:
-  - {h: 2, tipo: T, t: "Arranque, parada y parámetros de la instancia", ref: "§1 y §2"}
-  - {h: 1, tipo: P, t: "Ciclo de arranque y parada", ref: "Práctica 2.1"}
-  - {h: 1, tipo: T, t: "Motor de almacenamiento y cuentas de administración", ref: "§3 y §4"}
-  - {h: 1, tipo: T, t: "Listener, clientes y red", ref: "§5"}
-  - {h: 2, tipo: P, t: "Red, clientes y cuentas", ref: "Práctica 2.2"}
-  - {h: 1, tipo: P, t: "PDB de EduGest con valores por defecto", ref: "§6 · Práctica 2.3"}
-  - {h: 1, tipo: P, t: "Límites de conexión", ref: "§7 · Práctica 2.4"}
+  - {h: 1, tipo: T, t: "Online · Arranque, parada y parámetros", ref: "§1 y §2"}
+  - {h: 1, tipo: P, t: "Presencial · Ciclo de arranque y parada", ref: "Práctica 2.1"}
+  - {h: 1, tipo: T, t: "Online · Almacenamiento, cuentas de administración y Oracle Net", ref: "§3 a §5"}
+  - {h: 2, tipo: P, t: "Presencial · Red, clientes y cuentas", ref: "Práctica 2.2"}
+  - {h: 1, tipo: T, t: "Online · Valores por defecto, conexiones y documentación", ref: "§6 a §9"}
+  - {h: 1, tipo: P, t: "Presencial · Límites de conexión", ref: "Práctica 2.4"}
 autonomo:
   - "Proyecto EduGest · capítulo de configuración del manual"
+  - "Práctica 2.3 (PDB para EduGest): ampliación opcional"
 {{< /sesiones >}}
 
 ---

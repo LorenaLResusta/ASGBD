@@ -20,17 +20,17 @@ bookToc: true
 
 ### Temporalización
 
-{{< sesiones unidad="T3" horas="9" >}}
+{{< sesiones unidad="T3" horas="7" >}}
 items:
-  - {h: 1, tipo: T, t: "Mínimo privilegio y matriz de permisos", ref: "§1"}
-  - {h: 1, tipo: T, t: "Vistas por tipo de usuario y sinónimos", ref: "§2 y §3"}
-  - {h: 2, tipo: P, t: "Vistas y sinónimos de EduGest", ref: "Prácticas 3.1 y 3.2"}
-  - {h: 1, tipo: T, t: "Usuarios, privilegios y roles", ref: "§4 a §6"}
-  - {h: 2, tipo: P, t: "Roles y usuarios del instituto", ref: "Práctica 3.3"}
-  - {h: 1, tipo: T, t: "Perfiles, auditoría y requisitos de seguridad", ref: "§7 y §8"}
-  - {h: 1, tipo: P, t: "Auditoría de notas", ref: "Práctica 3.4"}
+  - {h: 1, tipo: T, t: "Online · Mínimo privilegio, vistas por usuario y sinónimos", ref: "§1 a §3"}
+  - {h: 1, tipo: P, t: "Presencial · Vistas y sinónimos de EduGest", ref: "Prácticas 3.1 y 3.2"}
+  - {h: 1, tipo: T, t: "Online · Usuarios, privilegios y roles", ref: "§4 a §6"}
+  - {h: 2, tipo: P, t: "Presencial · Roles y usuarios del instituto", ref: "Práctica 3.3"}
+  - {h: 1, tipo: T, t: "Online · Perfiles, auditoría y requisitos de seguridad", ref: "§7 y §8"}
+  - {h: 1, tipo: T, t: "Online · Auditoría de notas y autoevaluación", ref: "Práctica 3.4 · §9"}
 autonomo:
   - "Proyecto EduGest · 10_seguridad.sql"
+  - "Práctica 3.5 (reto de tutoría): ampliación opcional"
 {{< /sesiones >}}
 
 Todo el tema se apoya en el script {{< recurso "sql/asgbd_10_seguridad.sql" >}}, que puedes ejecutar como `SYSTEM` sobre el EduGest de GBD.

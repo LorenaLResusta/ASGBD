@@ -21,17 +21,18 @@ bookToc: true
 
 ### Temporalización
 
-{{< sesiones unidad="T4" horas="9" >}}
+{{< sesiones unidad="T4" horas="8" >}}
 items:
-  - {h: 1, tipo: T, t: "Por qué automatizar; herramientas y métodos de ejecución", ref: "§1 y §2"}
-  - {h: 1, tipo: T, t: "Guiones SQL*Plus y de shell; cron", ref: "§3"}
-  - {h: 2, tipo: P, t: "Copia nocturna de EduGest", ref: "Práctica 4.1"}
-  - {h: 1, tipo: T, t: "PL/SQL de administración y control de flujo", ref: "§4"}
-  - {h: 1, tipo: T, t: "Disparadores de sistema y DBMS_SCHEDULER", ref: "§5 y §6"}
-  - {h: 2, tipo: P, t: "Informe diario, auditoría de DDL y tareas programadas", ref: "Prácticas 4.2 y 4.3"}
-  - {h: 1, tipo: P, t: "Integridad y consistencia en los procesos automáticos", ref: "§7 · Práctica 4.4"}
+  - {h: 1, tipo: T, t: "Online · Por qué automatizar; herramientas y métodos de ejecución", ref: "§1 y §2"}
+  - {h: 1, tipo: T, t: "Online · Guiones SQL*Plus y de shell; cron", ref: "§3"}
+  - {h: 2, tipo: P, t: "Presencial · Copia nocturna de EduGest", ref: "Práctica 4.1"}
+  - {h: 1, tipo: T, t: "Online · PL/SQL de administración y disparadores de sistema", ref: "§4 y §5"}
+  - {h: 1, tipo: P, t: "Presencial · Informe diario y auditoría de DDL", ref: "Práctica 4.2"}
+  - {h: 1, tipo: T, t: "Online · DBMS_SCHEDULER, integridad y autoevaluación", ref: "§6 a §8"}
+  - {h: 1, tipo: P, t: "Presencial · Tareas programadas", ref: "Práctica 4.3"}
 autonomo:
   - "Proyecto EduGest · 20_automatizacion.sql"
+  - "Práctica 4.4 (procesos que no rompen nada): ampliación opcional"
 {{< /sesiones >}}
 
 Scripts del tema: {{< recurso "sql/asgbd_20_automatizacion.sql" >}} y {{< recurso "scripts/copia_edugest.sh" >}}.
