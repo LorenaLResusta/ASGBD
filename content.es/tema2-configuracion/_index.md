@@ -18,3 +18,9 @@ Instalar no basta: un gestor recién instalado tiene contraseñas de aula, acept
 | [Prácticas](/tema2-configuracion/practicas) | Ciclo de arranque, red y clientes, PDB de EduGest, límites de conexión |
 
 **Duración:** 7 horas (1 presencial y 1 online por semana), del 13/10/2026 al 03/11/2026.
+
+## Conexiones con otros temas y módulos
+
+Conceptos de este tema que también aparecen en otros temas de ASGBD y en otros módulos. El [mapa de conceptos](/guia/conceptos) los reúne todos.
+
+{{< conexiones-tema >}}

@@ -1,0 +1,10 @@
+{{- /* Resuelve un enlace interno "/ruta#ancla" de data/conexiones.yaml. Devuelve dict url, pagina. Error si la página no existe. */ -}}
+{{- $page := .page -}}
+{{- $partes := split .ruta "#" -}}
+{{- $destino := $page.GetPage (index $partes 0) -}}
+{{- if not $destino -}}
+  {{- errorf "conexiones: la página %q no existe (enlace %q)" (index $partes 0) .ruta -}}
+{{- end -}}
+{{- $url := $destino.RelPermalink -}}
+{{- if gt (len $partes) 1 }}{{ $url = printf "%s#%s" $url (index $partes 1) }}{{ end -}}
+{{- return (dict "url" $url "pagina" $destino) -}}

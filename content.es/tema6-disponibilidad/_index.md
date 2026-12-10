@@ -18,3 +18,9 @@ El instituto abre una **sede** en otra localidad. Cada sede gestiona su alumnado
 | [Prácticas](/tema6-disponibilidad/practicas) | Laboratorio de nodos, EduGest distribuido, integración de una base de datos existente, réplicas maestro-esclavo y en cadena, simulacro de caída |
 
 **Duración:** 7 horas (1 presencial y 1 online por semana), del 18/02/2027 al 11/03/2027.
+
+## Conexiones con otros temas y módulos
+
+Conceptos de este tema que también aparecen en otros temas de ASGBD y en otros módulos. El [mapa de conceptos](/guia/conceptos) los reúne todos.
+
+{{< conexiones-tema >}}

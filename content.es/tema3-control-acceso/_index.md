@@ -18,3 +18,9 @@ Cada persona del instituto necesita ver **una parte distinta** de EduGest: secre
 | [Prácticas](/tema3-control-acceso/practicas) | Matriz de permisos, vistas y sinónimos, roles y usuarios, auditoría de notas |
 
 **Duración:** 7 horas (1 presencial y 1 online por semana), del 05/11/2026 al 26/11/2026.
+
+## Conexiones con otros temas y módulos
+
+Conceptos de este tema que también aparecen en otros temas de ASGBD y en otros módulos. El [mapa de conceptos](/guia/conceptos) los reúne todos.
+
+{{< conexiones-tema >}}

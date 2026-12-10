@@ -1,0 +1,25 @@
+{{- /*
+  Mapa completo de data/conexiones.yaml: matriz concepto × módulo y un recuadro por concepto. Uso: {{< mapa-conceptos >}}
+*/ -}}
+{{- $data := hugo.Data.conexiones -}}
+{{- $orden := slice "gbd" "bbdd" "sad" "iaw" "docker" "kubernetes" "despliegue" "mantenimiento" "bbdd-nube" -}}
+{{- range $k, $_ := $data.modulos }}{{ if not (in $orden $k) }}{{ $orden = $orden | append $k }}{{ end }}{{ end -}}
+{{- $total := 0 -}}
+<div class="bd-conex-matriz-wrap">
+<table class="bd-conex-matriz">
+<thead><tr><th>Concepto</th><th title="Administración de Sistemas Gestores de Bases de Datos">ASGBD</th>
+{{- range $k := $orden }}{{ $m := index $data.modulos $k }}<th title="{{ $m.nombre }} · {{ $m.ciclo }}"><a href="{{ $m.url }}">{{ $m.sigla }}</a></th>{{ end }}</tr></thead>
+<tbody>
+{{- range $c := $data.conceptos }}
+<tr><td><a href="#{{ $c.id }}">{{ $c.nombre }}</a></td><td>{{ len $c.asgbd }}</td>
+{{- $total = add $total (len $c.asgbd) -}}
+{{- range $k := $orden }}{{ $n := 0 }}{{ range $c.fuera }}{{ if eq (index . 0) $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ $total = add $total $n }}<td>{{ if $n }}{{ $n }}{{ end }}</td>{{ end }}</tr>
+{{- end }}
+</tbody>
+</table>
+</div>
+<p class="bd-conex-total">{{ len $data.conceptos }} conceptos y {{ $total }} enlaces.</p>
+{{- range $c := $data.conceptos }}
+<h3 id="{{ $c.id }}">{{ $c.nombre }}</h3>
+{{ partial "conexiones/concepto.html" (dict "c" $c "page" $.Page "data" $data) }}
+{{- end -}}

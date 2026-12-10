@@ -5,7 +5,7 @@ weight: 2
 
 # Proyecto transversal: EduGest
 
-**EduGest** es la base de datos de gestión académica de un instituto de Formación Profesional ficticio, el *IES Serra Gelada*. En **GBD (1º ASIR)** se diseñó y construyó; en **ASGBD** el centro nos contrata como **administradores**: hay que instalar el servidor, darle acceso a secretaría, profesorado y dirección, automatizar las tareas nocturnas, vigilar el rendimiento en plena evaluación y abrir una segunda sede que comparte datos con la central.
+**EduGest** es la base de datos de gestión académica de un instituto de Formación Profesional ficticio, el *IES Serra Gelada*. En **[GBD (1º ASIR)](https://lorenalresusta.github.io/GBD/guia/proyecto-edugest/)** se diseñó y construyó (y en [BBDD](https://lorenalresusta.github.io/BBDD/guia/proyecto-edugest/), de DAM y DAW, se programó con PL/SQL); en **ASGBD** el centro nos contrata como **administradores**: hay que instalar el servidor, darle acceso a secretaría, profesorado y dirección, automatizar las tareas nocturnas, vigilar el rendimiento en plena evaluación y abrir una segunda sede que comparte datos con la central.
 
 > [!NOTE]
 > El esquema y los datos son **los mismos que en [GBD](https://lorenalresusta.github.io/GBD/guia/proyecto-edugest/)**. Si ya los tienes cargados en tu contenedor, no hace falta volver a crearlos.
@@ -43,6 +43,8 @@ weight: 2
 | Tema 4 | Automatización: copia nocturna, informe diario, auditoría de DDL y limpieza programada. | `20_automatizacion.sql` + `scripts/*.sh` |
 | Tema 5 | Rendimiento: diagnóstico de las consultas de evaluación, índices y alertas. | Informe de rendimiento antes/después |
 | Tema 6 | Sede nueva: base de datos distribuida y réplica del catálogo. | `60_distribucion.sql` + prueba de caída de nodo |
+
+{{< conexiones "edugest" >}}
 
 ## 3. Modelo de referencia
 
@@ -135,7 +137,7 @@ erDiagram
 
 ### Restricciones que no recoge el diagrama
 
-Algunas reglas de negocio no se pueden expresar con claves ni con `CHECK` de una sola fila. Se documentan en el tema 2 (RA2.i) y se comprueban en el tema 5 con guiones de sentencias:
+Algunas reglas de negocio no se pueden expresar con claves ni con `CHECK` de una sola fila. Se documentan en el [tema 2](/tema2-configuracion/teoria) (RA2.i) y se comprueban en el [tema 5](/tema5-rendimiento/teoria) con guiones de sentencias:
 
 1. El jefe de un departamento debe **pertenecer** a ese departamento.
 2. Un alumno solo puede matricularse en módulos del **ciclo de su grupo**, salvo autorización.
@@ -152,8 +154,8 @@ Los scripts están escritos para **Oracle AI Database 26ai Free**. También func
 | {{< recurso "sql/edugest_00_usuario.sql" >}} | Crea el usuario/esquema `EDUGEST` | `SYSTEM` en `FREEPDB1` |
 | {{< recurso "sql/edugest_01_esquema.sql" >}} | Tablas, restricciones, índices y comentarios | `EDUGEST` |
 | {{< recurso "sql/edugest_02_datos.sql" >}} | Datos de ejemplo del curso 2025-26 | `EDUGEST` |
-| {{< recurso "sql/asgbd_10_seguridad.sql" >}} | Vistas, sinónimos, roles, perfiles y usuarios de ejemplo (tema 3) | `SYSTEM` en `FREEPDB1` |
-| {{< recurso "sql/asgbd_20_automatizacion.sql" >}} | Auditoría de DDL, informe y tareas programadas (tema 4) | `SYSTEM` en `FREEPDB1` |
+| {{< recurso "sql/asgbd_10_seguridad.sql" >}} | Vistas, sinónimos, roles, perfiles y usuarios de ejemplo ([tema 3](/tema3-control-acceso/teoria)) | `SYSTEM` en `FREEPDB1` |
+| {{< recurso "sql/asgbd_20_automatizacion.sql" >}} | Auditoría de DDL, informe y tareas programadas ([tema 4](/tema4-automatizacion/teoria)) | `SYSTEM` en `FREEPDB1` |
 
 ```bash
 # Desde la carpeta donde hayas descargado los scripts (SQLcl)

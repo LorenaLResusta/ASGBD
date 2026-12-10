@@ -83,6 +83,8 @@ FROM   v$sql ORDER BY elapsed_time DESC FETCH FIRST 10 ROWS ONLY;
 SELECT sid, blocking_session, event, seconds_in_wait FROM v$session WHERE blocking_session IS NOT NULL;
 ```
 
+{{< conexiones "monitorizacion" >}}
+
 ---
 
 ## 3. Índices: ventajas e inconvenientes
@@ -139,6 +141,8 @@ CREATE INDEX edugest.ix_mv_notas_curso ON edugest.mv_notas_modulo (curso_academi
 
 Con `ENABLE QUERY REWRITE`, el optimizador puede usar la vista materializada **aunque la consulta pregunte a la tabla**.
 
+{{< conexiones "vistas-sinonimos" >}}
+
 ---
 
 ## 5. Rendimiento de las consultas
@@ -168,6 +172,8 @@ SET AUTOTRACE TRACEONLY EXPLAIN STATISTICS
 | `Cost` | Solo sirve para comparar planes de **la misma** sentencia |
 | `consistent gets` en AUTOTRACE | Bloques leídos: la medida más fiable del trabajo de una consulta |
 
+{{< conexiones "indices-optimizacion" >}}
+
 ---
 
 ## 6. Optimizar la estructura de la base de datos
@@ -176,16 +182,18 @@ SET AUTOTRACE TRACEONLY EXPLAIN STATISTICS
 |---|---|
 | **Estadísticas al día** | `EXEC DBMS_STATS.GATHER_SCHEMA_STATS('EDUGEST');` (Oracle lo hace cada noche con su tarea automática) |
 | Tipos de datos adecuados | No guardar fechas en `VARCHAR2` (impide usar índices y obliga a convertir) |
-| Índices en claves ajenas | Ya están en el script de GBD: evitan bloqueos al borrar en la tabla padre |
+| Índices en claves ajenas | Ya están en el [script de GBD](https://lorenalresusta.github.io/GBD/tema3-diseno-fisico/practicas/#práctica-36--índices-y-secuencias-en-edugest): evitan [bloqueos](https://lorenalresusta.github.io/GBD/tema5-modificacion/dml-teoria/#8-concurrencia-y-bloqueos) al borrar en la tabla padre |
 | Particionado | `falta_asistencia` particionada por curso académico: las consultas de un curso leen solo su partición |
 | Recuperar espacio | `ALTER TABLE … ENABLE ROW MOVEMENT; ALTER TABLE … SHRINK SPACE;` tras purgas masivas |
 | Desnormalización controlada | Resúmenes con vistas materializadas en lugar de recalcular |
-| Tablas organizadas por índice | Tablas pequeñas consultadas por clave (tema 2) |
+| Tablas organizadas por índice | Tablas pequeñas consultadas por clave ([tema 2](/tema2-configuracion/teoria#3-motor-de-base-de-datos-y-organización-del-almacenamiento)) |
 
 ```sql
 SELECT table_name, num_rows, last_analyzed, stale_stats
 FROM   dba_tab_statistics WHERE owner = 'EDUGEST';
 ```
+
+{{< conexiones "diseno-desnormalizacion" >}}
 
 ---
 
@@ -208,8 +216,10 @@ SELECT pga_target_for_estimate/1024/1024 mb, estd_pga_cache_hit_percentage FROM 
 | Memoria compartida | `SGA_TARGET` (gestión automática de sus componentes) |
 | Memoria de ordenación | `PGA_AGGREGATE_TARGET` |
 | Sentencias repetidas | Variables de enlace en las aplicaciones (evitan analizar cada vez: `V$SQL.executions`) |
-| Conexiones | `PROCESSES` y perfiles (tema 2); *pool* de conexiones en la aplicación |
+| Conexiones | `PROCESSES` ([tema 2](/tema2-configuracion/teoria#7-parámetros-relativos-a-las-conexiones)) y [perfiles](/tema3-control-acceso/teoria#7-perfiles); *pool* de conexiones en la aplicación |
 | Prioridades | *Resource Manager*: limitar la CPU de los informes de dirección frente a secretaría |
+
+{{< conexiones "arquitectura-sgbd" >}}
 
 ---
 
@@ -232,7 +242,7 @@ SELECT object_name, reason, suggested_action FROM dba_outstanding_alerts;
 SELECT * FROM dba_thresholds WHERE object_name = 'USERS';
 ```
 
-Las alertas que Oracle no trae se **programan**: el informe diario del tema 4 o un job cada 5 minutos que revise `V$SESSION` y registre las sesiones bloqueadas más de 60 segundos.
+Las alertas que Oracle no trae se **programan**: el [informe diario del tema 4](/tema4-automatizacion/practicas#práctica-42--informe-diario-y-auditoría-de-ddl) o un [job](/tema4-automatizacion/teoria#6-tareas-programadas-con-dbms_scheduler) cada 5 minutos que revise `V$SESSION` y registre las sesiones bloqueadas más de 60 segundos.
 
 ---
 
@@ -253,6 +263,8 @@ vmstat 2 5        # columnas si/so distintas de 0 = el sistema está intercambia
 iostat -x 2 3     # %util cercano a 100 = disco saturado
 docker stats oracle26ai
 ```
+
+{{< conexiones "recursos-sistema" >}}
 
 ---
 
@@ -278,6 +290,14 @@ docker stats oracle26ai
 {{< /quiz >}}
 
 ## Referencias
+
+Apuntes de otros módulos relacionados con este tema (más en el [mapa de conceptos](/guia/conceptos)):
+
+- [BBDD · UD06 · Optimización de consultas](https://lorenalresusta.github.io/BBDD/ud06-consultas/ud06-teoria-avanzada/#10-optimización-de-consultas-y-plan-de-ejecución).
+- [Mantenimiento de contenedores · UD01 · Monitorización y alarmas](https://lorenalresusta.github.io/Mantenimiento-Contenedores/ud01-monitorizacion-alarmas/ud01-teoria/).
+- [BBDD en la nube · UD04 · Bases de datos administradas](https://lorenalresusta.github.io/BBDD-Nube/ud04-bases-datos/ud04-teoria/).
+
+Documentación oficial y otras fuentes:
 
 - [Oracle AI Database Performance Tuning Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/tgdba/).
 - [Oracle AI Database SQL Tuning Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/tgsql/).

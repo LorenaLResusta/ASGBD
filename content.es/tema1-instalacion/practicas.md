@@ -40,6 +40,8 @@ Tres clientes piden consejo: (1) la **secretaría de un instituto** (EduGest, 60
 - [ ] Cada fila de la tabla cita la fuente (documentación oficial) de la que sale el dato.
 - [ ] Las tres recomendaciones son distintas o, si coinciden, se justifica por qué.
 
+{{< conexiones "eleccion-sgbd" >}}
+
 ---
 
 ## Práctica 1.2 · Instalación en contenedor documentada
@@ -97,6 +99,8 @@ Instalar Oracle en un contenedor **comprobando requisitos** y dejando un documen
 - Copiar órdenes con `\` en PowerShell: usa una sola línea o el carácter `` ` ``.
 - Documentar "de memoria" al final: escribe el documento **mientras** instalas.
 
+{{< conexiones "oracle-contenedor" >}}
+
 ---
 
 ## Práctica 1.3 · Instalación en Oracle Linux
@@ -149,6 +153,8 @@ Tu compañero o compañera provoca **una** de estas averías en tu contenedor si
 #### Comprobación
 
 - [ ] Para cada incidencia: síntoma, registro consultado (con la línea exacta), causa y solución.
+
+{{< conexiones "registros-errores" >}}
 
 ---
 

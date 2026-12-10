@@ -42,6 +42,7 @@ content.val/                      Versión en valenciano (pendiente de traducir)
 data/
 ├── curriculo.yaml                RA y CE literales del RD 1629/2009 (módulo 0377)
 ├── calendario_base.json          Festivos y vacaciones 2026/27 (copiados de GBD)
+├── conexiones.yaml               Conceptos enlazados entre temas de ASGBD y con GBD, BBDD, SAD, IAW, Docker, Kubernetes y especialización
 └── planificacion.json            Generado por tools/gen_planificacion.py
 static/recursos/
 ├── sql/edugest_0*.sql            Esquema y datos de EduGest (copiados de GBD)
@@ -53,6 +54,7 @@ tools/
 ├── gen_planificacion.py          Reparte las horas en los días de clase (DIAS_CLASE: días de ejemplo, martes presencial y jueves online)
 ├── gen_ra_ce.py                  Regenera guia/ra-ce.md a partir del currículo y de las páginas
 ├── soluciones.py, cifrar_web.py  Soluciones cifradas (igual que en GBD/BBDD)
+├── comprobar_enlaces.py          Comprueba páginas y apartados (#ancla) de los enlaces de la web construida
 ```
 
 ## Mantenimiento
@@ -63,6 +65,16 @@ python3 tools/gen_ra_ce.py           # tras añadir o cambiar shortcodes ra / pr
 ```
 
 La compilación falla si las horas de la temporalización de un tema no coinciden con `data/planificacion.json`.
+
+### Enlaces entre conceptos
+
+Los recuadros **🔗 Conexiones** de la teoría y las prácticas, la tabla de conexiones de la portada de cada tema y la página [Mapa de conceptos](content.es/guia/conceptos.md) salen de `data/conexiones.yaml`. Para añadir un enlace, edita solo ese fichero; para mostrar un concepto en un apartado, escribe `{{< conexiones "id" >}}`. Si una ruta interna no existe, Hugo detiene la compilación. Para comprobar también los apartados (`#ancla`) y los enlaces a las otras webs:
+
+```bash
+hugo build -d public
+python3 tools/comprobar_enlaces.py public/            # enlaces internos
+python3 tools/comprobar_enlaces.py public/ ../webs/   # y además las webs de GBD, BBDD, SAD… construidas en ../webs/<repo>
+```
 
 ## Probar en local
 

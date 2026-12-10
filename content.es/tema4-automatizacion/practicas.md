@@ -27,7 +27,7 @@ bookToc: true
 
 {{% steps %}}
 
-1. Lista las tareas que hiciste a mano en GBD (tema 6) y clasifícalas: diaria, semanal, por evento. ¿Cuáles automatizarías y por qué?
+1. Lista las tareas que hiciste a mano en GBD ([tema 6](https://lorenalresusta.github.io/GBD/tema6-aseguramiento/teoria/)) y clasifícalas: diaria, semanal, por evento. ¿Cuáles automatizarías y por qué?
 2. Copia {{< recurso "scripts/copia_edugest.sh" >}} al servidor: `docker cp copia_edugest.sh oracle26ai:/opt/oracle/scripts/`.
 3. Crea `~/.edugest_backup` con la clave de `dba_edugest` y `chmod 600`. Concede a `dba_edugest` lo necesario para Data Pump (`DATAPUMP_EXP_FULL_DATABASE` o permisos sobre el directorio).
 4. Ejecútalo a mano y comprueba el `.dmp` y el `.log`.
@@ -41,17 +41,21 @@ bookToc: true
 - `ORA-39087: directory name is invalid`: el objeto `DIRECTORY` no existe en la PDB o el usuario no tiene permiso.
 - cron no encuentra `expdp`: cron no carga tu perfil; por eso el guion fija `ORACLE_HOME` y `PATH`.
 
+{{< conexiones "copias" >}}
+
 ---
 
 ## Práctica 4.2 · Informe diario y auditoría de DDL
 
 {{< practica num="4.2" tipo="Guiada" duracion="1 sesión" nivel="2" ra="RA4: e, f, g" sgbd="Oracle AI Database 26ai Free" entrega="p4.2-disparadores.sql + evidencias" >}}
 
-1. Ejecuta {{< recurso "sql/asgbd_20_automatizacion.sql" >}} (tras el script del tema 3).
+1. Ejecuta {{< recurso "sql/asgbd_20_automatizacion.sql" >}} (tras el script del [tema 3](/tema3-control-acceso/teoria)).
 2. Como `EDUGEST`, crea y borra una tabla de prueba y añade un comentario a `ALUMNO`. Consulta `dba_edugest.reg_ddl`.
 3. Conéctate como `sec_ana` y `app_edugest`. ¿Quién aparece en `reg_conexion` y por qué?
 4. Haz una tabla con **todos** los eventos que pueden activar un disparador en Oracle y un uso administrativo para cada uno.
 5. Añade un disparador `AFTER SERVERERROR ON DATABASE` que registre los errores `ORA-01017` (contraseña incorrecta).
+
+{{< conexiones "disparadores" >}}
 
 ---
 
@@ -63,6 +67,8 @@ bookToc: true
 2. Lanza el job con `RUN_JOB` y revisa `dba_scheduler_job_run_details`.
 3. Crea un job que cada lunes a las 06:00 **recompile** los objetos inválidos de EduGest (`DBMS_UTILITY.COMPILE_SCHEMA`) y otro que el 1 de septiembre bloquee las cuentas de profesorado que no han entrado en 90 días.
 4. Provoca un fallo en un job (por ejemplo, quitando un privilegio) y localiza el error en el historial.
+
+{{< conexiones "tareas-programadas" >}}
 
 ---
 
@@ -78,6 +84,8 @@ Escribe el procedimiento `pr_cerrar_curso(p_curso)` que, al final de curso, pasa
 - Se niega a cerrar el curso actual.
 
 Demuestra cada requisito con una prueba.
+
+{{< conexiones "transacciones" >}}
 
 ---
 

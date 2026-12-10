@@ -64,6 +64,8 @@ bookToc: true
 - Un `tnsnames.ora` con paréntesis desequilibrados da `ORA-12154`: valida con `tnsping EDUGEST`.
 - Dejar fuera de `TCP.INVITED_NODES` tu propia IP: te quedas sin acceso remoto (entra con `docker exec`).
 
+{{< conexiones "red-conexiones" >}}
+
 ---
 
 ## Práctica 2.3 · Una PDB para EduGest
@@ -71,7 +73,7 @@ bookToc: true
 {{< practica num="2.3" tipo="Autónoma" duracion="1 sesión" nivel="2" ra="RA2: b, f" sgbd="Oracle AI Database 26ai Free" entrega="p2.3-pdb.sql" >}}
 
 1. Crea la PDB `EDUGESTPDB` (teoría §6) con tablespace por defecto `EDUGEST_DATA`, zona horaria `Europe/Madrid` y formato de fecha `DD/MM/YYYY` para las sesiones del esquema (disparador de inicio de sesión o `NLS_DATE_FORMAT` del cliente: justifica cuál).
-2. Crea en ella el usuario `EDUGEST` con los scripts de GBD **sin** indicar tablespace: comprueba que hereda `EDUGEST_DATA`.
+2. Crea en ella el usuario `EDUGEST` con los [scripts de GBD](/guia/proyecto-edugest#4-scripts-descargables) **sin** indicar tablespace: comprueba que hereda `EDUGEST_DATA`.
 3. Convierte `CICLO` en una tabla organizada por índice y justifica si compensa para `MATRICULA`.
 
 ---
@@ -85,6 +87,8 @@ bookToc: true
 3. Deja una sesión inactiva 6 minutos y ejecuta una consulta: ¿qué ocurre?
 4. Configura `SQLNET.EXPIRE_TIME = 10` y `SQLNET.INBOUND_CONNECT_TIMEOUT = 60` y explica qué problema resuelve cada uno.
 5. Consulta `v$resource_limit` y propón un valor de `PROCESSES` para 30 usuarios de secretaría y un servidor de aplicaciones con 20 conexiones.
+
+{{< conexiones "contrasenas-perfiles" >}}
 
 ---
 

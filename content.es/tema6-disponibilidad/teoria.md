@@ -84,6 +84,8 @@ flowchart TB
 
 Una fragmentación es correcta si cumple **completitud** (todo dato está en algún fragmento), **reconstrucción** (se puede rehacer la tabla original) y **disyunción** (en la horizontal, ninguna fila está en dos fragmentos).
 
+{{< conexiones "distribuidas" >}}
+
 ---
 
 ## 3. Base de datos distribuida homogénea con enlaces
@@ -133,6 +135,8 @@ CREATE OR REPLACE VIEW v_alumno_global AS
 > [!WARNING]
 > Un enlace con `CONNECT TO … IDENTIFIED BY` guarda la contraseña en el diccionario. Usa en el nodo remoto un usuario con **solo** los privilegios que necesita el enlace (por ejemplo, `SELECT` sobre las tablas a compartir), nunca `SYSTEM`. Y evita los enlaces `PUBLIC` salvo que todos los usuarios deban usarlos.
 
+{{< conexiones "red-conexiones" >}}
+
 ---
 
 ## 4. Transacciones distribuidas
@@ -157,6 +161,8 @@ COMMIT;      -- 2PC: o se hace en los dos nodos o en ninguno
 ```
 
 Si un nodo cae entre las dos fases, la transacción queda **en duda** (`DBA_2PC_PENDING`). Oracle la resuelve sola al volver el nodo (proceso `RECO`); el DBA puede forzarla con `COMMIT FORCE` o `ROLLBACK FORCE`.
+
+{{< conexiones "transacciones" >}}
 
 ---
 
@@ -237,6 +243,8 @@ CREATE MATERIALIZED VIEW mv_modulo_archivo
 > [!TIP]
 > El segundo nivel usa refresco **completo** porque es el más sencillo y funciona siempre. Los refrescos incrementales sobre otra vista materializada (vistas materializadas *multinivel*) exigen registros de cambios también en el nivel intermedio: es una buena ampliación.
 
+{{< conexiones "replicacion-ha" >}}
+
 ---
 
 ## 7. Efecto de la parada de nodos
@@ -264,6 +272,8 @@ SELECT job, what, failures, broken FROM user_jobs;   -- refrescos programados po
 > [!IMPORTANT]
 > Diseña pensando en la caída: lo que una sede necesita para trabajar **sola** (su alumnado, el catálogo) debe estar en ella, local o replicado. Lo que solo hace falta a veces (estadísticas globales) puede consultarse a distancia.
 
+{{< conexiones "copias" >}}
+
 ---
 
 ## 8. Autoevaluación
@@ -288,6 +298,14 @@ SELECT job, what, failures, broken FROM user_jobs;   -- refrescos programados po
 {{< /quiz >}}
 
 ## Referencias
+
+Apuntes de otros módulos relacionados con este tema (más en el [mapa de conceptos](/guia/conceptos)):
+
+- [BBDD · UD01 · Bases de datos distribuidas](https://lorenalresusta.github.io/BBDD/ud01-introduccion/ud01-teoria/#10-bases-de-datos-distribuidas-y-fragmentación).
+- [SAD · UD07 · Alta disponibilidad](https://lorenalresusta.github.io/Seguridad-y-Alta-Disponibilidad/ud07/ud07-teoria/).
+- [BBDD en la nube · UD06 · Nube híbrida](https://lorenalresusta.github.io/BBDD-Nube/ud06-nube-hibrida/ud06-teoria/).
+
+Documentación oficial y otras fuentes:
 
 - [Oracle AI Database Administrator's Guide: bases de datos distribuidas](https://docs.oracle.com/en/database/oracle/oracle-database/26/admin/).
 - [Oracle AI Database Data Warehousing Guide: vistas materializadas](https://docs.oracle.com/en/database/oracle/oracle-database/26/dwhsg/).

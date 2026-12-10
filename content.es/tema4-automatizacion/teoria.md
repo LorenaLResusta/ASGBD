@@ -47,7 +47,7 @@ Scripts del tema: {{< recurso "sql/asgbd_20_automatizacion.sql" >}} y {{< recurs
 | Informe de estado | Diaria | No ver un tablespace lleno hasta que falla | Procedimiento + `DBMS_SCHEDULER` |
 | Registro de cambios de estructura | Continua | No saber quién borró una columna | Disparador `AFTER DDL` |
 | Purga de registros antiguos | Semanal | Llenar el disco con registros | Procedimiento + `DBMS_SCHEDULER` |
-| Estadísticas del optimizador | Diaria | Planes de ejecución malos (tema 5) | Tarea automática de Oracle |
+| Estadísticas del optimizador | Diaria | Planes de ejecución malos ([tema 5](/tema5-rendimiento/teoria#5-rendimiento-de-las-consultas)) | Tarea automática de Oracle |
 
 Automatizar aporta **regularidad**, **trazabilidad** (cada ejecución deja registro) y **menos errores humanos**. Pero un proceso automático que falla en silencio es peor que uno manual: todo guion debe **comprobar su resultado y avisar**.
 
@@ -104,6 +104,8 @@ El guion {{< recurso "scripts/copia_edugest.sh" >}} hace la copia nocturna con D
 - Comprueba el `.log` de `expdp` antes de dar la copia por buena.
 - Rota las copias para no llenar el disco.
 
+{{< conexiones "copias" >}}
+
 ### 3.3 Programar con cron
 
 ```bash
@@ -119,7 +121,7 @@ crontab -e            # como usuario oracle
 
 ## 4. PL/SQL al servicio de la administración
 
-En BBDD aprendiste PL/SQL para la lógica de la aplicación. El DBA lo usa para **consultar el diccionario y decidir**. El procedimiento `pr_informe_diario` del script recorre los tablespaces con un cursor `FOR` y clasifica el estado con `IF/ELSIF`:
+En BBDD aprendiste [PL/SQL para la lógica de la aplicación](https://lorenalresusta.github.io/BBDD/ud08-plsql/ud08-teoria/#1-programar-dentro-del-servidor) (y en GBD, los [guiones dentro del servidor](https://lorenalresusta.github.io/GBD/tema5-modificacion/guiones-teoria/)). El DBA lo usa para **consultar el diccionario y decidir**. El procedimiento `pr_informe_diario` del script recorre los tablespaces con un cursor `FOR` y clasifica el estado con `IF/ELSIF`:
 
 ```sql
 FOR ts IN (SELECT m.tablespace_name, ROUND(m.used_percent, 2) pct
@@ -162,6 +164,8 @@ END;
 > [!IMPORTANT]
 > **Privilegios y roles.** Un procedimiento con derechos del definidor (el caso por defecto) **no** ve los privilegios que su propietario recibe por roles. Por eso el script concede a `DBA_EDUGEST` privilegios directos (`GRANT SELECT ON sys.dba_users …`) aunque ya tenga el rol `DBA`.
 
+{{< conexiones "guiones-plsql" >}}
+
 ---
 
 ## 5. Disparadores de sistema
@@ -170,7 +174,7 @@ END;
 
 | Nivel | Eventos | Ejemplo |
 |---|---|---|
-| Fila / sentencia (DML) | `INSERT`, `UPDATE`, `DELETE` sobre una tabla o vista | Auditoría de notas de BBDD (UD08 §11.2) |
+| Fila / sentencia (DML) | `INSERT`, `UPDATE`, `DELETE` sobre una tabla o vista | [Auditoría de notas de BBDD (UD08 §11.2)](https://lorenalresusta.github.io/BBDD/ud08-plsql/ud08-teoria/#112-auditoría-de-cambios-de-nota) |
 | Esquema o base de datos (DDL) | `CREATE`, `ALTER`, `DROP`, `TRUNCATE`, `GRANT`, `REVOKE`, `DDL` (todos) | Registrar cambios de estructura de EduGest |
 | Base de datos (sistema) | `LOGON`, `LOGOFF`, `STARTUP`, `SHUTDOWN`, `SERVERERROR` | Registrar conexiones, avisar de errores |
 
@@ -201,6 +205,8 @@ END;
 ALTER TRIGGER dba_edugest.trg_logon_personal DISABLE;   -- desactivar sin borrar
 SELECT trigger_name, triggering_event, status FROM dba_triggers WHERE owner = 'DBA_EDUGEST';
 ```
+
+{{< conexiones "disparadores" "auditoria" >}}
 
 ---
 
@@ -243,6 +249,8 @@ WHERE  owner = 'DBA_EDUGEST' ORDER BY actual_start_date DESC FETCH FIRST 10 ROWS
 | Historial | El que escribas en un log | Automático en el diccionario |
 | Se copia con la base de datos | No | Sí |
 
+{{< conexiones "tareas-programadas" >}}
+
 ---
 
 ## 7. Integridad y consistencia en los procesos automáticos
@@ -256,6 +264,8 @@ WHERE  owner = 'DBA_EDUGEST' ORDER BY actual_start_date DESC FETCH FIRST 10 ROWS
 | **Comprobación del resultado** | El shell busca `successfully completed` en el log de `expdp` |
 | **Límites de seguridad** | `pr_purgar_registros` se niega a borrar menos de 30 días (`RAISE_APPLICATION_ERROR`) |
 | **Bloqueos explícitos** cuando hace falta | `SELECT … FOR UPDATE` antes de un proceso que modifica muchas filas |
+
+{{< conexiones "transacciones" >}}
 
 ---
 
@@ -281,6 +291,15 @@ WHERE  owner = 'DBA_EDUGEST' ORDER BY actual_start_date DESC FETCH FIRST 10 ROWS
 {{< /quiz >}}
 
 ## Referencias
+
+Apuntes de otros módulos relacionados con este tema (más en el [mapa de conceptos](/guia/conceptos)):
+
+- [GBD · Tema 5 · Guiones dentro del servidor](https://lorenalresusta.github.io/GBD/tema5-modificacion/guiones-teoria/).
+- [GBD · Tema 6 · Aseguramiento de la información](https://lorenalresusta.github.io/GBD/tema6-aseguramiento/teoria/).
+- [SAD · UD02 · Copias de seguridad](https://lorenalresusta.github.io/Seguridad-y-Alta-Disponibilidad/ud02/ud02-teoria/#7-copias-de-seguridad-estrategia).
+- [Mantenimiento de contenedores · UD04 · Copias y actualizaciones](https://lorenalresusta.github.io/Mantenimiento-Contenedores/ud04-backup-actualizaciones/ud04-teoria/).
+
+Documentación oficial y otras fuentes:
 
 - [Oracle AI Database PL/SQL Language Reference: disparadores](https://docs.oracle.com/en/database/oracle/oracle-database/26/lnpls/).
 - [Oracle AI Database Administrator's Guide: Oracle Scheduler](https://docs.oracle.com/en/database/oracle/oracle-database/26/admin/).

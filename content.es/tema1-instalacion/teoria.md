@@ -42,7 +42,7 @@ autonomo:
 
 {{< figura src="sgbd-overview.svg" alt="Componentes de un SGBD" caption="Componentes de un SGBD (repaso del tema 1 de GBD)." >}}
 
-En GBD viste los componentes lógicos de un SGBD (diccionario, lenguajes, gestor de transacciones…). Como administrador te interesa cómo se **materializan** en el servidor. En Oracle se distinguen dos cosas que en el día a día se confunden:
+En GBD viste los [componentes lógicos de un SGBD](https://lorenalresusta.github.io/GBD/tema1-introduccion/teoria/#5-arquitectura-y-componentes-de-un-sgbd) (diccionario, lenguajes, gestor de transacciones…). Como administrador te interesa cómo se **materializan** en el servidor. En Oracle se distinguen dos cosas que en el día a día se confunden:
 
 | Concepto | Qué es | Dónde está |
 |---|---|---|
@@ -90,9 +90,11 @@ ps -ef | grep ora_ | grep -v grep
 | Datos (`.dbf`) | Tablas, índices… agrupados en **tablespaces** | `DBA_DATA_FILES` |
 | Control (`.ctl`) | Estructura física: nombres de ficheros, SCN, checkpoints | `V$CONTROLFILE` |
 | Redo log | Historial de cambios para recuperar la instancia | `V$LOG`, `V$LOGFILE` |
-| Parámetros (`spfile<SID>.ora`) | Configuración de la instancia (tema 2) | `V$PARAMETER` |
+| Parámetros (`spfile<SID>.ora`) | Configuración de la instancia ([tema 2](/tema2-configuracion/teoria#2-parámetros-de-la-instancia)) | `V$PARAMETER` |
 | Contraseñas (`orapw<SID>`) | Usuarios con privilegios `SYSDBA`, `SYSOPER`… | `V$PWFILE_USERS` |
 | Alert log y trazas | Registro de sucesos y errores | `V$DIAG_INFO` |
+
+{{< conexiones "diccionario" >}}
 
 ### 1.4 Arquitectura multitenant: CDB y PDB
 
@@ -105,6 +107,8 @@ SELECT con_id, name, open_mode FROM v$pdbs;
 
 > [!TIP]
 > Piensa en la CDB como un **edificio** (instancia, memoria y redo comunes) y en cada PDB como un **piso** con su propia llave: EduGest vive en el piso `FREEPDB1`.
+
+{{< conexiones "arquitectura-sgbd" >}}
 
 ---
 
@@ -128,7 +132,9 @@ SELECT con_id, name, open_mode FROM v$pdbs;
 5. **Ecosistema:** herramientas, comunidad, perfil profesional del equipo.
 
 > [!NOTE]
-> En estos apuntes usamos Oracle porque ya lo conoces de GBD, porque es el gestor de referencia en grandes organizaciones y porque su edición Free tiene las mismas herramientas que la comercial. Los conceptos (instancia, parámetros, privilegios, planes de ejecución, réplicas) existen en todos los gestores con otros nombres.
+> En estos apuntes usamos Oracle porque ya lo conoces de [GBD](https://lorenalresusta.github.io/GBD/tema3-diseno-fisico/teoria/#1-sql-y-oracle), porque es el gestor de referencia en grandes organizaciones y porque su edición Free tiene las mismas herramientas que la comercial. Los conceptos (instancia, parámetros, privilegios, planes de ejecución, réplicas) existen en todos los gestores con otros nombres.
+
+{{< conexiones "eleccion-sgbd" >}}
 
 ---
 
@@ -155,6 +161,8 @@ SELECT con_id, name, open_mode FROM v$pdbs;
 
 > [!WARNING]
 > El error más frecuente al instalar en una VM pequeña es **quedarse sin memoria o sin swap**: el instalador termina pero la instancia no arranca. Comprueba los requisitos **antes** de instalar y anota el resultado en la documentación (RA1.e).
+
+{{< conexiones "recursos-sistema" >}}
 
 ---
 
@@ -201,6 +209,8 @@ Una instalación que no está documentada **no se puede repetir**. El documento 
 - Incidencias encontradas y cómo se resolvieron.
 - Pruebas de verificación.
 
+{{< conexiones "oracle-contenedor" >}}
+
 ---
 
 ## 5. Mensajes de error y ficheros de registro
@@ -233,6 +243,8 @@ Un error de Oracle tiene un **código** y un **texto**. Busca primero el código
 | `ORA-01031: insufficient privileges` al usar `/ as sysdba` | El usuario del SO no está en el grupo `dba` | Conectarse como `oracle` |
 | `ORA-00442` | Segunda instalación de Free en el mismo equipo | Una sola instalación por máquina o contenedor |
 
+{{< conexiones "registros-errores" >}}
+
 ---
 
 ## 6. Verificar el funcionamiento
@@ -249,7 +261,7 @@ SELECT tablespace_name, status FROM dba_tablespaces;
 lsnrctl status          # el listener ofrece los servicios FREE y FREEPDB1
 ```
 
-Y una prueba funcional: crear EduGest con los scripts de GBD y contar las matrículas (143).
+Y una prueba funcional: crear EduGest con los [scripts de GBD](/guia/proyecto-edugest#4-scripts-descargables) y contar las matrículas (143).
 
 ---
 
@@ -283,6 +295,14 @@ Y una prueba funcional: crear EduGest con los scripts de GBD y contar las matrí
 {{< /quiz >}}
 
 ## Referencias
+
+Apuntes de otros módulos relacionados con este tema (más en el [mapa de conceptos](/guia/conceptos)):
+
+- [GBD · Tema 1 · Sistemas de almacenamiento y SGBD](https://lorenalresusta.github.io/GBD/tema1-introduccion/teoria/).
+- [BBDD · UD01 · Introducción a las bases de datos](https://lorenalresusta.github.io/BBDD/ud01-introduccion/ud01-teoria/).
+- [Docker desde cero · UD02 · Contenedores](https://lorenalresusta.github.io/Docker/ud02-contenedores/ud02-teoria/).
+
+Documentación oficial y otras fuentes:
 
 - [Oracle AI Database Free: guía de instalación para Linux](https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinl/).
 - [Oracle AI Database Concepts: arquitectura de memoria, procesos y almacenamiento](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/).

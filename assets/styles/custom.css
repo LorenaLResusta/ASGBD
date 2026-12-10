@@ -433,3 +433,32 @@ details.sol-lock.sol-open .sol-form { display: none; }
 .bd-fold { margin: 1rem 0; }
 .bd-fold > summary { cursor: pointer; font-weight: 700; padding: .45rem .7rem; border: 1px solid var(--gray-200, #ccc); border-radius: .4rem; }
 .bd-fold[open] > summary { margin-bottom: .6rem; }
+
+/* ---------- Conexiones entre conceptos (data/conexiones.yaml) ---------- */
+.bd-conex {
+  --c: #0e7490;
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  border-left: 5px solid var(--c);
+  border-radius: var(--border-radius);
+  background: color-mix(in srgb, var(--c) 6%, transparent);
+  padding: .7rem 1rem .5rem;
+  margin: 1.25rem 0;
+  font-size: .95em;
+}
+.bd-conex-head { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
+.bd-conex-label { font-size: var(--font-size-smallest); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--c); }
+.bd-conex-res { margin: .3rem 0 .5rem; opacity: .85; }
+.bd-conex dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .3rem .9rem; }
+.markdown .bd-conex dl dt { font-weight: 700; white-space: nowrap; margin: 0; }
+.markdown .bd-conex dl dd { margin: 0; }
+.bd-conex-ciclo { display: block; font-weight: 400; font-size: var(--font-size-smallest); opacity: .7; }
+.bd-conex-mapa { margin: .5rem 0 0; font-size: var(--font-size-smallest); text-align: right; }
+@media (max-width: 40rem) { .bd-conex dl { grid-template-columns: 1fr; } .bd-conex dd { margin-bottom: .4rem; } }
+.bd-conex-tabla td { vertical-align: top; font-size: .92em; }
+.bd-conex-matriz-wrap { overflow-x: auto; }
+.bd-conex-matriz { font-size: .82em; }
+.bd-conex-matriz th, .bd-conex-matriz td { text-align: center; padding: .3rem .4rem; }
+.bd-conex-matriz thead th:not(:first-child) { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; vertical-align: bottom; padding: .5rem .2rem; }
+.bd-conex-matriz td:first-child, .bd-conex-matriz th:first-child { text-align: left; }
+.bd-conex-matriz td:not(:first-child):not(:empty) { background: color-mix(in srgb, #0e7490 12%, transparent); font-weight: 600; }
+.bd-conex-total { font-size: var(--font-size-smallest); opacity: .75; }

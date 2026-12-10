@@ -1,0 +1,32 @@
+{{- /* Recuadro de un concepto. Recibe dict c (concepto), page (página actual), data (site.Data.conexiones). */ -}}
+{{- $c := .c -}}{{- $page := .page -}}{{- $mods := .data.modulos -}}
+{{- $internos := slice -}}
+{{- range $c.asgbd -}}
+  {{- $r := partial "conexiones/enlace-interno.html" (dict "page" $page "ruta" (index . 0)) -}}
+  {{- if ne $r.pagina.Path $page.Path -}}
+    {{- $internos = $internos | append (printf "<a href=\"%s\">%s</a>" $r.url (index . 1)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $orden := slice -}}
+{{- range $c.fuera }}{{ if not (in $orden (index . 0)) }}{{ $orden = $orden | append (index . 0) }}{{ end }}{{ end -}}
+<aside class="bd-conex" id="conexiones-{{ $c.id }}">
+  <div class="bd-conex-head"><span class="bd-conex-label">🔗 Conexiones</span> <strong>{{ $c.nombre }}</strong></div>
+  {{- with $c.resumen }}<p class="bd-conex-res">{{ . }}</p>{{ end }}
+  <dl>
+  {{- with $internos }}
+    <dt>En ASGBD</dt><dd>{{ delimit . " · " | safeHTML }}</dd>
+  {{- end }}
+  {{- range $k := $orden }}
+    {{- $m := index $mods $k -}}
+    {{- if not $m }}{{ errorf "conexiones: módulo %q no definido (concepto %q)" $k $c.id }}{{ end }}
+    <dt><a href="{{ $m.url }}" title="{{ $m.nombre }}">{{ $m.sigla }}</a> <span class="bd-conex-ciclo">{{ $m.ciclo }}</span></dt>
+    <dd>
+    {{- $ls := slice -}}
+    {{- range $c.fuera }}{{ if eq (index . 0) $k }}{{ $ls = $ls | append (printf "<a href=\"%s%s\">%s</a>" $m.url (index . 1) (index . 2)) }}{{ end }}{{ end -}}
+    {{ delimit $ls " · " | safeHTML }}</dd>
+  {{- end }}
+  </dl>
+  {{- with site.GetPage "/guia/conceptos" }}{{ if ne .Path $page.Path }}
+  <p class="bd-conex-mapa"><a href="{{ .RelPermalink }}#{{ $c.id }}">Ver en el mapa de conceptos</a></p>
+  {{- end }}{{ end }}
+</aside>
