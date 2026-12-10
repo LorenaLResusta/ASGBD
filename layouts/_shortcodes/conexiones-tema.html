@@ -1,0 +1,30 @@
+{{- /*
+  Resumen de los conceptos que trabaja el tema actual y dónde aparecen en otros temas y módulos.
+  Uso, en el _index.md de un tema: {{< conexiones-tema >}}
+*/ -}}
+{{- $data := hugo.Data.conexiones -}}
+{{- $tema := .Page -}}
+{{- $mapa := (site.GetPage "/guia/conceptos").RelPermalink -}}
+<table class="bd-conex-tabla">
+<thead><tr><th>Concepto</th><th>En este tema</th><th>En otros temas de ASGBD</th><th>En otros módulos</th></tr></thead>
+<tbody>
+{{- range $c := $data.conceptos -}}
+  {{- $aqui := slice -}}{{- $otros := slice -}}
+  {{- range $c.asgbd -}}
+    {{- $r := partial "conexiones/enlace-interno.html" (dict "page" $tema "ruta" (index . 0)) -}}
+    {{- $a := printf "<a href=\"%s\">%s</a>" $r.url (index . 1) -}}
+        {{- if or (eq $r.pagina.Path $tema.Path) (hasPrefix $r.pagina.Path (printf "%s/" $tema.Path)) }}{{ $aqui = $aqui | append $a }}{{ else }}{{ $otros = $otros | append $a }}{{ end -}}
+  {{- end -}}
+  {{- if $aqui -}}
+  {{- $mods := slice -}}
+  {{- range $c.fuera }}{{ $m := index $data.modulos (index . 0) }}{{ if not (in $mods $m.sigla) }}{{ $mods = $mods | append $m.sigla }}{{ end }}{{ end }}
+<tr>
+  <td><a href="{{ $mapa }}#{{ $c.id }}"><strong>{{ $c.nombre }}</strong></a></td>
+  <td>{{ delimit $aqui "<br>" | safeHTML }}</td>
+  <td>{{ with $otros }}{{ delimit . "<br>" | safeHTML }}{{ else }}—{{ end }}</td>
+  <td><a href="{{ $mapa }}#{{ $c.id }}">{{ delimit $mods ", " }}</a></td>
+</tr>
+  {{- end -}}
+{{- end }}
+</tbody>
+</table>

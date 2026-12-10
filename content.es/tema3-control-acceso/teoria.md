@@ -33,7 +33,7 @@ autonomo:
   - "Práctica 3.5 (reto de tutoría): ampliación opcional"
 {{< /sesiones >}}
 
-Todo el tema se apoya en el script {{< recurso "sql/asgbd_10_seguridad.sql" >}}, que puedes ejecutar como `SYSTEM` sobre el EduGest de GBD.
+Todo el tema se apoya en el script {{< recurso "sql/asgbd_10_seguridad.sql" >}}, que puedes ejecutar como `SYSTEM` sobre el [EduGest de GBD](https://lorenalresusta.github.io/GBD/guia/proyecto-edugest/).
 
 ---
 
@@ -70,7 +70,7 @@ flowchart LR
 
 ## 2. Vistas personalizadas para cada tipo de usuario
 
-En BBDD viste las vistas como herramienta de diseño. Para el administrador son una **barrera de seguridad**: se concede acceso a la vista, nunca a la tabla.
+En BBDD viste las [vistas como herramienta de diseño](https://lorenalresusta.github.io/BBDD/ud05-ddl-dcl/ud05-teoria/#9-vistas). Para el administrador son una **barrera de seguridad**: se concede acceso a la vista, nunca a la tabla.
 
 | Técnica | Qué oculta | Ejemplo en EduGest |
 |---|---|---|
@@ -116,6 +116,8 @@ SELECT owner, synonym_name, table_owner, table_name FROM dba_synonyms WHERE tabl
 
 > [!WARNING]
 > Un sinónimo **no concede permisos**: si `prof_marta` no tiene `SELECT` sobre la vista, `SELECT * FROM mis_matriculas` devuelve `ORA-00942`. Y crear sinónimos públicos exige el privilegio `CREATE PUBLIC SYNONYM`, que solo debe tener el DBA.
+
+{{< conexiones "vistas-sinonimos" >}}
 
 ---
 
@@ -191,11 +193,13 @@ GRANT rol_secretaria TO rol_app;
 | `SESSION_ROLES`, `SESSION_PRIVS` | Qué tiene activo la sesión actual |
 
 > [!WARNING]
-> Los privilegios recibidos **a través de un rol** no sirven dentro de procedimientos PL/SQL con derechos del definidor ni para crear vistas sobre objetos de otro esquema. Por eso a veces hace falta concederlos directamente (lo verás en el tema 4).
+> Los privilegios recibidos **a través de un rol** no sirven dentro de procedimientos PL/SQL con derechos del definidor ni para crear vistas sobre objetos de otro esquema (lo verás al [automatizar con PL/SQL en el tema 4](/tema4-automatizacion/teoria#4-plsql-al-servicio-de-la-administración) y en la [UD08 de BBDD](https://lorenalresusta.github.io/BBDD/ud08-plsql/ud08-teoria/#104-procedimientos-transacciones-y-privilegios)). Por eso a veces hace falta concederlos directamente (lo verás en el tema 4).
 
 ### Taller de roles y privilegios
 
 {{< privilegios >}}
+
+{{< conexiones "usuarios-privilegios" >}}
 
 ---
 
@@ -214,6 +218,8 @@ CREATE PROFILE pf_personal LIMIT
 ALTER USER sec_ana PROFILE pf_personal;
 SELECT resource_name, limit FROM dba_profiles WHERE profile = 'PF_PERSONAL';
 ```
+
+{{< conexiones "contrasenas-perfiles" >}}
 
 ---
 
@@ -236,6 +242,8 @@ ORDER  BY event_timestamp DESC;
 SELECT policy_name FROM audit_unified_enabled_policies;
 ```
 
+{{< conexiones "auditoria" >}}
+
 ### 8.2 Lista de comprobación del administrador
 
 - [ ] Ninguna aplicación ni persona usa `SYS`, `SYSTEM` ni la cuenta propietaria del esquema.
@@ -243,8 +251,10 @@ SELECT policy_name FROM audit_unified_enabled_policies;
 - [ ] `PUBLIC` no tiene privilegios sobre objetos de EduGest (`SELECT * FROM dba_tab_privs WHERE grantee = 'PUBLIC' AND owner = 'EDUGEST'`).
 - [ ] Las cuentas personales tienen perfil con caducidad y bloqueo.
 - [ ] Los cambios de notas se auditan y alguien revisa la auditoría.
-- [ ] El puerto 1521 no es accesible desde fuera (tema 2) y el tráfico va cifrado si sale del servidor.
+- [ ] El puerto 1521 no es accesible desde fuera ([tema 2](/tema2-configuracion/teoria#53-restringir-quién-se-conecta)) y el tráfico va [cifrado](https://lorenalresusta.github.io/Seguridad-y-Alta-Disponibilidad/ud03/ud03-teoria/#7-protocolos-seguros-tls-https-y-acme) si sale del servidor.
 - [ ] Los datos personales solo los ven quienes los necesitan (minimización del RGPD).
+
+{{< conexiones "cifrado" >}}
 
 ---
 
@@ -270,6 +280,14 @@ SELECT policy_name FROM audit_unified_enabled_policies;
 {{< /quiz >}}
 
 ## Referencias
+
+Apuntes de otros módulos relacionados con este tema (más en el [mapa de conceptos](/guia/conceptos)):
+
+- [SAD · UD01 · Autenticación y control de acceso](https://lorenalresusta.github.io/Seguridad-y-Alta-Disponibilidad/ud01/ud01-teoria/#8-autenticación-y-control-de-acceso).
+- [SAD · UD04 · Control de acceso y gestión de permisos](https://lorenalresusta.github.io/Seguridad-y-Alta-Disponibilidad/ud04/ud04-teoria/#4-control-de-acceso-y-gestión-de-permisos).
+- [IAW · UD03 · PHP y bases de datos](https://lorenalresusta.github.io/IAW/ud03-php-bases-datos/ud03-teoria/).
+
+Documentación oficial y otras fuentes:
 
 - [Oracle AI Database Security Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/).
 - [BBDD · UD05 · Control de datos](https://lorenalresusta.github.io/BBDD/ud05-ddl-dcl/ud05-teoria/) (apuntes de DAM/DAW en los que se basa este tema).

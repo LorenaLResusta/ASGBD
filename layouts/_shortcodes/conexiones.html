@@ -1,0 +1,10 @@
+{{- /*
+  Recuadro de conexiones de uno o varios conceptos de data/conexiones.yaml. Uso:
+  {{< conexiones "usuarios-privilegios" "contrasenas-perfiles" >}}
+*/ -}}
+{{- $data := hugo.Data.conexiones -}}
+{{- range $id := .Params -}}
+  {{- $c := index (where $data.conceptos "id" $id) 0 -}}
+  {{- if not $c }}{{ errorf "conexiones: el concepto %q no existe en data/conexiones.yaml (%s)" $id $.Page.File.Path }}{{ end -}}
+  {{- partial "conexiones/concepto.html" (dict "c" $c "page" $.Page "data" $data) -}}
+{{- end -}}

@@ -1,0 +1,458 @@
+# Conexiones entre conceptos: dentro de ASGBD y con otros módulos.
+#
+# - «modulos»: las webs de apuntes enlazadas (clave → datos). El orden es el de aparición en los recuadros.
+# - «conceptos»: cada concepto tiene
+#     nombre, resumen   texto del recuadro
+#     asgbd             enlaces internos: ruta de Hugo ("/tema3-control-acceso/teoria#5-privilegios")
+#     fuera             enlaces a otros módulos: [clave del módulo, ruta dentro de su web, texto]
+#
+# Uso en una página:   {{< conexiones "usuarios-privilegios" >}}   (uno o varios conceptos)
+# Resumen de un tema:  {{< conexiones-tema >}}                      (en el _index.md del tema)
+# Mapa completo:       {{< mapa-conceptos >}}                       (guia/conceptos.md)
+# Comprobar enlaces:   python3 tools/comprobar_enlaces.py public/ [carpeta con las webs construidas]
+
+modulos:
+  gbd:
+    sigla: GBD
+    nombre: "Gestión de Bases de Datos"
+    ciclo: 1º ASIR
+    url: https://lorenalresusta.github.io/GBD/
+  bbdd:
+    sigla: BBDD
+    nombre: "Bases de Datos"
+    ciclo: 1º DAM y DAW
+    url: https://lorenalresusta.github.io/BBDD/
+  sad:
+    sigla: SAD
+    nombre: "Seguridad y Alta Disponibilidad"
+    ciclo: 2º ASIR
+    url: https://lorenalresusta.github.io/Seguridad-y-Alta-Disponibilidad/
+  iaw:
+    sigla: IAW
+    nombre: "Implantación de Aplicaciones Web"
+    ciclo: 2º ASIR
+    url: https://lorenalresusta.github.io/IAW/
+  docker:
+    sigla: Docker
+    nombre: "Docker desde cero"
+    ciclo: curso de apoyo
+    url: https://lorenalresusta.github.io/Docker/
+  kubernetes:
+    sigla: Kubernetes
+    nombre: "Kubernetes desde cero"
+    ciclo: curso de apoyo
+    url: https://lorenalresusta.github.io/Kubernetes/
+  despliegue:
+    sigla: Despliegue
+    nombre: "Despliegue de plataformas de contenedores"
+    ciclo: curso de especialización
+    url: https://lorenalresusta.github.io/Despliegue-Contenedores/
+  mantenimiento:
+    sigla: Mantenimiento
+    nombre: "Mantenimiento del sistema de contenedores"
+    ciclo: curso de especialización
+    url: https://lorenalresusta.github.io/Mantenimiento-Contenedores/
+  bbdd-nube:
+    sigla: BBDD en la nube
+    nombre: "Bases de datos y almacenamiento en la nube"
+    ciclo: curso de especialización
+    url: https://lorenalresusta.github.io/BBDD-Nube/
+
+conceptos:
+
+  - id: arquitectura-sgbd
+    nombre: "Arquitectura de un sistema gestor"
+    resumen: "Qué piezas forman un SGBD. En 1º se ven como componentes lógicos; en ASGBD, como memoria, procesos y ficheros que hay que vigilar."
+    asgbd:
+      - ["/tema1-instalacion/teoria#1-elementos-de-un-sistema-gestor", "Tema 1 · Elementos de un sistema gestor"]
+      - ["/tema1-instalacion/teoria#14-arquitectura-multitenant-cdb-y-pdb", "Tema 1 · CDB y PDB"]
+      - ["/tema2-configuracion/teoria#3-motor-de-base-de-datos-y-organización-del-almacenamiento", "Tema 2 · Organización del almacenamiento"]
+      - ["/tema5-rendimiento/teoria#7-optimizar-los-recursos-del-gestor", "Tema 5 · Memoria y procesos al optimizar"]
+    fuera:
+      - [gbd, "tema1-introduccion/teoria/#5-arquitectura-y-componentes-de-un-sgbd", "Tema 1 · Arquitectura y componentes de un SGBD"]
+      - [gbd, "tema1-introduccion/teoria/#51-la-arquitectura-ansisparc-de-tres-niveles", "Tema 1 · ANSI/SPARC"]
+      - [gbd, "tema1-introduccion/teoria/#53-módulos-y-componentes-internos-del-motor", "Tema 1 · Componentes internos del motor"]
+      - [bbdd, "ud01-introduccion/ud01-teoria/#5-arquitectura-y-componentes-de-un-sgbd", "UD01 · Arquitectura y componentes de un SGBD"]
+      - [bbdd, "ud01-introduccion/ud01-teoria/#53-módulos-y-componentes-internos-del-motor", "UD01 · Componentes internos del motor"]
+
+  - id: eleccion-sgbd
+    nombre: "Elegir un sistema gestor"
+    resumen: "Relacional o NoSQL, libre o comercial, en el centro de datos o administrado en la nube."
+    asgbd:
+      - ["/tema1-instalacion/teoria#2-principales-gestores-y-cómo-elegir", "Tema 1 · Principales gestores"]
+      - ["/tema1-instalacion/teoria#21-criterios-de-selección", "Tema 1 · Criterios de selección"]
+      - ["/tema1-instalacion/practicas#práctica-11--comparativa-y-selección-de-gestor", "Práctica 1.1 · Comparativa y selección"]
+    fuera:
+      - [gbd, "tema1-introduccion/teoria/#91-cómo-se-elige-un-sgbd", "Tema 1 · ¿Cómo se elige un SGBD?"]
+      - [gbd, "tema1-introduccion/practicas/#práctica-13--elegir-un-sgbd-para-cada-caso", "Práctica 1.3 · Elegir un SGBD para cada caso"]
+      - [bbdd, "ud01-introduccion/ud01-teoria/#91-cómo-se-elige-un-sgbd", "UD01 · ¿Cómo se elige un SGBD?"]
+      - [bbdd, "ud09-nosql/", "UD09 · Bases de datos NoSQL"]
+      - [bbdd-nube, "ud04-bases-datos/", "UD04 · Bases de datos administradas"]
+
+  - id: oracle-contenedor
+    nombre: "El gestor dentro de un contenedor"
+    resumen: "Oracle Free se instala como imagen de Docker; sus datos viven en un volumen y en Kubernetes se despliega como StatefulSet."
+    asgbd:
+      - ["/guia/entorno#2-oracle-ai-database-26ai-free-en-un-contenedor", "Entorno · Oracle en un contenedor"]
+      - ["/tema1-instalacion/teoria#4-métodos-de-instalación", "Tema 1 · Métodos de instalación"]
+      - ["/tema1-instalacion/practicas#práctica-12--instalación-en-contenedor-documentada", "Práctica 1.2 · Instalación en contenedor"]
+      - ["/guia/entorno#7-laboratorio-de-varios-nodos-tema-6", "Entorno · Laboratorio de varios nodos"]
+    fuera:
+      - [gbd, "guia/entorno/#2-oracle-ai-database-26ai-free-en-un-contenedor", "Entorno · Oracle en un contenedor (usuario)"]
+      - [docker, "ud02-contenedores/ud02-teoria/#1-anatomía-de-docker-run", "UD02 · Anatomía de docker run"]
+      - [docker, "ud05-datos/ud05-teoria/#5-volumen-o-carpeta", "UD05 · ¿Volumen o carpeta?"]
+      - [despliegue, "ud02-motores-contenedores/ud02-teoria/#32-opciones-de-docker-run-que-hay-que-conocer", "UD02 · Opciones de docker run"]
+      - [kubernetes, "ud06-almacenamiento/ud06-teoria/#6-statefulset-para-bases-de-datos", "UD06 · StatefulSet para bases de datos"]
+      - [despliegue, "ud03-kubernetes/ud03-teoria/#62-statefulset", "UD03 · StatefulSet"]
+
+  - id: registros-errores
+    nombre: "Mensajes de error y ficheros de registro"
+    resumen: "El alert log de Oracle, los errores ORA- y los registros del sistema y de los contenedores se leen con el mismo método."
+    asgbd:
+      - ["/tema1-instalacion/teoria#5-mensajes-de-error-y-ficheros-de-registro", "Tema 1 · Mensajes de error y registros"]
+      - ["/tema1-instalacion/teoria#51-leer-un-mensaje-ora-", "Tema 1 · Leer un mensaje ORA-"]
+      - ["/tema1-instalacion/practicas#práctica-14--incidencias-provocadas", "Práctica 1.4 · Incidencias provocadas"]
+      - ["/tema5-rendimiento/teoria#2-herramientas-de-monitorización", "Tema 5 · Herramientas de monitorización"]
+    fuera:
+      - [gbd, "tema6-aseguramiento/teoria/#6-mensajes-de-error-y-ficheros-de-registro", "Tema 6 · Mensajes de error y ficheros de registro"]
+      - [sad, "ud04/ud04-teoria/#10-registros-logs-y-auditoría", "UD04 · Registros (logs) y auditoría"]
+      - [sad, "ud06/ud06-teoria/#61-dónde-quedan-los-registros-y-cómo-interpretarlos-ra4e", "UD06 · Dónde quedan los registros"]
+      - [iaw, "ud01-servidores-web/ud01-ejemplos/#ejemplo-18--leer-una-línea-del-registro-de-errores", "UD01 · Leer el registro de errores de Apache"]
+      - [mantenimiento, "ud03-extraccion-datos/ud03-teoria/#1-registros-en-un-sistema-de-contenedores", "UD03 · Registros en un sistema de contenedores"]
+      - [despliegue, "ud05-seguridad-monitorizacion/ud05-teoria/#82-registros-centralizados", "UD05 · Registros centralizados"]
+
+  - id: red-conexiones
+    nombre: "Conexiones de red al gestor"
+    resumen: "Quién puede llegar al puerto del gestor, cómo se nombra el servicio y si el tráfico viaja cifrado."
+    asgbd:
+      - ["/tema2-configuracion/teoria#5-red-y-clientes-oracle-net", "Tema 2 · Red y clientes Oracle Net"]
+      - ["/tema2-configuracion/teoria#53-restringir-quién-se-conecta", "Tema 2 · Restringir quién se conecta"]
+      - ["/tema2-configuracion/teoria#7-parámetros-relativos-a-las-conexiones", "Tema 2 · Parámetros de conexión"]
+      - ["/tema2-configuracion/practicas#práctica-22--red-clientes-y-cuentas-de-administración", "Práctica 2.2 · Red, clientes y cuentas"]
+      - ["/tema6-disponibilidad/teoria#3-base-de-datos-distribuida-homogénea-con-enlaces", "Tema 6 · Enlaces entre bases de datos"]
+    fuera:
+      - [gbd, "guia/entorno/#3-clientes-para-oracle", "Entorno · Clientes para Oracle"]
+      - [sad, "ud06/ud06-teoria/#2-seguridad-perimetral-zonas-dmz-y-arquitecturas", "UD06 · Seguridad perimetral y DMZ"]
+      - [sad, "ud03/ud03-teoria/#7-protocolos-seguros-tls-https-y-acme", "UD03 · Protocolos seguros: TLS"]
+      - [iaw, "ud01-servidores-web/ud01-teoria/#7-mariadb-ce-ra1c-ra1f", "UD01 · MariaDB junto al servidor web"]
+      - [iaw, "ud01-servidores-web/ud01-ejemplos/#ejemplo-19--localhost-no-es-127001-en-mariadb", "UD01 · localhost no es 127.0.0.1 en MariaDB"]
+      - [kubernetes, "ud04-services/ud04-teoria/#4-el-dns-del-clúster", "UD04 · El DNS del clúster"]
+      - [bbdd-nube, "ud04-bases-datos/ud04-teoria/#5-acceso-seguridad-monitorización-y-auditoría-ce-ra4c", "UD04 · Acceso y seguridad en la nube"]
+
+  - id: usuarios-privilegios
+    nombre: "Usuarios, privilegios y roles"
+    resumen: "Mínimo privilegio en el gestor, en el sistema operativo, en la aplicación web y en el clúster."
+    asgbd:
+      - ["/tema3-control-acceso/teoria#1-mínimo-privilegio-y-matriz-de-permisos", "Tema 3 · Mínimo privilegio"]
+      - ["/tema3-control-acceso/teoria#4-cuentas-de-usuario", "Tema 3 · Cuentas de usuario"]
+      - ["/tema3-control-acceso/teoria#5-privilegios", "Tema 3 · Privilegios"]
+      - ["/tema3-control-acceso/teoria#6-roles-agrupar-y-desagrupar-privilegios", "Tema 3 · Roles"]
+      - ["/tema3-control-acceso/practicas#práctica-33--roles-y-usuarios-del-instituto", "Práctica 3.3 · Roles y usuarios del instituto"]
+      - ["/tema2-configuracion/teoria#4-asegurar-las-cuentas-de-administración", "Tema 2 · Cuentas de administración"]
+      - ["/tema4-automatizacion/teoria#4-plsql-al-servicio-de-la-administración", "Tema 4 · Privilegios dentro de un procedimiento"]
+    fuera:
+      - [gbd, "tema3-diseno-fisico/teoria/#14-usuario-y-esquema", "Tema 3 · Usuario y esquema"]
+      - [bbdd, "ud05-ddl-dcl/ud05-teoria/#10-control-de-datos-usuarios-privilegios-y-roles", "UD05 · Usuarios, privilegios y roles"]
+      - [bbdd, "ud05-ddl-dcl/ud05-teoria/#103-privilegios-de-sistema-y-de-objeto", "UD05 · Privilegios de sistema y de objeto"]
+      - [bbdd, "ud05-ddl-dcl/ud05-practicas/#práctica-57--usuarios-roles-y-privilegios-en-edugest", "Práctica 5.7 · Usuarios y roles en EduGest"]
+      - [bbdd, "ud08-plsql/ud08-teoria/#104-procedimientos-transacciones-y-privilegios", "UD08 · Procedimientos y privilegios"]
+      - [bbdd, "ud09-nosql/ud09-teoria/#102-roles-integrados", "UD09 · Roles en MongoDB"]
+      - [sad, "ud01/ud01-teoria/#85-principio-de-mínimo-privilegio-y-otros-principios-de-diseño", "UD01 · Principio de mínimo privilegio"]
+      - [sad, "ud04/ud04-teoria/#41-modelos-de-control-de-acceso-dac-mac-y-rbac", "UD04 · DAC, MAC y RBAC"]
+      - [iaw, "ud03-php-bases-datos/ud03-practicas/#práctica-36--usuarios-de-la-aplicación-en-la-base-de-datos", "Práctica 3.6 · Usuarios de la aplicación en la base de datos"]
+      - [iaw, "ud05-administracion-cms/ud05-teoria/#1-usuarios-roles-y-capacidades-ce-ra3b", "UD05 · Roles y capacidades en WordPress"]
+      - [despliegue, "ud05-seguridad-monitorizacion/ud05-teoria/#4-control-de-acceso-autenticación-y-rbac", "UD05 · RBAC en Kubernetes"]
+      - [bbdd-nube, "ud04-bases-datos/ud04-teoria/#52-usuarios-y-privilegios", "UD04 · Usuarios y privilegios en la nube"]
+
+  - id: contrasenas-perfiles
+    nombre: "Contraseñas y perfiles"
+    resumen: "Caducidad, bloqueo tras intentos fallidos y cómo se guardan las contraseñas."
+    asgbd:
+      - ["/tema3-control-acceso/teoria#7-perfiles", "Tema 3 · Perfiles"]
+      - ["/tema2-configuracion/teoria#4-asegurar-las-cuentas-de-administración", "Tema 2 · Asegurar las cuentas de administración"]
+      - ["/tema2-configuracion/practicas#práctica-24--límites-de-conexión", "Práctica 2.4 · Límites de conexión"]
+    fuera:
+      - [gbd, "tema1-introduccion/teoria/#72-gestión-segura-de-las-contraseñas-hashing-y-sal", "Tema 1 · Hashing y sal"]
+      - [bbdd, "ud05-ddl-dcl/ud05-teoria/#105-políticas-de-contraseñas-perfiles", "UD05 · Políticas de contraseñas"]
+      - [sad, "ud01/ud01-teoria/#83-políticas-de-contraseñas", "UD01 · Políticas de contraseñas"]
+      - [sad, "ud03/ud03-teoria/#45-almacenamiento-seguro-de-contraseñas", "UD03 · Almacenamiento seguro de contraseñas"]
+      - [sad, "ud04/ud04-teoria/#25-ataques-a-contraseñas", "UD04 · Ataques a contraseñas"]
+      - [iaw, "ud03-php-bases-datos/ud03-ejemplos/#ejemplo-313--actualizar-el-hash-de-una-contraseña-al-entrar", "UD03 · Actualizar el hash al entrar"]
+      - [docker, "ud08-buenas-practicas/ud08-practicas/#ejercicio-82--contraseñas-como-secretos", "UD08 · Contraseñas como secretos"]
+
+  - id: vistas-sinonimos
+    nombre: "Vistas y sinónimos"
+    resumen: "La vista como herramienta de diseño (1º) y como barrera de seguridad y de rendimiento (ASGBD)."
+    asgbd:
+      - ["/tema3-control-acceso/teoria#2-vistas-personalizadas-para-cada-tipo-de-usuario", "Tema 3 · Vistas para cada tipo de usuario"]
+      - ["/tema3-control-acceso/teoria#3-sinónimos", "Tema 3 · Sinónimos"]
+      - ["/tema3-control-acceso/practicas#práctica-31--matriz-de-permisos-y-vistas", "Práctica 3.1 · Matriz de permisos y vistas"]
+      - ["/tema3-control-acceso/practicas#práctica-32--sinónimos", "Práctica 3.2 · Sinónimos"]
+      - ["/tema5-rendimiento/teoria#4-índices-en-vistas-vistas-materializadas", "Tema 5 · Vistas materializadas"]
+    fuera:
+      - [bbdd, "ud05-ddl-dcl/ud05-teoria/#9-vistas", "UD05 · Vistas"]
+      - [bbdd, "ud06-consultas/ud06-teoria-avanzada/#7-vistas-con-composiciones", "UD06 · Vistas con composiciones"]
+      - [bbdd, "ud06-consultas/ud06-teoria-avanzada/#73-vistas-actualizables", "UD06 · Vistas actualizables"]
+      - [bbdd, "ud06-consultas/ud06-practicas-avanzadas/#práctica-610--múltiples-selecciones-y-vistas", "Práctica 6.10 · Selecciones y vistas"]
+      - [bbdd, "ud08-plsql/ud08-teoria/#115-disparadores-instead-of-vistas-que-se-pueden-modificar", "UD08 · Disparadores INSTEAD OF"]
+
+  - id: diccionario
+    nombre: "Diccionario de datos y vistas dinámicas"
+    resumen: "Las vistas DBA_, ALL_, USER_ y V$ son la fuente de toda la información del administrador."
+    asgbd:
+      - ["/tema1-instalacion/teoria#13-ficheros", "Tema 1 · Ficheros y vistas V$"]
+      - ["/tema2-configuracion/teoria#2-parámetros-de-la-instancia", "Tema 2 · Parámetros de la instancia"]
+      - ["/tema4-automatizacion/teoria#4-plsql-al-servicio-de-la-administración", "Tema 4 · Consultar el diccionario desde PL/SQL"]
+      - ["/tema5-rendimiento/teoria#2-herramientas-de-monitorización", "Tema 5 · Diccionario y vistas V$ para monitorizar"]
+    fuera:
+      - [gbd, "tema3-diseno-fisico/teoria/#9-diccionario-de-datos", "Tema 3 · Diccionario de datos"]
+      - [gbd, "tema3-diseno-fisico/teoria/#55-consultar-las-restricciones-en-el-diccionario", "Tema 3 · Restricciones en el diccionario"]
+      - [bbdd, "ud05-ddl-dcl/ud05-teoria/#11-diccionario-de-datos", "UD05 · Diccionario de datos"]
+      - [bbdd, "ud05-ddl-dcl/ud05-teoria/#106-consultar-usuarios-y-privilegios", "UD05 · Consultar usuarios y privilegios"]
+      - [bbdd, "ud06-consultas/ud06-teoria-avanzada/#74-consultar-las-vistas-en-el-diccionario", "UD06 · Vistas en el diccionario"]
+
+  - id: auditoria
+    nombre: "Auditoría"
+    resumen: "Saber quién hizo qué y cuándo, en el gestor, en el sistema operativo y en la nube."
+    asgbd:
+      - ["/tema3-control-acceso/teoria#81-auditoría-unificada", "Tema 3 · Auditoría unificada"]
+      - ["/tema3-control-acceso/practicas#práctica-34--auditoría-de-notas-y-revisión-de-seguridad", "Práctica 3.4 · Auditoría de notas"]
+      - ["/tema4-automatizacion/teoria#52-ejemplo-quién-cambia-la-estructura-de-edugest", "Tema 4 · Disparador que audita el DDL"]
+      - ["/tema4-automatizacion/practicas#práctica-42--informe-diario-y-auditoría-de-ddl", "Práctica 4.2 · Informe diario y auditoría de DDL"]
+    fuera:
+      - [bbdd, "ud08-plsql/ud08-teoria/#112-auditoría-de-cambios-de-nota", "UD08 · Auditoría de cambios de nota"]
+      - [bbdd, "ud08-plsql/ud08-teoria/#142-el-mismo-disparador-de-auditoría-en-tres-gestores", "UD08 · El mismo disparador en tres gestores"]
+      - [bbdd, "ud08-plsql/ud08-practicas/#práctica-85--disparadores-de-integridad-y-auditoría", "Práctica 8.5 · Disparadores de auditoría"]
+      - [bbdd, "ud01-introduccion/ud01-practicas/#práctica-15--auditoría-de-protección-de-datos", "Práctica 1.5 · Auditoría de protección de datos"]
+      - [sad, "ud01/ud01-teoria/#81-identificación-autenticación-autorización-y-auditoría", "UD01 · Identificación, autenticación, autorización y auditoría"]
+      - [sad, "ud04/ud04-teoria/#102-auditoría-con-auditd", "UD04 · Auditoría con auditd"]
+      - [iaw, "ud07-ofimatica-web/ud07-ejemplos/#ejemplo-711--buscar-en-el-registro-de-auditoría", "UD07 · Registro de auditoría de Nextcloud"]
+      - [bbdd-nube, "ud04-bases-datos/ud04-teoria/#54-auditoría", "UD04 · Auditoría en la nube"]
+
+  - id: cifrado
+    nombre: "Cifrado de los datos"
+    resumen: "En tránsito (TLS hasta el gestor) y en reposo (ficheros de datos y copias)."
+    asgbd:
+      - ["/tema3-control-acceso/teoria#8-garantizar-los-requisitos-de-seguridad", "Tema 3 · Requisitos de seguridad"]
+      - ["/tema3-control-acceso/teoria#82-lista-de-comprobación-del-administrador", "Tema 3 · Lista de comprobación"]
+      - ["/tema2-configuracion/teoria#5-red-y-clientes-oracle-net", "Tema 2 · Oracle Net"]
+    fuera:
+      - [gbd, "tema1-introduccion/teoria/#71-control-de-acceso-autenticación-y-cifrado", "Tema 1 · Control de acceso, autenticación y cifrado"]
+      - [sad, "ud03/ud03-teoria/#8-cifrado-de-datos-en-reposo-y-gestión-de-claves", "UD03 · Cifrado en reposo y gestión de claves"]
+      - [sad, "ud04/ud04-practicas/#práctica-45--cifrado-de-datos-con-luks", "Práctica 4.5 · Cifrado con LUKS"]
+      - [bbdd, "ud09-nosql/ud09-teoria/#103-cifrado-copias-y-datos-personales", "UD09 · Cifrado, copias y datos personales"]
+      - [bbdd-nube, "ud04-bases-datos/ud04-teoria/#4-cifrado-ce-ra4b", "UD04 · Cifrado de bases de datos en la nube"]
+
+  - id: guiones-plsql
+    nombre: "Guiones y PL/SQL"
+    resumen: "El mismo lenguaje para dos usos. En BBDD y GBD, lógica de la aplicación; en ASGBD, tareas del administrador."
+    asgbd:
+      - ["/tema4-automatizacion/teoria#3-guiones-sqlplus-y-de-shell", "Tema 4 · Guiones SQL*Plus y de shell"]
+      - ["/tema4-automatizacion/teoria#31-un-guion-sql-robusto", "Tema 4 · Un guion SQL robusto"]
+      - ["/tema4-automatizacion/teoria#4-plsql-al-servicio-de-la-administración", "Tema 4 · PL/SQL al servicio de la administración"]
+      - ["/guia/practicas#4-normas-para-los-scripts-sql", "Guía · Normas para los scripts SQL"]
+    fuera:
+      - [gbd, "tema5-modificacion/guiones-teoria/#1-programar-dentro-del-servidor", "Tema 5 · Programar dentro del servidor"]
+      - [gbd, "tema5-modificacion/guiones-teoria/#3-estructura-de-un-bloque-plsql", "Tema 5 · Estructura de un bloque PL/SQL"]
+      - [bbdd, "ud08-plsql/ud08-teoria/#1-programar-dentro-del-servidor", "UD08 · Programar dentro del servidor"]
+      - [bbdd, "ud08-plsql/ud08-teoria/#10-procedimientos-almacenados", "UD08 · Procedimientos almacenados"]
+      - [bbdd, "ud08-plsql/ud08-teoria/#98-excepciones-y-transacciones", "UD08 · Excepciones y transacciones"]
+      - [iaw, "ud02-php/ud02-teoria/#1-lenguajes-de-guiones-de-servidor-ce-ra5a", "UD02 · Lenguajes de guiones de servidor"]
+
+  - id: disparadores
+    nombre: "Disparadores"
+    resumen: "De fila y de sentencia para la aplicación; de sistema (LOGON, DDL, arranque) para el administrador."
+    asgbd:
+      - ["/tema4-automatizacion/teoria#5-disparadores-de-sistema", "Tema 4 · Disparadores de sistema"]
+      - ["/tema4-automatizacion/teoria#51-eventos-que-pueden-activar-un-disparador", "Tema 4 · Eventos que activan un disparador"]
+      - ["/tema4-automatizacion/practicas#práctica-42--informe-diario-y-auditoría-de-ddl", "Práctica 4.2 · Auditoría de DDL"]
+    fuera:
+      - [bbdd, "ud08-plsql/ud08-teoria/#11-disparadores-triggers", "UD08 · Disparadores"]
+      - [bbdd, "ud08-plsql/ud08-teoria/#118-gestionar-los-disparadores-y-los-disparadores-de-sistema", "UD08 · Gestionar disparadores y disparadores de sistema"]
+      - [bbdd, "ud08-plsql/ud08-teoria/#116-la-tabla-mutante-ora-04091-y-el-disparador-compuesto", "UD08 · La tabla mutante"]
+      - [bbdd, "ud08-plsql/ud08-teoria/#119-cuándo-no-usar-un-disparador", "UD08 · Cuándo no usar un disparador"]
+
+  - id: tareas-programadas
+    nombre: "Tareas programadas"
+    resumen: "cron, systemd, DBMS_SCHEDULER y CronJob de Kubernetes resuelven el mismo problema en capas distintas."
+    asgbd:
+      - ["/tema4-automatizacion/teoria#33-programar-con-cron", "Tema 4 · Programar con cron"]
+      - ["/tema4-automatizacion/teoria#6-tareas-programadas-con-dbms_scheduler", "Tema 4 · DBMS_SCHEDULER"]
+      - ["/tema4-automatizacion/teoria#61-cron-o-dbms_scheduler", "Tema 4 · ¿cron o DBMS_SCHEDULER?"]
+      - ["/tema4-automatizacion/practicas#práctica-43--tareas-programadas", "Práctica 4.3 · Tareas programadas"]
+      - ["/tema5-rendimiento/teoria#8-alertas-de-rendimiento", "Tema 5 · Alertas programadas"]
+    fuera:
+      - [bbdd, "ud08-plsql/ud08-teoria/#12-eventos-tareas-programadas", "UD08 · Eventos y tareas programadas"]
+      - [bbdd, "ud08-plsql/ud08-teoria/#121-disparador-procedimiento-o-tarea-programada", "UD08 · ¿Disparador, procedimiento o tarea?"]
+      - [sad, "ud02/ud02-teoria/#8-herramientas-de-copia-y-automatización", "UD02 · Herramientas de copia y automatización"]
+      - [iaw, "ud05-administracion-cms/ud05-ejemplos/#ejemplo-55--copia-con-systemd-en-lugar-de-cron", "UD05 · Copia con systemd en lugar de cron"]
+      - [kubernetes, "ud08-salud-recursos/ud08-teoria/#5-tareas-job-y-cronjob", "UD08 · Job y CronJob"]
+      - [kubernetes, "ud08-salud-recursos/ud08-practicas/#ejercicio-84--copia-nocturna", "Ejercicio 8.4 · Copia nocturna"]
+      - [mantenimiento, "ud04-backup-actualizaciones/ud04-teoria/#3-programar-y-verificar-las-copias", "UD04 · Programar y verificar las copias"]
+
+  - id: copias
+    nombre: "Copias de seguridad y recuperación"
+    resumen: "Copia lógica (Data Pump, dumps) o física (ficheros, volúmenes, instantáneas), con un plan, RPO, RTO y pruebas de restauración."
+    asgbd:
+      - ["/tema4-automatizacion/teoria#32-un-guion-de-shell-que-llama-a-la-base-de-datos", "Tema 4 · Guion de copia nocturna"]
+      - ["/tema4-automatizacion/practicas#práctica-41--copia-nocturna-de-edugest", "Práctica 4.1 · Copia nocturna de EduGest"]
+      - ["/guia/entorno#6-snapshots-volver-atrás", "Entorno · Snapshots para volver atrás"]
+      - ["/tema6-disponibilidad/teoria#7-efecto-de-la-parada-de-nodos", "Tema 6 · Parada de nodos"]
+    fuera:
+      - [gbd, "tema6-aseguramiento/teoria/#1-por-qué-y-cómo-se-hacen-copias", "Tema 6 · Por qué y cómo se hacen copias"]
+      - [gbd, "tema6-aseguramiento/teoria/#3-copia-lógica-con-data-pump-oracle", "Tema 6 · Copia lógica con Data Pump"]
+      - [gbd, "tema6-aseguramiento/practicas/#práctica-65--reto-plan-de-copias-y-simulacro-de-desastre", "Práctica 6.5 · Plan de copias y simulacro"]
+      - [gbd, "tema1-introduccion/teoria/#73-copias-de-seguridad-registros-wal-y-recuperación-ante-desastres", "Tema 1 · Copias, WAL y recuperación"]
+      - [sad, "ud02/ud02-teoria/#7-copias-de-seguridad-estrategia", "UD02 · Estrategia de copias"]
+      - [sad, "ud02/ud02-teoria/#77-política-de-copias-de-seguridad", "UD02 · Política de copias"]
+      - [sad, "ud02/ud02-casos/#caso-2a--el-ransomware-que-borra-las-copias", "UD02 · Caso: el ransomware que borra las copias"]
+      - [iaw, "ud05-administracion-cms/ud05-teoria/#4-copias-de-seguridad-ce-ra3d", "UD05 · Copias de WordPress"]
+      - [docker, "ud05-datos/ud05-teoria/#6-copias-de-seguridad-de-un-volumen", "UD05 · Copia de un volumen"]
+      - [docker, "ud05-datos/ud05-practicas/#ejercicio-54--copia-lógica-con-mariadb-dump", "Ejercicio 5.4 · Copia lógica con mariadb-dump"]
+      - [kubernetes, "ud06-almacenamiento/ud06-teoria/#7-copias-de-seguridad", "UD06 · Copias en Kubernetes"]
+      - [mantenimiento, "ud04-backup-actualizaciones/ud04-teoria/#1-rpo-rto-y-política-de-copias", "UD04 · RPO, RTO y política de copias"]
+      - [mantenimiento, "ud04-backup-actualizaciones/ud04-teoria/#21-copia-lógica-frente-a-copia-de-volumen", "UD04 · Copia lógica frente a copia de volumen"]
+      - [mantenimiento, "ud04-backup-actualizaciones/ud04-practicas/#práctica-41--copia-programada-de-postgresql", "Práctica 4.1 · Copia programada de PostgreSQL"]
+      - [bbdd-nube, "ud04-bases-datos/ud04-teoria/#7-copias-de-seguridad-y-recuperación-ce-ra4e", "UD04 · Copias y recuperación en la nube"]
+
+  - id: transacciones
+    nombre: "Transacciones, concurrencia e integridad"
+    resumen: "ACID, bloqueos e interbloqueos; en ASGBD, además, procesos automáticos y transacciones entre varias bases de datos."
+    asgbd:
+      - ["/tema4-automatizacion/teoria#7-integridad-y-consistencia-en-los-procesos-automáticos", "Tema 4 · Integridad en los procesos automáticos"]
+      - ["/tema4-automatizacion/practicas#práctica-44--procesos-que-no-rompen-nada", "Práctica 4.4 · Procesos que no rompen nada"]
+      - ["/tema6-disponibilidad/teoria#4-transacciones-distribuidas", "Tema 6 · Transacciones distribuidas"]
+      - ["/tema5-rendimiento/teoria#5-rendimiento-de-las-consultas", "Tema 5 · Sesiones bloqueadas y consultas lentas"]
+    fuera:
+      - [gbd, "tema1-introduccion/teoria/#6-integridad-concurrencia-y-transacciones", "Tema 1 · Integridad, concurrencia y transacciones"]
+      - [gbd, "tema5-modificacion/dml-teoria/#6-transacciones-y-propiedades-acid", "Tema 5 · Transacciones y ACID"]
+      - [gbd, "tema5-modificacion/dml-teoria/#8-concurrencia-y-bloqueos", "Tema 5 · Concurrencia y bloqueos"]
+      - [gbd, "tema5-modificacion/dml-teoria/#9-interbloqueos", "Tema 5 · Interbloqueos"]
+      - [gbd, "tema5-modificacion/dml-practicas/#práctica-55--dos-sesiones-un-dato-concurrencia-y-bloqueos", "Práctica 5.5 · Dos sesiones, un dato"]
+      - [bbdd, "ud07-dml-transacciones/ud07-teoria/#6-transacciones-y-propiedades-acid", "UD07 · Transacciones y ACID"]
+      - [bbdd, "ud07-dml-transacciones/ud07-teoria/#10-integridad-referencial-y-restricciones-diferidas", "UD07 · Restricciones diferidas"]
+      - [bbdd, "ud09-nosql/ud09-teoria/#2-transacciones-distribuidas-base-y-el-teorema-cap", "UD09 · BASE y teorema CAP"]
+      - [iaw, "ud03-php-bases-datos/ud03-teoria/#6-modificar-información-y-transacciones-ce-ra6e", "UD03 · Transacciones desde PHP"]
+      - [iaw, "ud03-php-bases-datos/ud03-practicas/#práctica-35--cobro-de-cuotas-con-transacciones", "Práctica 3.5 · Cobro de cuotas con transacciones"]
+
+  - id: monitorizacion
+    nombre: "Monitorización y alertas"
+    resumen: "Medir antes de tocar: métricas del gestor, del sistema y del clúster, y alarmas que avisan antes que los usuarios."
+    asgbd:
+      - ["/tema5-rendimiento/teoria#1-método-medir-cambiar-una-cosa-volver-a-medir", "Tema 5 · Medir, cambiar, volver a medir"]
+      - ["/tema5-rendimiento/teoria#2-herramientas-de-monitorización", "Tema 5 · Herramientas de monitorización"]
+      - ["/tema5-rendimiento/teoria#8-alertas-de-rendimiento", "Tema 5 · Alertas de rendimiento"]
+      - ["/tema5-rendimiento/practicas#práctica-51--panel-de-monitorización", "Práctica 5.1 · Panel de monitorización"]
+      - ["/tema5-rendimiento/practicas#práctica-53--memoria-y-alertas", "Práctica 5.3 · Memoria y alertas"]
+      - ["/tema4-automatizacion/practicas#práctica-42--informe-diario-y-auditoría-de-ddl", "Práctica 4.2 · Informe diario"]
+    fuera:
+      - [sad, "ud04/ud04-teoria/#103-monitorización-centralizada", "UD04 · Monitorización centralizada"]
+      - [sad, "ud04/ud04-practicas/#práctica-49--monitorización-centralizada-con-wazuh", "Práctica 4.9 · Wazuh"]
+      - [despliegue, "ud05-seguridad-monitorizacion/ud05-teoria/#81-prometheus", "UD05 · Prometheus"]
+      - [mantenimiento, "ud01-monitorizacion-alarmas/ud01-teoria/#1-qué-significa-monitorizar-un-sistema-de-contenedores", "UD01 · Qué significa monitorizar"]
+      - [mantenimiento, "ud01-monitorizacion-alarmas/ud01-practicas/#reto--exportador-de-postgresql", "UD01 · Reto: exportador de PostgreSQL"]
+      - [mantenimiento, "ud02-validacion-sistema/ud02-teoria/#5-catálogo-de-alarmas", "UD02 · Catálogo de alarmas"]
+      - [bbdd-nube, "ud04-bases-datos/ud04-teoria/#8-monitorizar-el-rendimiento-ce-ra4f", "UD04 · Monitorizar el rendimiento en la nube"]
+
+  - id: indices-optimizacion
+    nombre: "Índices, planes de ejecución y optimización de consultas"
+    resumen: "En 1º se crea el índice y se lee el plan; en ASGBD se decide con medidas qué índice compensa y cuál sobra."
+    asgbd:
+      - ["/tema5-rendimiento/teoria#3-índices-ventajas-e-inconvenientes", "Tema 5 · Índices: ventajas e inconvenientes"]
+      - ["/tema5-rendimiento/teoria#5-rendimiento-de-las-consultas", "Tema 5 · Rendimiento de las consultas"]
+      - ["/tema5-rendimiento/teoria#4-índices-en-vistas-vistas-materializadas", "Tema 5 · Vistas materializadas"]
+      - ["/tema5-rendimiento/practicas#práctica-52--la-semana-de-evaluación", "Práctica 5.2 · La semana de evaluación"]
+      - ["/tema4-automatizacion/teoria#1-por-qué-automatizar", "Tema 4 · Estadísticas del optimizador"]
+    fuera:
+      - [gbd, "tema3-diseno-fisico/teoria/#8-índices", "Tema 3 · Índices"]
+      - [gbd, "tema3-diseno-fisico/teoria/#laboratorio-cuánto-ayuda-un-índice", "Tema 3 · Laboratorio: ¿cuánto ayuda un índice?"]
+      - [gbd, "tema4-consultas/resumen-teoria/#7-optimización-de-consultas-y-plan-de-ejecución", "Tema 4 · Plan de ejecución"]
+      - [gbd, "tema4-consultas/resumen-teoria/#75-cómo-estropear-un-índice-sin-darse-cuenta", "Tema 4 · Cómo estropear un índice"]
+      - [gbd, "tema4-consultas/resumen-practicas/#práctica-410--optimización-medir-antes-y-después", "Práctica 4.10 · Medir antes y después"]
+      - [bbdd, "ud05-ddl-dcl/ud05-teoria/#8-índices", "UD05 · Índices"]
+      - [bbdd, "ud06-consultas/ud06-teoria-avanzada/#10-optimización-de-consultas-y-plan-de-ejecución", "UD06 · Plan de ejecución"]
+      - [bbdd, "ud06-consultas/ud06-teoria-avanzada/#106-estadísticas", "UD06 · Estadísticas"]
+      - [bbdd, "ud09-nosql/ud09-teoria/#93-comprobar-que-se-usa-explain", "UD09 · explain en MongoDB"]
+      - [iaw, "ud03-php-bases-datos/ud03-ejemplos/#ejemplo-311--explain-antes-y-después-de-un-índice", "UD03 · EXPLAIN antes y después de un índice"]
+      - [iaw, "ud03-php-bases-datos/ud03-teoria/#10-funcionamiento-y-rendimiento-ce-ra6g", "UD03 · Rendimiento de la aplicación"]
+      - [bbdd-nube, "ud04-bases-datos/ud04-teoria/#9-optimizaciones-sencillas-ce-ra4g", "UD04 · Optimizaciones sencillas"]
+      - [bbdd-nube, "ud04-bases-datos/ud04-practicas/#práctica-45--medir-y-optimizar", "Práctica 4.5 · Medir y optimizar"]
+
+  - id: diseno-desnormalizacion
+    nombre: "Diseño y desnormalización"
+    resumen: "Normalizar evita anomalías; a veces el administrador desnormaliza a propósito para ganar velocidad."
+    asgbd:
+      - ["/tema5-rendimiento/teoria#6-optimizar-la-estructura-de-la-base-de-datos", "Tema 5 · Optimizar la estructura"]
+      - ["/guia/proyecto-edugest#3-modelo-de-referencia", "EduGest · Modelo de referencia"]
+    fuera:
+      - [gbd, "tema2-diseno-logico/normalizacion-teoria/#1-por-qué-normalizar-las-anomalías", "Tema 2 · Por qué normalizar"]
+      - [gbd, "tema2-diseno-logico/normalizacion-teoria/#5-desnormalización-controlada", "Tema 2 · Desnormalización controlada"]
+      - [gbd, "tema2-diseno-logico/normalizacion-practicas/#práctica-226--normalizar-o-desnormalizar", "Práctica 2.26 · ¿Normalizar o desnormalizar?"]
+      - [bbdd, "ud07-dml-transacciones/ud07-teoria/#53-tablas-de-resumen", "UD07 · Tablas de resumen"]
+
+  - id: recursos-sistema
+    nombre: "Recursos del equipo y del sistema operativo"
+    resumen: "Memoria, CPU, disco y límites del sistema que hay bajo el gestor, sea una máquina, un contenedor o un volumen en la nube."
+    asgbd:
+      - ["/tema1-instalacion/teoria#32-hardware", "Tema 1 · Requisitos de hardware"]
+      - ["/tema5-rendimiento/teoria#9-el-sistema-operativo", "Tema 5 · El sistema operativo"]
+      - ["/tema5-rendimiento/practicas#práctica-54--ajustes-del-sistema-operativo", "Práctica 5.4 · Ajustes del sistema operativo"]
+    fuera:
+      - [sad, "ud02/ud02-teoria/#43-monitorización-con-smart", "UD02 · Monitorización de discos con SMART"]
+      - [mantenimiento, "ud03-extraccion-datos/ud03-teoria/#6-rendimiento-de-nodos-y-contenedores", "UD03 · Rendimiento de nodos y contenedores"]
+      - [despliegue, "ud05-seguridad-monitorizacion/ud05-teoria/#52-resourcequota-y-limitrange", "UD05 · Límites de recursos en Kubernetes"]
+      - [bbdd-nube, "ud03-bloques-ficheros/ud03-teoria/#21-tipo-clases-y-rendimiento-ce-ra3a-ra3b", "UD03 · Tipos de volumen y rendimiento"]
+
+  - id: distribuidas
+    nombre: "Bases de datos distribuidas y fragmentación"
+    resumen: "Repartir los datos entre sedes sin que la aplicación lo note."
+    asgbd:
+      - ["/tema6-disponibilidad/teoria#1-bases-de-datos-distribuidas", "Tema 6 · Bases de datos distribuidas"]
+      - ["/tema6-disponibilidad/teoria#2-fragmentación", "Tema 6 · Fragmentación"]
+      - ["/tema6-disponibilidad/teoria#5-integrar-bases-de-datos-preexistentes", "Tema 6 · Integrar bases de datos existentes"]
+      - ["/tema6-disponibilidad/practicas#práctica-61--edugest-distribuido", "Práctica 6.1 · EduGest distribuido"]
+      - ["/tema6-disponibilidad/practicas#práctica-62--integrar-la-base-de-datos-de-la-sede", "Práctica 6.2 · Integrar la sede"]
+    fuera:
+      - [bbdd, "ud01-introduccion/ud01-teoria/#10-bases-de-datos-distribuidas-y-fragmentación", "UD01 · Distribuidas y fragmentación"]
+      - [bbdd, "ud01-introduccion/ud01-teoria/#103-políticas-de-fragmentación", "UD01 · Políticas de fragmentación"]
+      - [bbdd, "ud01-introduccion/ud01-practicas/#práctica-14--diseño-de-la-distribución-de-datos", "Práctica 1.4 · Diseño de la distribución"]
+      - [gbd, "tema1-introduccion/teoria/#82-topologías-y-arquitecturas-de-despliegue", "Tema 1 · Topologías de despliegue"]
+      - [bbdd, "ud09-nosql/ud09-teoria/#15-escalado-réplica-y-particionado", "UD09 · Escalado y particionado en NoSQL"]
+      - [bbdd-nube, "ud06-nube-hibrida/ud06-teoria/#7-sincronización-según-la-latencia-ce-ra6e-ra6f-ra6g", "UD06 · Sincronización según la latencia"]
+
+  - id: replicacion-ha
+    nombre: "Replicación y alta disponibilidad"
+    resumen: "Copias vivas de los datos en otros nodos. No sustituyen a las copias de seguridad, porque un borrado también se replica."
+    asgbd:
+      - ["/tema6-disponibilidad/teoria#6-replicación", "Tema 6 · Replicación"]
+      - ["/tema6-disponibilidad/teoria#61-maestro-y-varios-esclavos", "Tema 6 · Maestro y varios esclavos"]
+      - ["/tema6-disponibilidad/teoria#62-replicación-en-cadena", "Tema 6 · Replicación en cadena"]
+      - ["/tema6-disponibilidad/teoria#7-efecto-de-la-parada-de-nodos", "Tema 6 · Efecto de la parada de nodos"]
+      - ["/tema6-disponibilidad/practicas#práctica-63--réplicas-del-catálogo", "Práctica 6.3 · Réplicas del catálogo"]
+      - ["/tema6-disponibilidad/practicas#práctica-64--simulacro-de-caída-de-nodos", "Práctica 6.4 · Simulacro de caída"]
+    fuera:
+      - [sad, "ud07/ud07-teoria/#12-alta-disponibilidad-tolerancia-a-fallos-y-recuperación-ante-desastres", "UD07 · Alta disponibilidad y tolerancia a fallos"]
+      - [sad, "ud07/ud07-teoria/#32-el-estado-lo-que-hace-difícil-la-alta-disponibilidad", "UD07 · El estado, lo que hace difícil la alta disponibilidad"]
+      - [sad, "ud07/ud07-teoria/#55-clústeres-tipos-y-utilidad", "UD07 · Clústeres"]
+      - [sad, "ud07/ud07-practicas/#práctica-76--replicación-de-mariadb", "Práctica 7.6 · Replicación de MariaDB"]
+      - [sad, "ud07/ud07-casos/#caso-7b--la-réplica-también-se-borra", "UD07 · Caso: la réplica también se borra"]
+      - [sad, "ud02/ud02-teoria/#56-raid-no-es-una-copia-de-seguridad", "UD02 · RAID no es una copia de seguridad"]
+      - [despliegue, "ud05-seguridad-monitorizacion/ud05-teoria/#9-alta-disponibilidad-y-tolerancia-a-fallos", "UD05 · Alta disponibilidad en Kubernetes"]
+      - [kubernetes, "ud06-almacenamiento/ud06-practicas/#ejercicio-62--de-deployment-a-statefulset", "Ejercicio 6.2 · De Deployment a StatefulSet"]
+      - [bbdd-nube, "ud04-bases-datos/ud04-teoria/#3-región-y-replicación-ce-ra4a", "UD04 · Región y replicación"]
+      - [bbdd-nube, "ud04-bases-datos/ud04-practicas/#práctica-44--réplicas-de-lectura-y-multi-az", "Práctica 4.4 · Réplicas de lectura y multi-AZ"]
+      - [bbdd-nube, "ud06-nube-hibrida/ud06-practicas/#práctica-63--replicación-lógica-de-la-nube-a-la-oficina", "Práctica 6.3 · Replicación lógica nube-oficina"]
+
+  - id: edugest
+    nombre: "Proyecto EduGest"
+    resumen: "La misma base de datos del instituto recorre GBD, BBDD y ASGBD. Primero se diseña, después se programa y por último se administra."
+    asgbd:
+      - ["/guia/proyecto-edugest", "Proyecto EduGest en ASGBD"]
+      - ["/guia/proyecto-edugest#2-edugest-en-asgbd-el-encargo-del-administrador", "EduGest · El encargo del administrador"]
+      - ["/guia/entorno#4-crear-el-esquema-edugest", "Entorno · Crear el esquema EduGest"]
+    fuera:
+      - [gbd, "guia/proyecto-edugest/", "Proyecto EduGest en GBD"]
+      - [bbdd, "guia/proyecto-edugest/", "Proyecto EduGest en BBDD"]
+      - [gbd, "tema2-diseno-logico/normalizacion-practicas/#proyecto-edugest--tema-2-informe-de-normalización", "Tema 2 · Informe de normalización de EduGest"]
+      - [bbdd, "ud05-ddl-dcl/ud05-practicas/#práctica-56--índices-vistas-y-secuencias-en-edugest", "Práctica 5.6 · Índices, vistas y secuencias en EduGest"]
+      - [gbd, "tema6-aseguramiento/practicas/#práctica-61--copia-lógica-de-edugest-y-restauración", "Práctica 6.1 · Copia lógica de EduGest"]

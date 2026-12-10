@@ -7,7 +7,7 @@ weight: 3
 
 En ASGBD se usa **Oracle AI Database 26ai Free**, el mismo gestor que en [GBD](https://lorenalresusta.github.io/GBD/guia/entorno/). La diferencia es el **punto de vista**: ya no te conectas solo como `EDUGEST`, sino como **administrador** (`SYS` y `SYSTEM`), entras en el sistema operativo del servidor y tocas su configuración. Por eso necesitas un entorno que puedas **romper y reconstruir** sin miedo.
 
-| | Puesto del alumno | Laboratorio de varios nodos (tema 6) |
+| | Puesto del alumno | Laboratorio de varios nodos ([tema 6](/tema6-disponibilidad)) |
 |---|---|---|
 | **SGBD** | Oracle AI Database 26ai Free (23.26.x) | Dos o tres contenedores Oracle Free en una red Docker |
 | **Instalación** | Contenedor Docker o Podman (tema 1 también en máquina virtual Oracle Linux) | `docker compose` (ver §7) |
@@ -80,6 +80,8 @@ docker start oracle26ai     # arrancar de nuevo (los datos se conservan)
 docker ps -a                # ver el estado de los contenedores
 ```
 
+{{< conexiones "oracle-contenedor" >}}
+
 ## 3. Clientes para Oracle
 
 {{< tabs >}}
@@ -114,7 +116,7 @@ sql edugest/Edugest_2026@//localhost:1521/FREEPDB1
 |---|---|
 | `DESC tabla` | Muestra la estructura de una tabla |
 | `@fichero.sql` | Ejecuta un script |
-| `SET SERVEROUTPUT ON` | Muestra la salida de `DBMS_OUTPUT` (Tema 4) |
+| `SET SERVEROUTPUT ON` | Muestra la salida de `DBMS_OUTPUT` ([tema 4](/tema4-automatizacion/teoria#4-plsql-al-servicio-de-la-administración)) |
 | `SPOOL salida.txt` / `SPOOL OFF` | Guarda la salida en un fichero (evidencias) |
 | `SET SQLFORMAT ansiconsole` | Tablas más legibles (solo SQLcl) |
 | `HISTORY` | Historial de órdenes (solo SQLcl) |
@@ -157,7 +159,7 @@ sql system/Oracle_2026@//localhost:1521/FREEPDB1           # PDB
 ```
 
 > [!CAUTION]
-> `SYS` puede **parar la base de datos y borrar cualquier cosa**. Úsalo solo para lo que lo exige (arranque, parada, parámetros de instancia). Para el resto del trabajo crea en el tema 3 un **DBA nominal** (`dba_tunombre`).
+> `SYS` puede **parar la base de datos y borrar cualquier cosa**. Úsalo solo para lo que lo exige (arranque, parada, parámetros de instancia). Para el resto del trabajo crea en el [tema 3](/tema3-control-acceso/teoria#4-cuentas-de-usuario) un **DBA nominal** (`dba_tunombre`).
 
 ## 6. Snapshots: volver atrás
 

@@ -35,6 +35,8 @@ bookToc: true
 
 {{% /steps %}}
 
+{{< conexiones "vistas-sinonimos" >}}
+
 ---
 
 ## Práctica 3.2 · Sinónimos
@@ -66,6 +68,8 @@ bookToc: true
 - [ ] Tabla usuario × sentencia × resultado esperado × resultado obtenido.
 - [ ] `SELECT * FROM session_roles;` de cada usuario.
 
+{{< conexiones "usuarios-privilegios" >}}
+
 ---
 
 ## Práctica 3.4 · Auditoría de notas y revisión de seguridad
@@ -75,6 +79,8 @@ bookToc: true
 1. Activa la política `ap_edugest_notas`, haz tres cambios de nota con usuarios distintos y obtén el informe de `unified_audit_trail`.
 2. Provoca seis inicios de sesión fallidos con `sec_ana`: ¿qué estado tiene la cuenta? ¿Dónde queda registrado?
 3. Recorre la lista de comprobación del §8.2 de la teoría con consultas al diccionario y entrega el resultado.
+
+{{< conexiones "auditoria" >}}
 
 ---
 

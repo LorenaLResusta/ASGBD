@@ -38,6 +38,8 @@ bookToc: true
 
 {{% /steps %}}
 
+{{< conexiones "distribuidas" >}}
+
 ---
 
 ## Práctica 6.2 · Integrar la base de datos de la sede
@@ -70,6 +72,8 @@ La sede ya tenía una base de datos propia antes de unirse. Créala en un esquem
 
 - [ ] `user_mviews` de cada nodo con `last_refresh_date` y `staleness`.
 - [ ] Tabla de retrasos: central → sede, sede → archivo, central → archivo.
+
+{{< conexiones "replicacion-ha" >}}
 
 ---
 

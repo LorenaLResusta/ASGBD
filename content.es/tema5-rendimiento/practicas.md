@@ -29,6 +29,8 @@ bookToc: true
 2. Abre dos sesiones de `EDUGEST`: en una, `UPDATE` sin `COMMIT` de una matrícula; en la otra, el mismo `UPDATE`. Encuentra el bloqueo con tu panel y con el panel *DBA* de SQL Developer, y resuélvelo (`ALTER SYSTEM KILL SESSION 'sid,serial#'`).
 3. Compara: ¿qué ve cada herramienta? ¿Qué ves con `docker stats` mientras tanto?
 
+{{< conexiones "monitorizacion" >}}
+
 ---
 
 ## Práctica 5.2 · La semana de evaluación
@@ -56,6 +58,8 @@ EduGest tiene 143 matrículas: todo es rápido. Para ver diferencias hay que **s
 - [ ] Tabla con las tres consultas: plan, tiempo y lecturas antes y después.
 - [ ] Justificación de cada índice creado **y de alguno que decidiste no crear**.
 
+{{< conexiones "indices-optimizacion" >}}
+
 ---
 
 ## Práctica 5.3 · Memoria y alertas
@@ -76,6 +80,8 @@ EduGest tiene 143 matrículas: todo es rápido. Para ver diferencias hay que **s
 1. En la VM, revisa `vm.swappiness`, los límites del usuario `oracle` y `/dev/shm`. Explica qué valores puso el paquete *preinstall*.
 2. Reduce la memoria de la VM (o del contenedor con `--memory`) hasta que el sistema intercambie; demuéstralo con `vmstat` y mide el efecto en una consulta.
 3. Restablece y aplica `vm.swappiness = 10` de forma persistente (`/etc/sysctl.d/`). Documenta qué otros ajustes aplicarías en un servidor de producción con 64 GB y por qué (HugePages).
+
+{{< conexiones "recursos-sistema" >}}
 
 ---
 

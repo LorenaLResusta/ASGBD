@@ -111,6 +111,8 @@ CREATE PFILE = '/tmp/init_respaldo.ora' FROM SPFILE;  -- copia legible para docu
 > [!TIP]
 > Antes de cambiar parámetros, guarda un `PFILE`. Si la instancia no arranca tras un cambio, puedes arrancar con `STARTUP PFILE='/tmp/init_respaldo.ora'`.
 
+{{< conexiones "diccionario" >}}
+
 ---
 
 ## 3. Motor de base de datos y organización del almacenamiento
@@ -139,6 +141,8 @@ SHOW ENGINES;
 CREATE TABLE log_accesos (...) ENGINE = InnoDB;
 ```
 
+{{< conexiones "arquitectura-sgbd" >}}
+
 ---
 
 ## 4. Asegurar las cuentas de administración
@@ -148,12 +152,14 @@ CREATE TABLE log_accesos (...) ENGINE = InnoDB;
 | Cambiar las contraseñas de instalación | `ALTER USER sys IDENTIFIED BY "…";` · `ALTER USER system IDENTIFIED BY "…";` |
 | Revisar quién tiene privilegios administrativos | `SELECT * FROM v$pwfile_users;` |
 | Bloquear cuentas que no se usan | `SELECT username, account_status FROM dba_users WHERE oracle_maintained = 'N';` |
-| No trabajar como `SYS`: DBA nominal | `CREATE USER dba_ana …; GRANT DBA TO dba_ana;` (tema 3) |
+| No trabajar como `SYS`: DBA nominal | `CREATE USER dba_ana …; GRANT DBA TO dba_ana;` ([tema 3](/tema3-control-acceso/teoria#4-cuentas-de-usuario)) |
 | Perfil de contraseñas para administradores | `CREATE PROFILE pf_admin LIMIT FAILED_LOGIN_ATTEMPTS 3 …` |
 | Limitar `/ as sysdba` a quien tiene acceso al SO | Solo el usuario `oracle` está en el grupo `dba` |
 
 > [!WARNING]
 > En la imagen de contenedor, `ORACLE_PWD` fija **la misma contraseña** para `SYS`, `SYSTEM` y `PDBADMIN`. Es la primera cosa que hay que cambiar en un servidor que no sea de aula. El contenedor ofrece `docker exec oracle26ai ./setPassword.sh <nueva>`.
+
+{{< conexiones "contrasenas-perfiles" >}}
 
 ---
 
@@ -201,6 +207,8 @@ TCP.INVITED_NODES = (127.0.0.1, 172.17.0.0/16, 10.0.2.0/24)
 
 > [!IMPORTANT]
 > El puerto del listener **nunca** debe estar abierto a Internet. Con contenedores, publícalo solo en la interfaz local: `-p 127.0.0.1:1521:1521`.
+
+{{< conexiones "red-conexiones" "cifrado" >}}
 
 ---
 
@@ -274,6 +282,14 @@ El capítulo de configuración del manual del DBA recoge: parámetros cambiados 
 {{< /quiz >}}
 
 ## Referencias
+
+Apuntes de otros módulos relacionados con este tema (más en el [mapa de conceptos](/guia/conceptos)):
+
+- [GBD · Entorno de trabajo · Clientes para Oracle](https://lorenalresusta.github.io/GBD/guia/entorno/#3-clientes-para-oracle).
+- [SAD · UD06 · Seguridad perimetral](https://lorenalresusta.github.io/Seguridad-y-Alta-Disponibilidad/ud06/ud06-teoria/).
+- [IAW · UD01 · MariaDB junto al servidor web](https://lorenalresusta.github.io/IAW/ud01-servidores-web/ud01-teoria/#7-mariadb-ce-ra1c-ra1f).
+
+Documentación oficial y otras fuentes:
 
 - [Oracle AI Database Administrator's Guide: arranque y parada](https://docs.oracle.com/en/database/oracle/oracle-database/26/admin/).
 - [Oracle AI Database Net Services Administrator's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/netag/).
