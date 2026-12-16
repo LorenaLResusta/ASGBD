@@ -13,6 +13,10 @@ Este repositorio es la continuación de **GBD** y reutiliza ejemplos de **BBDD**
 | [GBD](https://github.com/LorenaLResusta/GBD) · [web](https://lorenalresusta.github.io/GBD/) | 0372 Gestión de Bases de Datos (1º ASIR) | Scripts de EduGest (`static/recursos/sql/edugest_0*.sql`), entorno Oracle en Docker, copia con Data Pump (tema 6), plantilla del sitio, calendario y generador de RA/CE |
 | [BBDD](https://github.com/LorenaLResusta/BBDD) · [web](https://lorenalresusta.github.io/BBDD/) | 0484 Bases de Datos (DAM/DAW) | Roles, perfiles y vistas de EduGest (UD05), PL/SQL, disparadores y `DBMS_SCHEDULER` (UD08), shortcodes `privilegios`, `plsql-trace` y `trigger-lab` |
 
+## Mapa de los ciclos
+
+Mapa visual de **ASIR, DAM y DAW** con los módulos de 1.º y 2.º, las relaciones entre ellos y dónde encajan los de bases de datos (GBD, BBDD, ASGBD): [docs/ciclos.md](docs/ciclos.md) (se ve en GitHub) y en la web, [guía › Mapa de los ciclos](https://lorenalresusta.github.io/ASGBD/guia/ciclos/), donde cada módulo con apuntes es un enlace. Se genera con `python3 tools/gen_ciclos.py` a partir de `data/ciclos.yaml`.
+
 ## Índice de contenidos
 
 | Tema | RA | Contenido | Horas | Teoría | Prácticas |
@@ -42,6 +46,7 @@ content.val/                      Versión en valenciano (pendiente de traducir)
 data/
 ├── curriculo.yaml                RA y CE literales del RD 1629/2009 (módulo 0377)
 ├── calendario_base.json          Festivos y vacaciones 2026/27 (copiados de GBD)
+├── ciclos.yaml                   Módulos de 1.º y 2.º de ASIR, DAM y DAW y sus relaciones (mapa de los ciclos)
 ├── conexiones.yaml               Conceptos enlazados entre temas de ASGBD y con GBD, BBDD, SAD, IAW, Docker, Kubernetes y especialización
 └── planificacion.json            Generado por tools/gen_planificacion.py
 static/recursos/
@@ -54,6 +59,7 @@ tools/
 ├── gen_planificacion.py          Reparte las horas en los días de clase (DIAS_CLASE: días de ejemplo, martes presencial y jueves online)
 ├── gen_ra_ce.py                  Regenera guia/ra-ce.md a partir del currículo y de las páginas
 ├── soluciones.py, cifrar_web.py  Soluciones cifradas (igual que en GBD/BBDD)
+├── gen_ciclos.py                 Genera guia/ciclos.md y docs/ciclos.md a partir de data/ciclos.yaml
 ├── comprobar_enlaces.py          Comprueba páginas y apartados (#ancla) de los enlaces de la web construida
 ```
 
