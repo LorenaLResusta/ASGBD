@@ -1,0 +1,100 @@
+{
+ "paginas": {
+  "tema1-instalacion/teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Oracle nunca tuvo versión 1",
+    "texto": "El primer Oracle comercial (1979) salió como «Oracle V2»: a sus creadores les pareció que nadie compraría una versión 1. Fue el primer SGBD relacional con SQL a la venta.",
+    "fuente": "Wikipedia · Oracle Database",
+    "url": "https://es.wikipedia.org/wiki/Oracle_Database"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "MariaDB lleva el nombre de una hija",
+    "texto": "Cuando Oracle compró Sun (y con ella MySQL), Michael «Monty» Widenius, creador de MySQL, inició en 2009 MariaDB. MySQL y MariaDB llevan los nombres de sus hijas My y Maria.",
+    "fuente": "Wikipedia · MariaDB",
+    "url": "https://es.wikipedia.org/wiki/MariaDB"
+   }
+  ],
+  "tema2-configuracion/teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "scott/tiger",
+    "texto": "El usuario de ejemplo SCOTT de Oracle se llama así por Bruce Scott, uno de los primeros empleados de la empresa, y su contraseña «tiger» era el nombre de la gata de su hija.",
+    "fuente": "OraFAQ · Bruce Scott",
+    "url": "https://orafaq.com/wiki/Bruce_Scott"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "27 000 bases de datos borradas en un día",
+    "texto": "En enero de 2017 atacantes vaciaron miles de servidores MongoDB expuestos a Internet sin contraseña (la configuración por defecto de versiones antiguas) y pidieron un rescate. En pocos días ya eran más de 27 000.",
+    "fuente": "Krebs on Security · Extortionists wipe thousands of databases",
+    "url": "https://krebsonsecurity.com/2017/01/extortionists-wipe-thousands-of-databases-victims-who-pay-up-get-stiffed/"
+   }
+  ],
+  "tema3-control-acceso/teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El principio de mínimo privilegio es de 1975",
+    "texto": "Jerome Saltzer y Michael Schroeder lo describieron en 1975: cada usuario o programa debe tener solo los permisos imprescindibles. Es la idea que hay detrás de GRANT, REVOKE y los roles.",
+    "fuente": "Wikipedia · Principio de mínimo privilegio",
+    "url": "https://es.wikipedia.org/wiki/Principio_de_m%C3%ADnimo_privilegio"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Las cuentas famosas de Twitter",
+    "texto": "En julio de 2020 unos atacantes engañaron a empleados de Twitter para entrar en una herramienta interna de administración y publicaron estafas desde cuentas como las de Barack Obama o Elon Musk. Demasiada gente tenía demasiados privilegios.",
+    "fuente": "Wikipedia · 2020 Twitter account hijacking",
+    "url": "https://en.wikipedia.org/wiki/2020_Twitter_account_hijacking"
+   }
+  ],
+  "tema4-automatizacion/teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "cron viene de Cronos",
+    "texto": "El planificador cron, que ya estaba en la Unix Version 7 (1979), toma el nombre de Cronos, el dios griego del tiempo. Los jobs de Oracle (DBMS_SCHEDULER) son su equivalente dentro de la base de datos.",
+    "fuente": "Wikipedia · Cron",
+    "url": "https://es.wikipedia.org/wiki/Cron_(Unix)"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un segundo intercalar tumbó DNS",
+    "texto": "El 1 de enero de 2017 se añadió un segundo intercalar y parte de los servidores DNS de Cloudflare fallaron: un cálculo de tiempo dio negativo. Las tareas programadas y los cálculos con fechas son una fuente clásica de errores.",
+    "fuente": "Cloudflare Blog · How and why the leap second affected Cloudflare DNS",
+    "url": "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/"
+   }
+  ],
+  "tema5-rendimiento/teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Nadie sabe qué significa la B",
+    "texto": "El árbol B, la estructura de casi todos los índices, lo inventaron Rudolf Bayer y Edward McCreight en Boeing (1970-1972). Nunca aclararon si la B es de Boeing, de Bayer o de «balanced».",
+    "fuente": "Wikipedia · Árbol-B",
+    "url": "https://es.wikipedia.org/wiki/%C3%81rbol-B"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Discord y billones de mensajes",
+    "texto": "Discord explicó en 2023 cómo migró sus mensajes de Cassandra a ScyllaDB: con el mismo volumen de datos redujo nodos y la latencia más lenta de lectura bajó de entre 40 y 125 ms a unos 15 ms.",
+    "fuente": "Discord Blog · How Discord stores trillions of messages",
+    "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages"
+   }
+  ],
+  "tema6-disponibilidad/teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Elige dos de tres",
+    "texto": "El teorema CAP, que planteó Eric Brewer en 2000 y demostraron Gilbert y Lynch en 2002, dice que ante una partición de red un sistema distribuido no puede ser a la vez consistente y estar disponible.",
+    "fuente": "Wikipedia · Teorema CAP",
+    "url": "https://es.wikipedia.org/wiki/Teorema_CAP"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "43 segundos que duraron 24 horas",
+    "texto": "En octubre de 2018 GitHub perdió durante 43 segundos la conexión entre dos centros de datos. La replicación de MySQL eligió un nuevo primario en la otra costa y deshacer el lío llevó más de 24 horas de servicio degradado.",
+    "fuente": "GitHub Blog · October 21 post-incident analysis",
+    "url": "https://github.blog/2018-10-30-oct21-post-incident-analysis/"
+   }
+  ]
+ }
+}
