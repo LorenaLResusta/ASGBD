@@ -1,0 +1,110 @@
+# Mapa de los ciclos ASIR, DAM y DAW: módulos de 1.º y 2.º y relaciones entre ellos.
+# Fuente para tools/gen_ciclos.py, que genera content.es/guia/ciclos.md y docs/ciclos.md.
+# Reparto por cursos según la LO 3/2022 en la Comunitat Valenciana (planes nuevos desde 2024/25).
+#   codigo: código del módulo en el real decreto del título (vacío en los módulos transversales).
+#   url:    apuntes de Lorena, si existen. bd: módulo de bases de datos (se resalta).
+#   rel:    [origen, destino, qué se lleva de uno a otro]. Las de 2.º a 2.º se dibujan punteadas.
+
+transversales:
+  ing:  {sigla: ING, nombre: Inglés profesional}
+  ipe1: {sigla: IPE I, nombre: Itinerario personal para la empleabilidad I}
+  pi1:  {sigla: PI 1.º, nombre: Proyecto intermodular (1.º)}
+  ipe2: {sigla: IPE II, nombre: Itinerario personal para la empleabilidad II}
+  dig:  {sigla: DIG, nombre: Digitalización aplicada a los sectores productivos, url: "https://lorenalresusta.github.io/Digitalizacion/"}
+  sos:  {sigla: SOS, nombre: Sostenibilidad aplicada al sistema productivo}
+  opt:  {sigla: OPT, nombre: Módulo optativo (lo elige el centro)}
+  pi2:  {sigla: PI 2.º, nombre: Proyecto intermodular (2.º)}
+  fe:   {sigla: FE, nombre: Formación en empresa}
+
+especializacion:
+  - {sigla: Docker, nombre: Curso de Docker, url: "https://lorenalresusta.github.io/Docker/"}
+  - {sigla: Kubernetes, nombre: Curso de Kubernetes, url: "https://lorenalresusta.github.io/Kubernetes/"}
+  - {sigla: Despliegue, nombre: Despliegue de productos software en contenedores, url: "https://lorenalresusta.github.io/Despliegue-Contenedores/"}
+  - {sigla: Mantenimiento, nombre: Mantenimiento de productos software en contenedores, url: "https://lorenalresusta.github.io/Mantenimiento-Contenedores/"}
+  - {sigla: BBDD nube, nombre: Bases de datos en la nube, url: "https://lorenalresusta.github.io/BBDD-Nube/", bd: true}
+
+ciclos:
+  - id: asir
+    sigla: ASIR
+    nombre: Administración de Sistemas Informáticos en Red
+    rd: Real Decreto 1629/2009
+    portal: "https://lorenalresusta.github.io/FP/asir.html"
+    primero:
+      - {id: iso, sigla: ISO, codigo: "0369", nombre: Implantación de sistemas operativos}
+      - {id: par, sigla: PAR, codigo: "0370", nombre: Planificación y administración de redes}
+      - {id: fh, sigla: FH, codigo: "0371", nombre: Fundamentos de hardware}
+      - {id: gbd, sigla: GBD, codigo: "0372", nombre: Gestión de bases de datos, url: "https://lorenalresusta.github.io/GBD/", bd: true}
+      - {id: lm, sigla: LMSGI, codigo: "0373", nombre: Lenguajes de marcas y sistemas de gestión de información}
+    segundo:
+      - {id: aso, sigla: ASO, codigo: "0374", nombre: Administración de sistemas operativos}
+      - {id: sri, sigla: SRI, codigo: "0375", nombre: Servicios de red e Internet}
+      - {id: iaw, sigla: IAW, codigo: "0376", nombre: Implantación de aplicaciones web, url: "https://lorenalresusta.github.io/IAW/"}
+      - {id: asgbd, sigla: ASGBD, codigo: "0377", nombre: Administración de sistemas gestores de bases de datos, url: "https://lorenalresusta.github.io/ASGBD/", bd: true, aqui: true}
+      - {id: sad, sigla: SAD, codigo: "0378", nombre: Seguridad y alta disponibilidad, url: "https://lorenalresusta.github.io/Seguridad-y-Alta-Disponibilidad/"}
+    rel:
+      - [iso, aso, administración del sistema]
+      - [par, sri, servicios de red]
+      - [par, sad, cortafuegos y VPN]
+      - [fh, sad, RAID y SAI]
+      - [gbd, asgbd, del diseño a la administración]
+      - [gbd, iaw, BD de las aplicaciones web]
+      - [lm, iaw, HTML y XML]
+      - [asgbd, sad, copias y réplicas]
+      - [asgbd, iaw, usuarios de la aplicación]
+
+  - id: dam
+    sigla: DAM
+    nombre: Desarrollo de Aplicaciones Multiplataforma
+    rd: Real Decreto 450/2010
+    portal: "https://lorenalresusta.github.io/FP/dam.html"
+    primero:
+      - {id: si, sigla: SI, codigo: "0483", nombre: Sistemas informáticos}
+      - {id: bd, sigla: BBDD, codigo: "0484", nombre: Bases de datos, url: "https://lorenalresusta.github.io/BBDD/", bd: true}
+      - {id: pro, sigla: PRO, codigo: "0485", nombre: Programación}
+      - {id: lm, sigla: LMSGI, codigo: "0373", nombre: Lenguajes de marcas y sistemas de gestión de información}
+      - {id: ed, sigla: ED, codigo: "0487", nombre: Entornos de desarrollo}
+    segundo:
+      - {id: ad, sigla: AD, codigo: "0486", nombre: Acceso a datos}
+      - {id: di, sigla: DI, codigo: "0488", nombre: Desarrollo de interfaces}
+      - {id: pmdm, sigla: PMDM, codigo: "0489", nombre: Programación multimedia y dispositivos móviles}
+      - {id: psp, sigla: PSP, codigo: "0490", nombre: Programación de servicios y procesos}
+      - {id: sge, sigla: SGE, codigo: "0491", nombre: Sistemas de gestión empresarial}
+    rel:
+      - [bd, ad, JDBC y persistencia]
+      - [pro, ad, objetos y ficheros]
+      - [lm, ad, XML y JSON]
+      - [pro, di, eventos y componentes]
+      - [ed, di, pruebas e informes]
+      - [pro, pmdm, apps móviles]
+      - [bd, pmdm, SQLite]
+      - [si, psp, procesos e hilos]
+      - [pro, psp, concurrencia]
+      - [bd, sge, BD del ERP]
+      - [si, sge, instalación del ERP]
+
+  - id: daw
+    sigla: DAW
+    nombre: Desarrollo de Aplicaciones Web
+    rd: Real Decreto 686/2010
+    portal: "https://lorenalresusta.github.io/FP/daw.html"
+    primero:
+      - {id: si, sigla: SI, codigo: "0483", nombre: Sistemas informáticos}
+      - {id: bd, sigla: BBDD, codigo: "0484", nombre: Bases de datos, url: "https://lorenalresusta.github.io/BBDD/", bd: true}
+      - {id: pro, sigla: PRO, codigo: "0485", nombre: Programación}
+      - {id: lm, sigla: LMSGI, codigo: "0373", nombre: Lenguajes de marcas y sistemas de gestión de información}
+      - {id: ed, sigla: ED, codigo: "0487", nombre: Entornos de desarrollo}
+    segundo:
+      - {id: dwec, sigla: DWEC, codigo: "0612", nombre: Desarrollo web en entorno cliente}
+      - {id: dwes, sigla: DWES, codigo: "0613", nombre: Desarrollo web en entorno servidor}
+      - {id: despl, sigla: DAW, codigo: "0614", nombre: Despliegue de aplicaciones web}
+      - {id: diw, sigla: DIW, codigo: "0615", nombre: Diseño de interfaces web}
+    rel:
+      - [pro, dwec, JavaScript]
+      - [lm, dwec, HTML y DOM]
+      - [pro, dwes, PHP o Java]
+      - [bd, dwes, SQL desde el servidor]
+      - [lm, diw, HTML y CSS]
+      - [si, despl, servidores y red]
+      - [ed, despl, Git y control de versiones]
+      - [dwes, despl, desplegar la aplicación]
+      - [dwec, diw, interfaz del cliente]
