@@ -18,6 +18,17 @@ Apuntes del módulo profesional **0377. Administración de sistemas gestores de 
 > [!NOTE]
 > **Este módulo continúa [Gestión de Bases de Datos](https://lorenalresusta.github.io/GBD/) (GBD, 1º ASIR).** En GBD diseñaste, creaste y consultaste la base de datos EduGest; en ASGBD te pones en el papel del **administrador (DBA)**: instalas el gestor, lo configuras, decides quién accede a qué, automatizas tareas, vigilas el rendimiento y lo haces disponible en varios nodos. Los ejemplos de PL/SQL y de control de acceso amplían los de los apuntes de [Bases de Datos](https://lorenalresusta.github.io/BBDD/) (DAM/DAW).
 
+## Temas
+
+<div class="bd-cards">
+  <div class="bd-card"><span class="bd-card-ra">RA1</span><h3>Tema 1 · Instalación del sistema gestor</h3><p>Elementos de un SGBD, comparativa de gestores, requisitos, instalación de Oracle Free en contenedor y en Linux, registros y verificación.</p><div class="bd-card-links"><a href="tema1-instalacion/">Ver el tema</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA2</span><h3>Tema 2 · Configuración del sistema gestor</h3><p>Arranque y parada, CDB y PDB, cuentas de administración, listener y clientes, parámetros por defecto y de conexión.</p><div class="bd-card-links"><a href="tema2-configuracion/">Ver el tema</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA3</span><h3>Tema 3 · Control de acceso</h3><p>Vistas por perfil de usuario, sinónimos, usuarios, privilegios, roles, perfiles y auditoría sobre EduGest.</p><div class="bd-card-links"><a href="tema3-control-acceso/">Ver el tema</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA4</span><h3>Tema 4 · Automatización de tareas</h3><p>Guiones SQL y de shell, PL/SQL de administración, disparadores de sistema y DBMS_SCHEDULER.</p><div class="bd-card-links"><a href="tema4-automatizacion/">Ver el tema</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA5</span><h3>Tema 5 · Monitorización y optimización</h3><p>Vistas dinámicas, índices, vistas materializadas, estadísticas, planes de ejecución, memoria, alertas y sistema operativo.</p><div class="bd-card-links"><a href="tema5-rendimiento/">Ver el tema</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>Tema 6 · Distribución y replicación</h3><p>Enlaces de base de datos, fragmentación, vistas materializadas replicadas, replicación en cadena y caída de nodos.</p><div class="bd-card-links"><a href="tema6-disponibilidad/">Ver el tema</a></div></div>
+</div>
+
 ## El trabajo de un administrador de bases de datos
 
 ```mermaid
@@ -63,17 +74,6 @@ Es un módulo **corto**, así que cada semana tiene un papel fijo:
 - **Un tema por RA**, con horas proporcionales a sus criterios de evaluación (45 horas para 49 CE).
 - **Dos evaluaciones** de 2 horas: la prueba en la sesión presencial y la revisión en la online.
 - **Núcleo y ampliación.** Cada tema marca qué prácticas son el núcleo (se hacen en clase) y cuáles son *ampliación* opcional.
-
-## Temas
-
-<div class="bd-cards">
-  <div class="bd-card"><span class="bd-card-ra">RA1</span><h3>Tema 1 · Instalación del sistema gestor</h3><p>Elementos de un SGBD, comparativa de gestores, requisitos, instalación de Oracle Free en contenedor y en Linux, registros y verificación.</p><div class="bd-card-links"><a href="tema1-instalacion/">Ver el tema</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA2</span><h3>Tema 2 · Configuración del sistema gestor</h3><p>Arranque y parada, CDB y PDB, cuentas de administración, listener y clientes, parámetros por defecto y de conexión.</p><div class="bd-card-links"><a href="tema2-configuracion/">Ver el tema</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA3</span><h3>Tema 3 · Control de acceso</h3><p>Vistas por perfil de usuario, sinónimos, usuarios, privilegios, roles, perfiles y auditoría sobre EduGest.</p><div class="bd-card-links"><a href="tema3-control-acceso/">Ver el tema</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA4</span><h3>Tema 4 · Automatización de tareas</h3><p>Guiones SQL y de shell, PL/SQL de administración, disparadores de sistema y DBMS_SCHEDULER.</p><div class="bd-card-links"><a href="tema4-automatizacion/">Ver el tema</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA5</span><h3>Tema 5 · Monitorización y optimización</h3><p>Vistas dinámicas, índices, vistas materializadas, estadísticas, planes de ejecución, memoria, alertas y sistema operativo.</p><div class="bd-card-links"><a href="tema5-rendimiento/">Ver el tema</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>Tema 6 · Distribución y replicación</h3><p>Enlaces de base de datos, fragmentación, vistas materializadas replicadas, replicación en cadena y caída de nodos.</p><div class="bd-card-links"><a href="tema6-disponibilidad/">Ver el tema</a></div></div>
-</div>
 
 ## Relación con los otros módulos
 
