@@ -100,3 +100,20 @@ defaultContentLanguage = "es"
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
+
+# Versiones en texto plano para leer sin HTML: llms.txt (mapa del sitio) e index.txt en cada página
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+[outputFormats.texto]
+  mediaType = "text/plain"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "rss", "llms", "texto"]
+  section = ["html", "rss", "texto"]
+  page = ["html", "texto"]
