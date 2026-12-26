@@ -1,0 +1,51 @@
+quiz:
+- q: "¿Qué tarea merece más la pena automatizar?"
+  o: ["La que se repite cada día y se hace siempre igual", "La que se hace una vez", "La que nadie entiende", "La que decide una persona según el caso"]
+  e: "Lo repetitivo y mecánico es donde más nos equivocamos."
+  ref: "teoria#1-por-qué-automatizar"
+- q: "¿Para qué sirve `WHENEVER SQLERROR EXIT FAILURE` en un guion?"
+  o: ["Para que pare al primer error y avise con su código de salida", "Para ocultar los errores", "Para repetir la sentencia", "Para enviar un correo"]
+  e: "Sin ella el guion sigue como si nada y puede estropear más cosas."
+  ref: "teoria#3-guiones-sqlplus-y-de-shell"
+- q: "¿Cuándo se ejecuta `30 2 * * 1` en cron?"
+  o: ["Los lunes a las 2:30", "El día 1 a las 2:30", "Cada 30 minutos", "Los días 30 de febrero"]
+  e: "Los campos son minuto, hora, día del mes, mes y día de la semana."
+  ref: "teoria#3-guiones-sqlplus-y-de-shell"
+- q: "Un guion funciona a mano y falla en cron. ¿Qué causa es la más habitual?"
+  o: ["Cron no carga las variables de entorno, como `ORACLE_HOME` o `PATH`", "Cron solo funciona de día", "Cron no ejecuta guiones de shell", "Falta reiniciar la base de datos"]
+  e: "Define las variables al principio del guion y usa rutas completas."
+  ref: "teoria#3-guiones-sqlplus-y-de-shell"
+- q: "¿Qué ventaja tiene DBMS_SCHEDULER frente a cron?"
+  o: ["Guarda en la base de datos el historial y los errores de cada ejecución", "Funciona con la base de datos apagada", "No necesita permisos", "Puede reiniciar el servidor físico"]
+  e: "Cron es mejor para tareas del sistema operativo o con la base parada."
+  ref: "teoria#6-tareas-programadas-con-dbms_scheduler"
+- q: "El guion de matrículas se corta a mitad. ¿Qué evita dejar medio trabajo hecho?"
+  o: ["Una transacción con `ROLLBACK` si hay error", "Un `COMMIT` después de cada fila", "Repetirlo más tarde sin mirar", "Un índice"]
+  e: "O entra todo o no entra nada."
+  ref: "teoria#7-integridad-y-consistencia-en-los-procesos-automáticos"
+- q: "¿Qué se busca con un guion idempotente?"
+  o: ["Que ejecutarlo dos veces deje el mismo resultado que una", "Que vaya el doble de rápido", "Que no necesite permisos", "Que no deje registro"]
+  e: "Así se puede relanzar sin miedo cuando falla."
+  ref: "teoria#7-integridad-y-consistencia-en-los-procesos-automáticos"
+parejas:
+- ["`SPOOL`", "Guarda la salida en un fichero"]
+- ["`crontab -e`", "Edita las tareas de cron"]
+- ["`AFTER LOGON`", "Se dispara al conectarse alguien"]
+- ["`AFTER DDL`", "Se dispara al cambiar la estructura"]
+- ["`REPEAT_INTERVAL`", "Cada cuánto se repite un trabajo"]
+- ["`DBA_SCHEDULER_JOB_RUN_DETAILS`", "Historial de ejecuciones"]
+caza:
+  titulo: "Este guion nocturno tiene tres errores"
+  lineas:
+  - ["#!/bin/bash"]
+  - ["export ORACLE_HOME=/opt/oracle/product/26ai/dbhomeFree"]
+  - ["export PATH=\"$ORACLE_HOME/bin:$PATH\""]
+  - ["LOG=/var/log/edugest/noche_$(date +%F).log"]
+  - ["sqlplus -s edugest/edugest123@FREEPDB1 <<'SQL' > \"$LOG\"", "La contraseña se ve en la lista de procesos. Se usa un monedero o autenticación externa."]
+  - ["WHENEVER SQLERROR CONTINUE", "Sigue aunque falle. Debe ser EXIT FAILURE ROLLBACK."]
+  - ["DELETE FROM asistencia_tmp;"]
+  - ["INSERT INTO asistencia_tmp SELECT * FROM asistencia_hoy;"]
+  - ["COMMIT;"]
+  - ["EXIT SUCCESS"]
+  - ["SQL"]
+  - ["echo \"Todo correcto\" >> \"$LOG\"", "Lo escribe siempre. Hay que mirar antes el código de salida, $?."]

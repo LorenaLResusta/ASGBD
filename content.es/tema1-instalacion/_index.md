@@ -16,6 +16,7 @@ Antes de administrar un gestor hay que **elegirlo, instalarlo y comprobar que fu
 |---|---|
 | [Teoría](/tema1-instalacion/teoria) | Arquitectura de Oracle, comparativa de gestores, requisitos, métodos de instalación, registros y verificación |
 | [Prácticas](/tema1-instalacion/practicas) | Comparativa y selección, instalación en contenedor y en Oracle Linux, incidencias provocadas y servidor de EduGest |
+| [Juego](/tema1-instalacion/tema1-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 9 horas (1 presencial y 1 online por semana), del 10/09/2026 al 08/10/2026.
 

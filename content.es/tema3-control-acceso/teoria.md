@@ -201,6 +201,9 @@ GRANT rol_secretaria TO rol_app;
 
 {{< conexiones "usuarios-privilegios" >}}
 
+> [!TIP]
+> **Prueba siempre con la cuenta de la persona.** Conéctate como ella y comprueba dos cosas: que puede hacer su trabajo y que **no** puede hacer lo demás. La segunda es la que se olvida.
+
 ---
 
 ## 7. Perfiles
@@ -278,6 +281,9 @@ SELECT policy_name FROM audit_unified_enabled_policies;
   answer: 1
   explain: "El filtro depende de quién está conectado."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado el tema? Intenta ganar la medalla en el [juego](/tema3-control-acceso/tema3-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

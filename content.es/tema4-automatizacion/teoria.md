@@ -117,6 +117,9 @@ crontab -e            # como usuario oracle
 > [!NOTE]
 > La imagen oficial de Oracle **no incluye cron**. En el contenedor puedes programar la copia desde el **anfitrión** (`docker exec oracle26ai /opt/oracle/scripts/copia_edugest.sh` en el cron del anfitrión) o con un job `EXECUTABLE` de `DBMS_SCHEDULER`. En la VM de Oracle Linux del tema 1, cron funciona tal cual.
 
+> [!TIP]
+> **Prueba el guion como lo ejecutará cron:** `env -i /bin/bash guion.sh`. Arranca sin tus variables y descubres los fallos de día, y no a las tres de la mañana.
+
 ---
 
 ## 4. PL/SQL al servicio de la administración
@@ -289,6 +292,9 @@ WHERE  owner = 'DBA_EDUGEST' ORDER BY actual_start_date DESC FETCH FIRST 10 ROWS
   answer: 1
   explain: "El planificador vive dentro del gestor; las ejecuciones pendientes se recuperan al arrancar según su configuración."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado el tema? Intenta ganar la medalla en el [juego](/tema4-automatizacion/tema4-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

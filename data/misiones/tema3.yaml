@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Qué dice el principio de mínimo privilegio?"
+  o: ["Cada cuenta tiene solo los permisos que necesita", "Solo hay un administrador", "Los permisos se dan por antigüedad", "Nadie puede borrar nada"]
+  e: "Si roban la cuenta, el daño queda limitado."
+  ref: "teoria#1-mínimo-privilegio-y-matriz-de-permisos"
+- q: "Creas un usuario y no puede entrar: `ORA-01045`. ¿Qué le falta?"
+  o: ["`CREATE SESSION`", "`CREATE TABLE`", "`DBA`", "Una cuota"]
+  e: "Crear la cuenta no da permiso para conectarse."
+  ref: "teoria#4-cuentas-de-usuario"
+- q: "¿Qué diferencia hay entre un privilegio de sistema y uno de objeto?"
+  o: ["El de sistema permite un tipo de acción y el de objeto, actuar sobre un objeto concreto", "El de objeto solo lo tiene SYS", "El de sistema caduca", "Ninguna"]
+  e: "`CREATE TABLE` es de sistema. `SELECT ON alumno` es de objeto."
+  ref: "teoria#5-privilegios"
+- q: "Llegan 30 profesores nuevos con los mismos permisos. ¿Qué haces?"
+  o: ["Dar un rol a cada uno", "Repetir los permisos 30 veces", "Compartir una cuenta", "Darles el rol DBA"]
+  e: "Si cambian las necesidades, tocas el rol una sola vez."
+  ref: "teoria#6-roles-agrupar-y-desagrupar-privilegios"
+- q: "La secretaría debe ver alumnos, pero no su dirección. ¿Qué le das?"
+  o: ["Permiso sobre una vista sin esa columna", "Permiso sobre la tabla y un aviso", "Una copia de la tabla", "Un sinónimo de la tabla"]
+  e: "La vista muestra solo lo que necesita."
+  ref: "teoria#2-vistas-personalizadas-para-cada-tipo-de-usuario"
+- q: "¿Qué controla un perfil?"
+  o: ["Caducidad de la clave, intentos fallidos y límites de recursos", "Las tablas que se ven", "El idioma", "La ubicación de los datos"]
+  e: "Se asigna a cada usuario con `PROFILE`."
+  ref: "teoria#7-perfiles"
+- q: "Quieres saber quién consultó las notas de una alumna. ¿Qué necesitas?"
+  o: ["Auditoría activada antes de que ocurra", "El alert log", "Un índice", "Un sinónimo privado"]
+  e: "La auditoría no es retroactiva: solo registra desde que se activa."
+  ref: "teoria#8-garantizar-los-requisitos-de-seguridad"
+parejas:
+- ["`GRANT`", "Concede un permiso"]
+- ["`REVOKE`", "Retira un permiso"]
+- ["`WITH ADMIN OPTION`", "Puede pasar un privilegio de sistema"]
+- ["`WITH GRANT OPTION`", "Puede pasar un privilegio de objeto"]
+- ["Sinónimo", "Otro nombre para un objeto"]
+- ["`ACCOUNT LOCK`", "Bloquea la cuenta sin borrarla"]
+caza:
+  titulo: "Permisos para una cuenta de secretaría, con tres errores"
+  lineas:
+  - ["CREATE ROLE rol_secretaria;"]
+  - ["GRANT CREATE SESSION TO rol_secretaria;"]
+  - ["GRANT SELECT, INSERT, UPDATE ON edugest.alumno TO rol_secretaria;"]
+  - ["GRANT SELECT ANY TABLE TO rol_secretaria;", "Permite leer casi cualquier tabla. Se conceden solo las que hacen falta."]
+  - ["CREATE USER sec_ana IDENTIFIED BY \"&clave\" PASSWORD EXPIRE;"]
+  - ["GRANT rol_secretaria TO sec_ana WITH ADMIN OPTION;", "Así Ana podría dar el rol a cualquiera. No lo necesita."]
+  - ["GRANT SELECT ON edugest.nota TO PUBLIC;", "PUBLIC es todo el mundo. Las notas quedarían a la vista de cualquier cuenta."]
+  - ["ALTER USER sec_ana PROFILE perfil_personal;"]

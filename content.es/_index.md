@@ -21,13 +21,19 @@ Apuntes del módulo profesional **0377. Administración de sistemas gestores de 
 ## Temas
 
 <div class="bd-cards">
-  <div class="bd-card"><span class="bd-card-ra">RA1</span><h3>Tema 1 · Instalación del sistema gestor</h3><p>Elementos de un SGBD, comparativa de gestores, requisitos, instalación de Oracle Free en contenedor y en Linux, registros y verificación.</p><div class="bd-card-links"><a href="tema1-instalacion/">Ver el tema</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA2</span><h3>Tema 2 · Configuración del sistema gestor</h3><p>Arranque y parada, CDB y PDB, cuentas de administración, listener y clientes, parámetros por defecto y de conexión.</p><div class="bd-card-links"><a href="tema2-configuracion/">Ver el tema</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA3</span><h3>Tema 3 · Control de acceso</h3><p>Vistas por perfil de usuario, sinónimos, usuarios, privilegios, roles, perfiles y auditoría sobre EduGest.</p><div class="bd-card-links"><a href="tema3-control-acceso/">Ver el tema</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA4</span><h3>Tema 4 · Automatización de tareas</h3><p>Guiones SQL y de shell, PL/SQL de administración, disparadores de sistema y DBMS_SCHEDULER.</p><div class="bd-card-links"><a href="tema4-automatizacion/">Ver el tema</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA5</span><h3>Tema 5 · Monitorización y optimización</h3><p>Vistas dinámicas, índices, vistas materializadas, estadísticas, planes de ejecución, memoria, alertas y sistema operativo.</p><div class="bd-card-links"><a href="tema5-rendimiento/">Ver el tema</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>Tema 6 · Distribución y replicación</h3><p>Enlaces de base de datos, fragmentación, vistas materializadas replicadas, replicación en cadena y caída de nodos.</p><div class="bd-card-links"><a href="tema6-disponibilidad/">Ver el tema</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA1</span><h3>Tema 1 · Instalación del sistema gestor</h3><p>Elementos de un SGBD, comparativa de gestores, requisitos, instalación de Oracle Free en contenedor y en Linux, registros y verificación.</p><div class="bd-card-links"><a href="tema1-instalacion/">Ver el tema</a> · <a href="tema1-instalacion/tema1-juego/">Juego</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA2</span><h3>Tema 2 · Configuración del sistema gestor</h3><p>Arranque y parada, CDB y PDB, cuentas de administración, listener y clientes, parámetros por defecto y de conexión.</p><div class="bd-card-links"><a href="tema2-configuracion/">Ver el tema</a> · <a href="tema2-configuracion/tema2-juego/">Juego</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA3</span><h3>Tema 3 · Control de acceso</h3><p>Vistas por perfil de usuario, sinónimos, usuarios, privilegios, roles, perfiles y auditoría sobre EduGest.</p><div class="bd-card-links"><a href="tema3-control-acceso/">Ver el tema</a> · <a href="tema3-control-acceso/tema3-juego/">Juego</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA4</span><h3>Tema 4 · Automatización de tareas</h3><p>Guiones SQL y de shell, PL/SQL de administración, disparadores de sistema y DBMS_SCHEDULER.</p><div class="bd-card-links"><a href="tema4-automatizacion/">Ver el tema</a> · <a href="tema4-automatizacion/tema4-juego/">Juego</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA5</span><h3>Tema 5 · Monitorización y optimización</h3><p>Vistas dinámicas, índices, vistas materializadas, estadísticas, planes de ejecución, memoria, alertas y sistema operativo.</p><div class="bd-card-links"><a href="tema5-rendimiento/">Ver el tema</a> · <a href="tema5-rendimiento/tema5-juego/">Juego</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>Tema 6 · Distribución y replicación</h3><p>Enlaces de base de datos, fragmentación, vistas materializadas replicadas, replicación en cadena y caída de nodos.</p><div class="bd-card-links"><a href="tema6-disponibilidad/">Ver el tema</a> · <a href="tema6-disponibilidad/tema6-juego/">Juego</a></div></div>
 </div>
+
+## Tu progreso
+
+Cada tema tiene un **juego** con tres retos: quiz, parejas y caza de errores. Complétalos para ganar su medalla y subir de nivel. Las marcas se guardan solo en este navegador.
+
+{{< progreso >}}
 
 ## El trabajo de un administrador de bases de datos
 

@@ -245,6 +245,9 @@ Un error de Oracle tiene un **código** y un **texto**. Busca primero el código
 
 {{< conexiones "registros-errores" >}}
 
+> [!TIP]
+> **Busca el primer `ORA-`, no el último.** Un fallo suele arrastrar otros. Copia el código en el buscador de errores de Oracle y lee la causa y la acción que propone.
+
 ---
 
 ## 6. Verificar el funcionamiento
@@ -293,6 +296,9 @@ Y una prueba funcional: crear EduGest con los [scripts de GBD](/guia/proyecto-ed
   answer: 0
   explain: "El alert log registra cada arranque, parada y error grave de la instancia."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado el tema? Intenta ganar la medalla en el [juego](/tema1-instalacion/tema1-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

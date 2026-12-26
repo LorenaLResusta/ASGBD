@@ -16,6 +16,7 @@ Este tema desarrolla el **RA5** del módulo.
 |---|---|
 | [Teoría](/tema5-rendimiento/teoria) | Herramientas de monitorización, índices, vistas materializadas, estructura, memoria, planes de ejecución, alertas y sistema operativo |
 | [Prácticas](/tema5-rendimiento/practicas) | Panel de monitorización, semana de evaluación, índices, memoria y alertas, ajustes del SO |
+| [Juego](/tema5-rendimiento/tema5-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 7 horas (1 presencial y 1 online por semana), del 26/01/2027 al 16/02/2027.
 

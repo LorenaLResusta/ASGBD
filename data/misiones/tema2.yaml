@@ -1,0 +1,49 @@
+quiz:
+- q: "¿En qué orden pasa la base de datos al arrancar?"
+  o: ["NOMOUNT, MOUNT, OPEN", "MOUNT, NOMOUNT, OPEN", "OPEN, MOUNT, NOMOUNT", "NOMOUNT, OPEN, MOUNT"]
+  e: "Primero la memoria, después el fichero de control y al final los datos."
+  ref: "teoria#1-arranque-y-parada"
+- q: "Hay que apagar sin esperar a que la gente termine, pero sin dejar nada a medias. ¿Qué modo usas?"
+  o: ["`SHUTDOWN IMMEDIATE`", "`SHUTDOWN ABORT`", "`SHUTDOWN NORMAL`", "Desenchufar"]
+  e: "Deshace lo no confirmado y cierra de forma limpia. NORMAL esperaría a todo el mundo."
+  ref: "teoria#1-arranque-y-parada"
+- q: "¿Qué consigue `SCOPE=SPFILE`?"
+  o: ["El cambio se aplica en el próximo arranque", "El cambio se aplica ya y se pierde al reiniciar", "El cambio afecta a una sesión", "Nada, es un comentario"]
+  e: "`MEMORY` es solo ahora y `BOTH` son las dos cosas."
+  ref: "teoria#2-parámetros-de-la-instancia"
+- q: "Reinicias el servidor y EduGest no responde, pero la CDB está abierta. ¿Qué ha pasado?"
+  o: ["La PDB no se ha abierto y no se guardó su estado", "Se ha borrado la PDB", "El listener usa otro idioma", "Faltan índices"]
+  e: "Se arregla con `ALTER PLUGGABLE DATABASE ... SAVE STATE`."
+  ref: "teoria#1-arranque-y-parada"
+- q: "¿Qué organización lógica es la correcta, de mayor a menor?"
+  o: ["Tablespace, segmento, extensión, bloque", "Bloque, extensión, segmento, tablespace", "Segmento, tablespace, bloque, extensión", "Extensión, tablespace, segmento, bloque"]
+  e: "Una tabla es un segmento, y crece de extensión en extensión."
+  ref: "teoria#3-motor-de-base-de-datos-y-organización-del-almacenamiento"
+- q: "¿Qué hace el listener?"
+  o: ["Recibe las peticiones de conexión y las pasa a la instancia", "Guarda los registros", "Escribe los datos", "Cifra las contraseñas"]
+  e: "Escucha normalmente en el puerto 1521."
+  ref: "teoria#5-red-y-clientes-oracle-net"
+- q: "Un cliente da `ORA-12514`. ¿Qué significa?"
+  o: ["El listener responde, pero no conoce ese servicio", "La contraseña está mal", "No hay red", "La tabla no existe"]
+  e: "Compara el nombre del servicio con lo que muestra `lsnrctl status`."
+  ref: "teoria#5-red-y-clientes-oracle-net"
+parejas:
+- ["NOMOUNT", "Instancia en memoria, sin ficheros"]
+- ["MOUNT", "Ha leído el fichero de control"]
+- ["OPEN", "Disponible para los usuarios"]
+- ["SPFILE", "Parámetros en formato binario"]
+- ["PFILE", "Parámetros en texto"]
+- ["`tnsnames.ora`", "Nombres de conexión del cliente"]
+caza:
+  titulo: "Configurar un servidor nuevo, con tres errores"
+  lineas:
+  - ["-- Antes de cambiar nada, copia de los parámetros"]
+  - ["CREATE PFILE='/tmp/init_respaldo.ora' FROM SPFILE;"]
+  - ["ALTER SYSTEM SET processes=300 SCOPE=MEMORY;", "processes es estático: necesita SCOPE=SPFILE y reiniciar."]
+  - ["ALTER USER sys IDENTIFIED BY oracle;", "Una clave conocida en la cuenta más poderosa. Debe ser larga, única y no estar en un guion."]
+  - ["CREATE TABLESPACE edugest_datos"]
+  - ["  DATAFILE '/opt/oracle/oradata/FREE/edugest01.dbf' SIZE 200M"]
+  - ["  AUTOEXTEND ON NEXT 50M MAXSIZE 2G;"]
+  - ["CREATE USER edugest IDENTIFIED BY \"&clave\""]
+  - ["  DEFAULT TABLESPACE SYSTEM", "SYSTEM es para el diccionario. Los datos van en edugest_datos."]
+  - ["  QUOTA 1G ON edugest_datos;"]
