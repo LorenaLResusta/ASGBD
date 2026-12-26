@@ -16,6 +16,7 @@ Cada persona del instituto necesita ver **una parte distinta** de EduGest: secre
 |---|---|
 | [Teoría](/tema3-control-acceso/teoria) | Mínimo privilegio, vistas por perfil, sinónimos, usuarios, privilegios, roles, perfiles, auditoría |
 | [Prácticas](/tema3-control-acceso/practicas) | Matriz de permisos, vistas y sinónimos, roles y usuarios, auditoría de notas |
+| [Juego](/tema3-control-acceso/tema3-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 7 horas (1 presencial y 1 online por semana), del 05/11/2026 al 26/11/2026.
 

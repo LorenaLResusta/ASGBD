@@ -274,6 +274,9 @@ SELECT job, what, failures, broken FROM user_jobs;   -- refrescos programados po
 
 {{< conexiones "copias" >}}
 
+> [!WARNING]
+> **Error típico:** montar la réplica y no probar nunca la caída. Apaga el nodo principal en el laboratorio, cronometra y apunta los pasos. Ese papel vale más que cualquier esquema.
+
 ---
 
 ## 8. Autoevaluación
@@ -296,6 +299,9 @@ SELECT job, what, failures, broken FROM user_jobs;   -- refrescos programados po
   answer: 1
   explain: "Las réplicas de solo lectura conservan la última versión refrescada."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado el tema? Intenta ganar la medalla en el [juego](/tema6-disponibilidad/tema6-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

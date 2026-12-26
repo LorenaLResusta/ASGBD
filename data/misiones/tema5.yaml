@@ -1,0 +1,47 @@
+quiz:
+- q: "Vas a mejorar el rendimiento. ¿Cuál es el primer paso?"
+  o: ["Medir para tener una referencia", "Crear índices en todas las columnas", "Añadir memoria", "Reiniciar"]
+  e: "Sin una medida anterior no sabrás si has mejorado."
+  ref: "teoria#1-método-medir-cambiar-una-cosa-volver-a-medir"
+- q: "¿Qué efecto tiene cada índice sobre los `INSERT`?"
+  o: ["Los hace algo más lentos", "Los acelera", "Ninguno", "Los impide"]
+  e: "Cada fila nueva obliga a actualizar todos los índices de la tabla."
+  ref: "teoria#3-índices-ventajas-e-inconvenientes"
+- q: "Hay un índice en `apellidos`, pero la consulta usa `WHERE UPPER(apellidos) = 'GIL'`. ¿Qué pasa?"
+  o: ["El índice normal no se aprovecha", "Va más rápido", "Da un error", "El índice se borra"]
+  e: "Hace falta un índice basado en función o guardar el dato normalizado."
+  ref: "teoria#3-índices-ventajas-e-inconvenientes"
+- q: "En un plan ves `TABLE ACCESS FULL` sobre una tabla de 12 filas. ¿Es un problema?"
+  o: ["No: leer una tabla tan pequeña entera es lo más barato", "Sí, siempre lo es", "Sí, falta memoria", "No se puede saber sin reiniciar"]
+  e: "Preocupa en tablas grandes cuando solo quieres unas pocas filas."
+  ref: "teoria#5-rendimiento-de-las-consultas"
+- q: "El optimizador elige mal desde que se cargaron muchos datos. ¿Qué haces?"
+  o: ["Actualizar las estadísticas", "Borrar el diccionario", "Quitar las claves primarias", "Desactivar el optimizador"]
+  e: "Decide según lo que cree que hay en las tablas."
+  ref: "teoria#5-rendimiento-de-las-consultas"
+- q: "Diez sesiones están paradas esperando a otra. ¿Qué miras?"
+  o: ["Los bloqueos y quién bloquea a quién", "El tamaño del monitor", "La versión del cliente", "El idioma de la sesión"]
+  e: "Suele ser una transacción abierta que nadie ha confirmado."
+  ref: "teoria#2-herramientas-de-monitorización"
+- q: "¿Qué hace útil una alerta?"
+  o: ["Que avise de algo sobre lo que hay que actuar", "Que salte muchas veces al día", "Que llegue a toda la empresa", "Que mida lo máximo posible"]
+  e: "Una alerta que salta siempre se acaba ignorando."
+  ref: "teoria#8-alertas-de-rendimiento"
+parejas:
+- ["Índice B-tree", "Bueno con muchos valores distintos"]
+- ["Índice bitmap", "Bueno con pocos valores y pocas escrituras"]
+- ["Vista materializada", "Guarda el resultado de una consulta"]
+- ["Partición", "Divide una tabla grande en trozos"]
+- ["`EXPLAIN PLAN`", "Muestra cómo se ejecutaría"]
+- ["Evento de espera", "Dice a qué está esperando una sesión"]
+caza:
+  titulo: "Diario de optimización con tres malas decisiones"
+  lineas:
+  - ["09:00  Secretaría avisa: el listado de faltas tarda 18 s."]
+  - ["09:05  Mido el tiempo y guardo el plan de ejecución."]
+  - ["09:15  Creo a la vez cinco índices y cambio la memoria.", "Si mejora, no sabrás por qué. Se cambia una sola cosa cada vez."]
+  - ["09:30  El plan muestra lectura completa de ASISTENCIA (2 millones de filas)."]
+  - ["09:35  Filtra por fecha: compruebo que la condición es selectiva."]
+  - ["09:40  Creo un índice por fecha directamente en producción, en hora punta.", "Se prueba antes en otro entorno y se aplica en horario de poca carga."]
+  - ["09:50  Vuelvo a medir: 0,4 s."]
+  - ["09:55  No anoto nada, porque ya funciona.", "El siguiente que lo toque no sabrá qué se hizo ni por qué."]

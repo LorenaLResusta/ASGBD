@@ -16,6 +16,7 @@ Instalar no basta: un gestor recién instalado tiene contraseñas de aula, acept
 |---|---|
 | [Teoría](/tema2-configuracion/teoria) | Arranque y parada, parámetros, motor de almacenamiento, cuentas de administración, listener y clientes, valores por defecto, conexiones |
 | [Prácticas](/tema2-configuracion/practicas) | Ciclo de arranque, red y clientes, PDB de EduGest, límites de conexión |
+| [Juego](/tema2-configuracion/tema2-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 7 horas (1 presencial y 1 online por semana), del 13/10/2026 al 03/11/2026.
 

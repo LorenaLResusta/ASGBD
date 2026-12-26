@@ -210,6 +210,9 @@ TCP.INVITED_NODES = (127.0.0.1, 172.17.0.0/16, 10.0.2.0/24)
 
 {{< conexiones "red-conexiones" "cifrado" >}}
 
+> [!TIP]
+> **Diagnostica la conexión por partes:** ¿responde la máquina?, ¿escucha el listener (`lsnrctl status`)?, ¿conoce el servicio?, ¿entra el usuario? Cada pregunta descarta un código `ORA-` distinto.
+
 ---
 
 ## 6. Características por defecto de las bases de datos
@@ -280,6 +283,9 @@ El capítulo de configuración del manual del DBA recoge: parámetros cambiados 
   answer: 1
   explain: "IDLE_TIME mide minutos sin actividad; CONNECT_TIME es la duración total de la sesión."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado el tema? Intenta ganar la medalla en el [juego](/tema2-configuracion/tema2-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

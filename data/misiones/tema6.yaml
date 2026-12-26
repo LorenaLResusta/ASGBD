@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué es una base de datos distribuida?"
+  o: ["Datos repartidos en varios nodos que se usan como si fueran una sola", "Una base con muchas tablas", "Una copia de seguridad en la nube", "Una base sin servidor"]
+  e: "La clave es que el usuario no note el reparto."
+  ref: "teoria#1-bases-de-datos-distribuidas"
+- q: "Separas la tabla ALUMNO en datos académicos y datos médicos. ¿Qué fragmentación es?"
+  o: ["Vertical", "Horizontal", "Ninguna", "Circular"]
+  e: "Reparte columnas, y la clave se repite en las dos partes para poder unirlas."
+  ref: "teoria#2-fragmentación"
+- q: "¿Qué crea `CREATE DATABASE LINK`?"
+  o: ["Un camino para usar objetos de otra base de datos", "Una copia de la otra base", "Un usuario nuevo", "Un índice remoto"]
+  e: "Después se escribe `tabla@enlace`."
+  ref: "teoria#3-base-de-datos-distribuida-homogénea-con-enlaces"
+- q: "¿Qué garantiza la confirmación en dos fases?"
+  o: ["Que todos los nodos confirman o ninguno lo hace", "Que se confirma dos veces por seguridad", "Que va el doble de rápido", "Que no hace falta red"]
+  e: "Primero pregunta si todos están preparados y después da la orden."
+  ref: "teoria#4-transacciones-distribuidas"
+- q: "Con replicación asíncrona, el maestro se avería. ¿Qué puede pasar?"
+  o: ["Que se pierdan los últimos cambios no enviados", "Nada, nunca se pierde nada", "Que se borre el esclavo", "Que cambie la clave primaria"]
+  e: "La síncrona lo evita, pero cada escritura espera a la otra parte."
+  ref: "teoria#6-replicación"
+- q: "¿Para qué se usan a menudo las réplicas de solo lectura?"
+  o: ["Para repartir las consultas y descargar al maestro", "Para escribir más rápido", "Para no hacer copias de seguridad", "Para probar cambios de estructura"]
+  e: "Las escrituras siguen yendo al maestro."
+  ref: "teoria#6-replicación"
+- q: "¿Por qué una réplica no sustituye a una copia de seguridad?"
+  o: ["Un borrado por error también se replica", "Porque ocupa más", "Porque está en otro edificio", "Sí la sustituye"]
+  e: "La copia permite volver a un momento anterior."
+  ref: "teoria#6-replicación"
+parejas:
+- ["Transparencia de localización", "No hace falta saber dónde está el dato"]
+- ["Fragmentación horizontal", "Reparte filas"]
+- ["Fragmentación vertical", "Reparte columnas"]
+- ["Maestro", "Nodo que recibe las escrituras"]
+- ["Conmutación por error", "Otro nodo ocupa el lugar del caído"]
+- ["Heterogénea", "Une gestores de marcas distintas"]
+caza:
+  titulo: "Plan de replicación con tres errores"
+  lineas:
+  - ["Central (maestro) · Sede · Archivo"]
+  - ["1. Las escrituras van a la central."]
+  - ["2. La sede recibe los cambios y atiende consultas."]
+  - ["3. El archivo copia desde la sede, en cadena."]
+  - ["4. Si para la sede, el archivo sigue recibiendo cambios.", "En cadena depende de la sede: el archivo se queda sin novedades."]
+  - ["5. Los tres nodos están en el mismo armario y en la misma regleta.", "Un corte de luz los apaga a la vez. Se separan en lugares distintos."]
+  - ["6. Se vigila el retraso de cada réplica."]
+  - ["7. Como hay réplicas, se quitan las copias de seguridad.", "Un DROP TABLE por error se replica en segundos."]
+  - ["8. Se ensaya una caída de la central cada trimestre."]

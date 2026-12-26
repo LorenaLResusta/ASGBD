@@ -1,0 +1,47 @@
+quiz:
+- q: "¿En qué zona de memoria se guardan las copias de los bloques de datos leídos del disco?"
+  o: ["Buffer cache", "Shared pool", "PGA", "Redo log buffer"]
+  e: "El shared pool guarda sentencias y planes. La PGA es privada de cada sesión."
+  ref: "teoria#1-elementos-de-un-sistema-gestor"
+- q: "¿Qué hace el proceso DBWn?"
+  o: ["Escribe en disco los bloques modificados", "Escribe los redo logs", "Recupera sesiones caídas", "Atiende las conexiones"]
+  e: "LGWR escribe el redo y PMON limpia lo que deja una sesión caída."
+  ref: "teoria#1-elementos-de-un-sistema-gestor"
+- q: "¿Qué ventaja da la arquitectura multitenant?"
+  o: ["Varias bases (PDB) comparten una instancia y se mueven por separado", "Cada usuario tiene su servidor", "Los datos se cifran solos", "No hacen falta copias"]
+  e: "La CDB es el contenedor común."
+  ref: "teoria#1-elementos-de-un-sistema-gestor"
+- q: "¿Qué fichero dice dónde están los demás ficheros de la base de datos?"
+  o: ["El de control", "El de alertas", "El de contraseñas", "`tnsnames.ora`"]
+  e: "Sin él la base no se puede montar. Por eso se guardan varias copias."
+  ref: "teoria#1-elementos-de-un-sistema-gestor"
+- q: "El centro no quiere pagar licencias y necesita un gestor relacional completo. ¿Cuál cumple?"
+  o: ["PostgreSQL", "Oracle Enterprise", "SQL Server Enterprise", "Db2 Advanced"]
+  e: "Es de código abierto. Compara también soporte, experiencia del equipo y coste total."
+  ref: "teoria#2-principales-gestores-y-cómo-elegir"
+- q: "¿Qué ventaja tiene instalar en un contenedor para el aula?"
+  o: ["Todo el mundo tiene el mismo entorno y se rehace en minutos", "Funciona sin memoria", "No necesita volumen para conservar los datos", "Es obligatorio en Oracle"]
+  e: "Los datos se guardan en un volumen. Sin él se pierden al borrar el contenedor."
+  ref: "teoria#4-métodos-de-instalación"
+- q: "¿Cómo compruebas que la instancia está abierta?"
+  o: ["`SELECT status FROM v$instance;`", "`SELECT * FROM dual;`", "`SHOW DATABASES;`", "`DESCRIBE instance;`"]
+  e: "Debe devolver `OPEN`."
+  ref: "teoria#6-verificar-el-funcionamiento"
+parejas:
+- ["SGA", "Memoria compartida por todos"]
+- ["PGA", "Memoria privada de una sesión"]
+- ["Redo log", "Diario de cambios para recuperar"]
+- ["CDB", "Contenedor común"]
+- ["PDB", "Base de datos conectable"]
+- ["Alert log", "Diario de la instancia"]
+caza:
+  titulo: "Informe de instalación con tres afirmaciones falsas"
+  lineas:
+  - ["Servidor de EduGest · Oracle AI Database Free"]
+  - ["- Instancia = memoria y procesos. Base de datos = ficheros."]
+  - ["- La instancia sigue en memoria aunque se apague el equipo.", "La memoria se vacía. Lo que queda es la base de datos, en el disco."]
+  - ["- Los datos de EduGest se crean en la PDB, no en CDB$ROOT."]
+  - ["- Los redo logs guardan las copias de seguridad.", "Guardan los cambios recientes. La copia de seguridad es otra cosa."]
+  - ["- El puerto del listener es el 1521."]
+  - ["- Los tres ficheros de control están en el mismo disco.", "Si falla ese disco se pierden todos. Se reparten en discos distintos."]
+  - ["- Se han anotado versión, rutas, puertos y parámetros."]

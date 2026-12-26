@@ -174,6 +174,9 @@ SET AUTOTRACE TRACEONLY EXPLAIN STATISTICS
 
 {{< conexiones "indices-optimizacion" >}}
 
+> [!TIP]
+> **Compara lo que el optimizador creía con lo que pasó.** Si `E-Rows` y `A-Rows` se parecen, el plan es razonable. Si difieren mil veces, empieza por las estadísticas.
+
 ---
 
 ## 6. Optimizar la estructura de la base de datos
@@ -288,6 +291,9 @@ docker stats oracle26ai
   answer: 1
   explain: "La vista materializada almacena el resultado y se puede indexar."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado el tema? Intenta ganar la medalla en el [juego](/tema5-rendimiento/tema5-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 
