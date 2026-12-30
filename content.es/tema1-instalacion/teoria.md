@@ -67,6 +67,8 @@ flowchart TB
 - **SGA** (*System Global Area*): compartida por todas las sesiones. Contiene la *buffer cache* (bloques de datos leídos), la *shared pool* (sentencias SQL analizadas y diccionario) y el *redo log buffer* (cambios pendientes de escribir).
 - **PGA** (*Program Global Area*): privada de cada proceso servidor. Se usa para ordenar, combinar y guardar variables de sesión.
 
+{{< ilustra id="t1-memoria" alt="Memoria de Oracle. La SGA es común: la comparten todas las sesiones y tiene la buffer cache, la shared pool y el redo log buffer. Cada sesión tiene además su propia PGA." pie="Una SGA para todos y una PGA para cada sesión." >}}
+
 ### 1.2 Procesos en segundo plano
 
 | Proceso | Función |
@@ -94,11 +96,15 @@ ps -ef | grep ora_ | grep -v grep
 | Contraseñas (`orapw<SID>`) | Usuarios con privilegios `SYSDBA`, `SYSOPER`… | `V$PWFILE_USERS` |
 | Alert log y trazas | Registro de sucesos y errores | `V$DIAG_INFO` |
 
+{{< ilustra id="t1-ficheros" alt="Los datos lógicos y los ficheros físicos. Una tabla está en un tablespace y el tablespace guarda sus datos en uno o varios ficheros dbf del disco." pie="La tabla se crea en un tablespace; el tablespace decide en qué ficheros del disco acaba." >}}
+
 {{< conexiones "diccionario" >}}
 
 ### 1.4 Arquitectura multitenant: CDB y PDB
 
 Desde 21c, Oracle **solo** admite arquitectura multitenant. Una **CDB** (`FREE`) contiene el contenedor raíz `CDB$ROOT`, la semilla `PDB$SEED` y una o varias **PDB** (`FREEPDB1`), que para las aplicaciones son bases de datos independientes. Una instancia sirve a toda la CDB.
+
+{{< ilustra id="t1-multitenant" alt="La CDB es como un edificio: la instancia, la memoria y el redo son comunes. Cada PDB es un piso con su propia llave: PDB$SEED es el piso modelo y FREEPDB1 es donde está EduGest." pie="El edificio es común; cada piso tiene su llave." >}}
 
 ```sql
 -- Como SYS en la CDB

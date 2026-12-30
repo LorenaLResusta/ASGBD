@@ -224,6 +224,8 @@ SELECT mview_name, last_refresh_type, last_refresh_date, staleness FROM user_mvi
 EXEC DBMS_MVIEW.REFRESH('MV_MODULO', 'F')   -- refresco manual incremental
 ```
 
+{{< ilustra id="t6-replicacion" alt="El maestro recibe las escrituras y envía copias a dos esclavos de solo lectura. Las consultas se reparten entre los esclavos." pie="Se escribe en un sitio y se lee en varios." >}}
+
 ### 6.2 Replicación en cadena
 
 `ARCHIVO` no se conecta a la central: replica **desde la sede**, que a su vez replica de la central (central → sede → archivo). Así la central solo atiende a un esclavo y la sede hace de *relevo*.

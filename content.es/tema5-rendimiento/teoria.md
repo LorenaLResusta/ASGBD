@@ -91,6 +91,8 @@ SELECT sid, blocking_session, event, seconds_in_wait FROM v$session WHERE blocki
 
 {{< coste-busqueda >}}
 
+{{< ilustra id="indice-arbol" alt="Árbol B+ con números. Para buscar el 57: en la raíz, 57 es mayor o igual que 50, se va a la derecha; en el nodo 70, 57 es menor, se va a la izquierda; en la hoja está el 57, que apunta a su fila. Tres pasos en lugar de recorrer toda la tabla." pie="Buscamos el 57: tres saltos, aunque la tabla tenga miles de filas." >}}
+
 | Ventajas | Inconvenientes |
 |---|---|
 | Búsquedas selectivas mucho más rápidas | Ocupan espacio |
@@ -122,6 +124,8 @@ SELECT name, total_access_count, last_used FROM dba_index_usage WHERE owner = 'E
 ## 4. Índices en vistas: vistas materializadas
 
 Una vista normal no guarda datos y **no se puede indexar**. Cuando un informe sobre una vista es lento, Oracle ofrece la **vista materializada**: guarda el resultado, se refresca y **sí admite índices**. Es el equivalente de las *indexed views* de SQL Server.
+
+{{< ilustra id="t5-vista-materializada" alt="La vista normal ejecuta la consulta sobre las tablas cada vez que se usa. La vista materializada guarda el resultado y lo lee directamente, pero hay que refrescarlo." pie="La normal siempre está al día y calcula cada vez; la materializada es rápida, pero envejece." >}}
 
 ```sql
 -- Registro de cambios para poder refrescar de forma incremental (FAST)
@@ -190,6 +194,8 @@ SET AUTOTRACE TRACEONLY EXPLAIN STATISTICS
 | Recuperar espacio | `ALTER TABLE … ENABLE ROW MOVEMENT; ALTER TABLE … SHRINK SPACE;` tras purgas masivas |
 | Desnormalización controlada | Resúmenes con vistas materializadas en lugar de recalcular |
 | Tablas organizadas por índice | Tablas pequeñas consultadas por clave ([tema 2](/tema2-configuracion/teoria#3-motor-de-base-de-datos-y-organización-del-almacenamiento)) |
+
+{{< ilustra id="t5-particiones" alt="Una tabla grande partida por curso académico en tres particiones. Una consulta sobre 2025 lee solo esa partición y se salta las otras dos." pie="La consulta de un curso no toca las particiones de los demás." >}}
 
 ```sql
 SELECT table_name, num_rows, last_analyzed, stale_stats

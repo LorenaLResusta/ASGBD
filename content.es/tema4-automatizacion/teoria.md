@@ -114,6 +114,8 @@ crontab -e            # como usuario oracle
 30 2 * * * /opt/oracle/scripts/copia_edugest.sh >> /opt/oracle/scripts/copia.log 2>&1
 ```
 
+{{< ilustra id="t4-cron" alt="Una línea de cron leída por partes: 30 es el minuto, 2 la hora, y los tres asteriscos son cualquier día, cualquier mes y cualquier día de la semana. Se ejecuta cada día a las 2:30." pie="Un asterisco quiere decir «cualquiera»." >}}
+
 > [!NOTE]
 > La imagen oficial de Oracle **no incluye cron**. En el contenedor puedes programar la copia desde el **anfitrión** (`docker exec oracle26ai /opt/oracle/scripts/copia_edugest.sh` en el cron del anfitrión) o con un job `EXECUTABLE` de `DBMS_SCHEDULER`. En la VM de Oracle Linux del tema 1, cron funciona tal cual.
 
@@ -267,6 +269,8 @@ WHERE  owner = 'DBA_EDUGEST' ORDER BY actual_start_date DESC FETCH FIRST 10 ROWS
 | **Comprobación del resultado** | El shell busca `successfully completed` en el log de `expdp` |
 | **Límites de seguridad** | `pr_purgar_registros` se niega a borrar menos de 30 días (`RAISE_APPLICATION_ERROR`) |
 | **Bloqueos explícitos** cuando hace falta | `SELECT … FOR UPDATE` antes de un proceso que modifica muchas filas |
+
+{{< ilustra id="t4-idempotencia" alt="Un script que se ejecuta dos veces por error. Con INSERT deja la fila repetida. Con MERGE, la segunda vez actualiza la misma fila y el resultado es igual que ejecutarlo una vez." pie="Una tarea automática puede repetirse: el resultado debe ser el mismo." >}}
 
 {{< conexiones "transacciones" >}}
 
