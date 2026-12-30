@@ -73,6 +73,8 @@ ALTER DATABASE OPEN;
 | `IMMEDIATE` | No | Se desconectan | Se deshacen (*rollback*) | No |
 | `ABORT` | No | Se cortan | Se pierden en memoria | **Sí** (la hace SMON) |
 
+{{< ilustra id="t2-parada" alt="Cuatro modos de parar, de más suave a más brusco. NORMAL espera a que se vayan las sesiones, TRANSACTIONAL espera a que acaben su transacción, IMMEDIATE deshace lo que esté a medias y ABORT corta y obliga a recuperar al arrancar." pie="De esperar a todos a desenchufar. Lo habitual es IMMEDIATE." >}}
+
 > [!CAUTION]
 > `SHUTDOWN ABORT` equivale a desenchufar el servidor. Solo cuando `IMMEDIATE` no responde.
 
@@ -179,6 +181,8 @@ lsnrctl status        # servicios que ofrece y fichero de configuración
 lsnrctl services
 cat $ORACLE_HOME/network/admin/listener.ora
 ```
+
+{{< ilustra id="t2-listener" alt="La instancia registra su servicio en el listener. El cliente llama al listener por el puerto 1521 y pide un servicio; el listener lo pone en contacto con un proceso servidor y se aparta." pie="El listener es la recepción: atiende la llamada, la pasa y ya no interviene." >}}
 
 La instancia **registra** sus servicios en el listener automáticamente (parámetro `LOCAL_LISTENER`).
 

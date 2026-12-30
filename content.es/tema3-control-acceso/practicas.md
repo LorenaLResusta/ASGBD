@@ -63,6 +63,8 @@ bookToc: true
 
 {{% /steps %}}
 
+{{< ilustra id="t3-p-capas" alt="Orden de trabajo de la práctica: crear usuario, crear rol, dar permisos al rol, dar el rol al usuario y probar conectándose como ese usuario." pie="Se prueba siempre entrando como el usuario, no como administrador." >}}
+
 #### Comprobación
 
 - [ ] Tabla usuario × sentencia × resultado esperado × resultado obtenido.

@@ -72,6 +72,8 @@ flowchart LR
 
 En BBDD viste las [vistas como herramienta de diseño](https://lorenalresusta.github.io/BBDD/ud05-ddl-dcl/ud05-teoria/#9-vistas). Para el administrador son una **barrera de seguridad**: se concede acceso a la vista, nunca a la tabla.
 
+{{< ilustra id="t3-vistas" alt="La tabla de matrículas tiene nombre, módulo, profesor y nota. A Marta se le da permiso sobre una vista que solo enseña las filas de sus grupos y no la tabla. Las demás filas y columnas quedan ocultas." pie="La vista es una ventana: deja ver un trozo de la tabla y nada más." >}}
+
 | Técnica | Qué oculta | Ejemplo en EduGest |
 |---|---|---|
 | Proyección (columnas) | Datos personales | `v_dir_estadisticas` no tiene nombres |
@@ -184,6 +186,8 @@ REVOKE rol_profesorado FROM prof_jorge;                          -- retirar grup
 CREATE ROLE rol_app;
 GRANT rol_secretaria TO rol_app;
 ```
+
+{{< ilustra id="t3-roles" alt="Sin roles, cuatro permisos por tres personas son doce órdenes GRANT. Con un rol, se dan los cuatro permisos al rol y el rol a las tres personas: siete órdenes. Si llega alguien nuevo, basta una más." pie="4 permisos y 3 personas: 12 GRANT sueltos o 7 con un rol." >}}
 
 | Vista | Información |
 |---|---|
